@@ -92,7 +92,7 @@ function render() {
   const pages = Math.max(1, Math.ceil(shown.length / size));
   if (page > pages) page = pages;
   const start = (page - 1) * size;
-  const slice = shown.slice(start, start + slice.length);
+  const slice = shown.slice(start, start + size);
   const end = shown.length ? start + slice.length : 0;
   count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
   const bar = pagerBar(pages);
