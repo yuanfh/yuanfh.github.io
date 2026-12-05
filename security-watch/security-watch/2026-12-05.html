@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞简报 2026-12-05</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead, .note { color: var(--muted); margin: 0 0 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>漏洞简报 2026-12-05</h1>
+  <p class="lead">窗口：2026-12-04 12:15 至 2026-12-05 09:15（北京时间），接上一日简报。NVD 在重叠查询里约有 652 条新记录。这一页只收 Web、云、身份和常见企业组件。</p>
+  <p class="note">有公开 PoC 8 条，暂无经确认 PoC 8 条。Azure API Management CVE-2026-139934 与 PingIDM CVE-2026-80325 于 12 月 4 日列入 CISA KEV，仍无经确认的公开 PoC。不写利用步骤。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="section" aria-label="分组"><option value="">全部分组</option><option value="有公开 PoC">有公开 PoC（8）</option>
+<option value="暂无经确认 PoC">暂无经确认 PoC（8）</option></select>
+    <label class="check"><input id="train" type="checkbox"> 只看值得培训</label>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2026-136988", "product": "WordPress 插件 Extra Product Options for WooCommerce", "section": "有公开 PoC", "type": "文件上传", "role": "远程入口", "pre": "网络可达 · 未认证 · 需要预订插件和上传项", "score": "8.1", "kev": false, "training": "是", "impact": "未登录攻击者可上传任意扩展名文件，上传文件可能在服务器上执行。", "today": "NVD 于 12 月 4 日入库。研究仓库写修复版本为 7.6.3。", "poc": "有。Wordfence 记录，另有独立 PoC 仓库。", "training_note": "适合讲未授权上传，以及校验放在另一条购买路径上就不会执行。", "watch": "不进入 watchlist。", "related": "前提是启用 WooCommerce Bookings 或 Easy Booking，且可预订商品带有文件上传项。", "sources": [{"name": "Wordfence", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5bf54973-11d1-4011-9b7e-d38a8aa5e9af?source=cve"}, {"name": "PoC 仓库", "url": "https://github.com/im0xfay/CVE-2026-136988"}], "affected": "7.6.2 及更早", "fixed": "7.6.3", "description": "The Extra Product Options & Add-Ons for WooCommerce plugin for WordPress is vulnerable to Arbitrary File Upload in all versions up to, and including, 7.6.2. Unauthenticated upload requires WooCommerce Bookings or Easy Booking and a bookable product with an EPO file-upload element.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136988"}, {"cve": "CVE-2026-145359", "product": "MCPJungle", "section": "有公开 PoC", "type": "认证缺失", "role": "远程入口", "pre": "网络可达 · 未认证 · 企业模式尚未初始化", "score": "8.1", "kev": false, "training": "是", "impact": "初始化接口不校验调用者，对方可取得管理令牌并注册会在服务器上运行的组件。", "today": "NVD 于 12 月 4 日入库。NVD Primary 为 CVSS 3.1 8.1，VulnCheck CVSS 4.0 为 9.2。", "poc": "有。VulnCheck 与独立研究仓库都能对上。", "training_note": "适合讲企业 MCP 在未完成初始化时等于没有身份。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/mcpjungle-0.1.11-through-0.4.7-missing-authentication-via-post-init-endpoint"}, {"name": "研究仓库", "url": "https://github.com/Teycir/mcpjungle-init-rce"}], "affected": "0.1.11 至 0.4.7", "fixed": "", "description": "MCPJungle 0.1.11 through 0.4.7 contains a missing authentication vulnerability in the initialization endpoint that allows unauthenticated attackers to initialize uninitialized enterprise-mode servers and obtain an admin token.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145359"}, {"cve": "CVE-2026-145051", "product": "WWBN AVideo（LoginWordPress）", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证 · 需持有同名 WordPress 账号", "score": "9.8", "kev": false, "training": "是", "impact": "按 WordPress 用户名匹配本地账户，持有同名账号的人可以登录对应的 AVideo 账户，包括管理员。", "today": "NVD 于 12 月 4 日入库。CVSS 4.0 为 9.3。", "poc": "有检测型 PoC。VulnCheck 与公告都能对上。", "training_note": "适合讲用另一个系统的同名账号当成本系统身份。", "watch": "不进入 watchlist。", "related": "同产品 CVE-2026-145040 是未认证盲注，可据此得到重置令牌。", "sources": [{"name": "GHSA-9wm7-g9h5-92xq", "url": "https://github.com/WWBN/AVideo/security/advisories/GHSA-9wm7-g9h5-92xq"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/wwbn-avideo-before-29.9.0-authentication-bypass-via-loginwordpress-plugin"}], "affected": "29.9.0 之前", "fixed": "29.9.0", "description": "WWBN AVideo before 29.9.0 contains an authentication bypass in the LoginWordPress plugin that allows unauthenticated attackers to log in as any account by matching usernames on the configured WordPress site.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145051"}, {"cve": "CVE-2026-144969", "product": "ZITADEL", "section": "有公开 PoC", "type": "账户接管", "role": "远程入口", "pre": "网络可达 · 未认证 · 受害者需打开链接", "score": "8.1", "kev": false, "training": "是", "impact": "伪造对外主机头可以劫持外部身份源登录，未认证攻击者能拿到受害者会话，包括管理员。", "today": "NVD 于 12 月 4 日入库。CVSS 4.0 为 8.6。", "poc": "有检测型 PoC。", "training_note": "适合讲登录链接信任了可伪造的主机头。", "watch": "不进入 watchlist。", "related": "同产品 CVE-2026-145022：已知密码时可不验证第二因素就登记新认证器，4.20.5 已修复。", "sources": [{"name": "GHSA-8cr2-7rvm-hxq5", "url": "https://github.com/zitadel/zitadel/security/advisories/GHSA-8cr2-7rvm-hxq5"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/zitadel-4.0.0-before-4.20.8-account-takeover-via-login-v2-idp-host-header"}], "affected": "4.0.0 至 4.20.8 之前", "fixed": "4.20.8", "description": "ZITADEL 4.0.0 before 4.20.8 contains an account takeover vulnerability in Login V2 that allows unauthenticated attackers to hijack external IdP sign-ins by spoofing public host headers.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144969"}, {"cve": "CVE-2026-145088", "product": "Snipe-IT", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 持有已签名的 OIDC 令牌", "score": "8.1", "kev": false, "training": "是", "impact": "OIDC 用户名经过数据库排序规则折叠后不再做精确比对，变体用户名可能登录到对应的超级用户。", "today": "NVD 于 12 月 4 日入库。CVSS 4.0 为 8.6。", "poc": "有检测型 PoC。", "training_note": "适合讲用户名比较被数据库排序规则改写。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "GHSA-48v6-cj87-4phg", "url": "https://github.com/grokability/snipe-it/security/advisories/GHSA-48v6-cj87-4phg"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/snipe-it-from-8.8.0-before-8.8.1-account-takeover-via-oidc-username-collation-collision"}], "affected": "8.8.0 至 8.8.1 之前", "fixed": "8.8.1", "description": "Snipe-IT from 8.8.0 before 8.8.1 contains an authentication bypass in the OIDC API bearer-token resolver that skips exact-username verification after a collation-folded SQL lookup.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145088"}, {"cve": "CVE-2026-145025", "product": "Grav API 插件", "section": "有公开 PoC", "type": "账户接管", "role": "远程入口", "pre": "网络可达 · 未认证 · 需知道邮箱且用户点击邮件", "score": "9.6", "kev": false, "training": "是", "impact": "密码重置链接的主机校验放过含反斜杠的地址，受害者点击邮件后重置令牌会交给攻击者。", "today": "NVD 于 12 月 4 日入库。CVSS 4.0 为 9.4。", "poc": "有检测型 PoC。", "training_note": "适合讲主机校验和浏览器实际打开的地址不是同一套规则。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "GHSA-fqv4-9pm4-v2q2", "url": "https://github.com/getgrav/grav/security/advisories/GHSA-fqv4-9pm4-v2q2"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/grav-api-plugin-before-1.1.21-password-reset-poisoning-via-admin-base-url"}], "affected": "1.1.21 之前", "fixed": "1.1.21", "description": "Grav API plugin before 1.1.21 validates a client-supplied admin base URL with parse_url() but places the raw string in password reset links, so a backslash-containing URL can send the reset token to an attacker host.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145025"}, {"cve": "CVE-2026-145179", "product": "WordPress 插件 StoreEngine", "section": "有公开 PoC", "type": "越权", "role": "远程入口", "pre": "网络可达 · 未认证", "score": "8.2", "kev": false, "training": "是", "impact": "未登录调用者可以读到 webhook 签名密钥，并据此把未支付订单改成已支付，或调整库存和客户资料。", "today": "NVD 于 12 月 4 日入库。CVSS 4.0 为 8.8。", "poc": "有检测型 PoC。VulnCheck 与批量模板目录对得上，脚本本身未再核验。", "training_note": "适合讲签名密钥放在未授权的 REST 接口上。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/storeengine-before-2.7.1-missing-authorization-via-webhook-configuration-rest-api"}], "affected": "2.7.1 之前", "fixed": "2.7.1", "description": "StoreEngine plugin for WordPress before 2.7.1 exposes webhook signing secrets through REST routes. Unauthenticated attackers can read the secrets and send signed requests that change order status, stock, or customers.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145179"}, {"cve": "CVE-2026-145153", "product": "LangChain4j", "section": "有公开 PoC", "type": "注入", "role": "远程入口", "pre": "能控制过滤器取值的调用方", "score": "8.1", "kev": false, "training": "是", "impact": "嵌入存储的元数据过滤把非字符串原样写进查询，调用方可读到其他租户的文档或删除记录。", "today": "NVD 于 12 月 4 日入库。CVSS 4.0 为 9.2。", "poc": "有检测型 PoC。", "training_note": "适合讲把工具输出直接送进查询过滤。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "GHSA-6wgf-c23j-fj2v", "url": "https://github.com/langchain4j/langchain4j/security/advisories/GHSA-6wgf-c23j-fj2v"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/langchain4j-before-1.5.4-beta11-1.11.12-beta19-1.19.4-beta29-and-1.23.0-beta33-metadata-filter-injection"}], "affected": "1.5.4-beta11、1.11.12-beta19、1.19.4-beta29、1.23.0-beta33 之前", "fixed": "1.5.4-beta11、1.11.12-beta19、1.19.4-beta29、1.23.0-beta33", "description": "LangChain4j embedding-store metadata filters write non-String values into queries via toString() without escaping. Callers who control filter values can read other tenants' documents or delete rows.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145153"}, {"cve": "CVE-2026-139934", "product": "Azure API Management", "section": "暂无经确认 PoC", "type": "越权", "role": "远程入口", "pre": "网络可达 · 未认证 · APIM Classic", "score": "9.8", "kev": true, "training": "是", "impact": "未认证攻击者可对受影响实例做未授权的管理操作，包括密钥管理。", "today": "12 月 4 日列入 CISA KEV，处置期限 2026-12-07。NVD 记录昨日已收录。", "poc": "未见经确认的公开 PoC。批量模板目录不算确认。", "training_note": "适合讲云 API 网关的未授权管理操作。厂商要求轮换受影响凭据。", "watch": "已在 watchlist，今日置顶。继续看有没有公开 PoC。", "related": "", "sources": [{"name": "MSRC", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934"}, {"name": "CISA KEV", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-139934"}], "affected": "APIM Classic 受影响实例", "fixed": "", "description": "Incorrect authorization in Azure API Management allows an unauthorized attacker to elevate privileges over a network. CISA describes unauthorized administrative operations, including secrets-management, on affected APIM Classic instances.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-139934"}, {"cve": "CVE-2026-80325", "product": "Ping Identity PingIDM", "section": "暂无经确认 PoC", "type": "代码执行", "role": "要先有账号", "pre": "网络可达 · 已登录用户", "score": "9.9", "kev": true, "training": "是", "impact": "已登录用户可借策略对象校验在 IDM 服务器上执行脚本，从而控制应用。", "today": "NVD 发布于 12 月 2 日，12 月 4 日列入 CISA KEV，处置期限 2026-12-07。", "poc": "未见公开 PoC。", "training_note": "适合讲身份管理系统里，已登录用户就能执行脚本。", "watch": "已写入 watchlist。", "related": "同公告 CVE-2026-80326，低权限用户可经对象复制绕过字段级访问控制，CVSS 3.1 8.8，同日列入 KEV。", "sources": [{"name": "Ping 公告", "url": "https://support.pingidentity.com/s/article/PingIDM-SECADV202607"}, {"name": "CISA KEV", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-80325"}], "affected": "新安装的 8.1.2、8.0.3、7.5.4 默认不受影响", "fixed": "升级后仍要按公告改配置", "description": "Incorrect permission assignment in PingIDM allows an authenticated user to use policy object validation to execute arbitrary scripts on the IDM server. New installations of 8.1.2, 8.0.3, and 7.5.4 are unaffected by default, but upgrades require a configuration update.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80325"}, {"cve": "CVE-2026-121827", "product": "ManageEngine Applications Manager", "section": "暂无经确认 PoC", "type": "命令执行", "role": "远程入口", "pre": "网络可达 · 未认证 · 管理套接字", "score": "9.8", "kev": false, "training": "是", "impact": "管理套接字上的远程命令执行。", "today": "NVD 于 12 月 4 日入库。", "poc": "未确认。仅有批量模板目录，没有厂商或第二来源证实。", "training_note": "适合讲监控平台管理口的未认证命令执行。", "watch": "已写入 watchlist。脚本被独立来源证实前保持未确认。", "related": "", "sources": [{"name": "ManageEngine", "url": "https://www.manageengine.com/products/applications_manager/security-updates/security-updates-cve-2026-121827.html"}], "affected": "182800 及更早", "fixed": "182900 及以上；另有 182006–182009", "description": "Zoho ManageEngine Applications Manager versions 182800 and below were affected by a remote command execution vulnerability in the management socket.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121827"}, {"cve": "CVE-2026-118323", "product": "ZKTeco BioTime Pro", "section": "暂无经确认 PoC", "type": "命令执行", "role": "远程入口", "pre": "网络可达 · 未认证", "score": "9.3", "kev": false, "training": "是", "impact": "语言管理在登录前把输入交给操作系统命令，未认证远程攻击者可能以服务权限执行命令。", "today": "Mandiant 公告于 12 月 4 日公开。评估版本 1.0.6.5，修复版本 2.0.2。", "poc": "未见独立利用脚本。公告描述了影响，没有附带利用代码。", "training_note": "适合讲考勤平台的未认证命令执行。", "watch": "已写入 watchlist。", "related": "同产品还有改密 CVE-2026-118325、未认证文件写入 CVE-2026-118326、可预测签名密钥 CVE-2026-118324。", "sources": [{"name": "Mandiant MNDT-2026-0053", "url": "https://github.com/mandiant/Vulnerability-Disclosures/blob/master/2026/MNDT-2026-0053.md"}], "affected": "2.0.2 之前", "fixed": "2.0.2", "description": "Improper neutralization of special elements used in an OS command in the language-management endpoint in ZKTeco BioTime Pro versions before 2.0.2 allows remote unauthenticated attackers to execute code.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118323"}, {"cve": "CVE-2026-115977", "product": "dotCMS（启用 SAML）", "section": "暂无经确认 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证 · 站点启用了 SAML", "score": "9.2", "kev": false, "training": "是", "impact": "默认校验类型不验证 SAML 响应签名，未认证攻击者可以登录任意用户，包括管理员。", "today": "NVD 于 12 月 4 日入库。SAML 默认不启用。", "poc": "未见公开 PoC。", "training_note": "适合讲 SAML 默认不验签。", "watch": "已写入 watchlist。", "related": "同日还有原生口令比对 CVE-2026-126106，会影响部分 SAML / LDAP 账户。", "sources": [{"name": "SI-88", "url": "https://dev.dotcms.com/docs/manage/access-and-security/security-and-privacy/known-security-issues?issueNumber=SI-88"}], "affected": "26.10.22-01 之前、25.07.10 LTS v24 之前", "fixed": "26.10.22-01、25.07.10 LTS v24", "description": "Improper verification of SAML responses in the bundled dotSAML plugin allows an unauthenticated remote attacker to sign in as any user, including an administrator, on sites where SAML authentication is configured. SAML is not enabled by default.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115977"}, {"cve": "CVE-2026-145366", "product": "Istio", "section": "暂无经确认 PoC", "type": "身份冒充", "role": "要先有工作负载身份", "pre": "使用外部证书签发器", "score": "8.2", "kev": false, "training": "是", "impact": "SAN 的编码差异可能让工作负载被认成签发器并未授权的身份。", "today": "NVD 于 12 月 4 日入库。", "poc": "未确认。仅有批量模板目录。", "training_note": "适合讲网格身份只看了证书里的一部分编码。", "watch": "已写入 watchlist。", "related": "同批还有 ambient mTLS CVE-2026-145364 与 sidecar TPROXY CVE-2026-145240。", "sources": [{"name": "GHSA-jjv7-h974-mjch", "url": "https://github.com/istio/istio/security/advisories/GHSA-jjv7-h974-mjch"}], "affected": "1.30.0 起，修复于 1.30.9、1.31.5、1.32.1", "fixed": "1.30.9、1.31.5、1.32.1", "description": "Istio ExtractIDsFromSAN matched a SAN tag without checking the ASN.1 class. With an external signer that copies the SAN into the leaf, a workload can be recognized as an identity the signer did not authorize.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145366"}, {"cve": "CVE-2026-129109", "product": "Calico FlexVolume 驱动", "section": "暂无经确认 PoC", "type": "容器逃逸", "role": "需能创建 Pod", "pre": "命名空间未强制 restricted Pod 安全标准", "score": "9.4", "kev": false, "training": "是", "impact": "能创建 Pod 的用户可让节点上以 root 运行的驱动把宿主机目录挂进容器，包括根文件系统。", "today": "NVD 于 12 月 4 日入库。", "poc": "未见公开 PoC。", "training_note": "适合讲节点驱动信任了 Pod 带进来的挂载参数。", "watch": "已写入 watchlist。", "related": "Pod 若落在控制面节点，还可读到集群管理员凭据。", "sources": [{"name": "Calico PR 14506", "url": "https://github.com/projectcalico/calico/pull/14506"}, {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129109"}], "affected": "Tigera Operator 默认安装的 FlexVolume 驱动", "fixed": "", "description": "The Calico FlexVolume driver installed by the Tigera Operator runs as root and uses a pod-supplied UID in host paths without validation. A pod creator can bind-mount a host directory, including the node root filesystem, into the pod.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129109"}, {"cve": "CVE-2026-62360", "product": "RabbitMQ Cluster Kubernetes Operator", "section": "暂无经确认 PoC", "type": "提权", "role": "需能创建自定义资源", "pre": "命名空间内可创建 RabbitmqCluster", "score": "8.8", "kev": false, "training": "是", "impact": "租户可让拥有集群权限的 Operator 拉起带宿主权限的 Pod，从而绕过 Pod 安全准入。", "today": "NVD 于 12 月 4 日入库。2.22.0 已修复。", "poc": "未见公开 PoC。", "training_note": "适合讲租户自定义资源借 Operator 的权限落地。", "watch": "已写入 watchlist。", "related": "", "sources": [{"name": "GHSA-hvjc-whr9-649f", "url": "https://github.com/rabbitmq/cluster-operator/security/advisories/GHSA-hvjc-whr9-649f"}], "affected": "2.22.0 之前", "fixed": "2.22.0", "description": "Before RabbitMQ Cluster Operator 2.22.0, a namespace user who can create RabbitmqCluster resources can cause the operator to deploy a privileged pod with hostPID, hostNetwork, and hostPath volumes, bypassing pod security admission.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-62360"}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const section = document.getElementById("section");
+const train = document.getElementById("train");
+const kev = document.getElementById("kev");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (section.value && card.section !== section.value) return false;
+    if (train.checked && card.training !== "是") return false;
+    if (kev.checked && !card.kev) return false;
+    if (!query) return true;
+    const hay = [card.cve, card.product, card.type, card.impact, card.today].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = (card.sources || []).map((item) => `<li>${esc(item.name)} · <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    const related = card.related ? `<div class="meta">关联：${esc(card.related)}</div>` : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.section)}</span>
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        <span class="tag">培训 ${esc(card.training)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <div class="meta">今日：${esc(card.today)}</div>
+      <div class="meta">PoC：${esc(card.poc)}</div>
+      <div class="meta">培训：${esc(card.training_note)}</div>
+      <div class="meta">跟踪：${esc(card.watch)}</div>
+      ${related}
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">NVD 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, section].forEach((node) => node.addEventListener("input", resetPage));
+train.addEventListener("change", resetPage);
+kev.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>
