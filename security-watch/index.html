@@ -12,18 +12,29 @@
   body { margin: 0; font: 16px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
   main { max-width: 760px; margin: 0 auto; padding: 48px 20px 80px; }
   h1 { font-size: 32px; margin: 0 0 8px; }
+  h2 { font-size: 15px; margin: 22px 0 8px; }
   p { color: var(--muted); }
   a.card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 10px 0; color: inherit; text-decoration: none; }
   a.card strong { display: block; color: var(--accent); }
   a.card span { color: var(--muted); }
+  .recent { display: flex; flex-wrap: wrap; gap: 8px; }
+  .recent a { color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; text-decoration: none; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin: 10px 0; }
+  details summary { cursor: pointer; color: var(--ink); }
+  .month { margin: 8px 0 0; padding: 8px 10px; }
+  .month .recent { margin-top: 8px; }
 </style>
 </head>
 <body>
 <main>
   <h1>漏洞观察</h1>
   <p>每日简报看过去 24 小时里值得注意的新洞。年份页用来选靶机：每条都有学生能打开的利用代码，本地提权单独标出，用来接在入口后面。</p>
-  <a class="card" href="security-watch/2026-12-05.html"><strong>每日简报 · 2026-12-05</strong><span>有公开 PoC 8 条。Azure API Management 与 PingIDM 新进 KEV，仍无经确认 PoC。</span></a>
-  <a class="card" href="security-watch/2026-12-04.html"><strong>每日简报 · 2026-12-04</strong><span>比年份页多了今日原因、PoC 判断、培训价值和是否跟踪。</span></a>
+  <a class="card feature" href="security-watch/2026-12-05.html"><strong>每日简报 · 2026-12-05</strong><span>有公开 PoC 8 条。Azure API Management 与 PingIDM 新进 KEV，仍无经确认 PoC。</span></a>
+  <h2>最近</h2>
+  <div class="recent">
+    <a href="security-watch/2026-12-04.html">2026-12-04</a>
+  </div>
+  <h2>靶机选题</h2>
   <a class="card" href="catalog/2026.html"><strong>2026 靶机选题</strong><span>2891 条。CVE、CVSS ≥ 7.8、能找到利用代码，不含拒绝服务。</span></a>
   <a class="card" href="catalog/2025.html"><strong>2025 靶机选题</strong><span>2581 条。规则与 2026 相同。</span></a>
   <a class="card" href="catalog/2024.html"><strong>2024 靶机选题</strong><span>2751 条。规则与 2025、2026 相同。</span></a>
