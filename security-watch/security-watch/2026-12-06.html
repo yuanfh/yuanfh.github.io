@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞简报 2026-12-06</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead, .note { color: var(--muted); margin: 0 0 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>漏洞简报 2026-12-06</h1>
+  <p class="lead">窗口：2026-12-05 09:15 至 2026-12-06 09:15（北京时间），接上一日简报。NVD 新增约 549 条。这一页只收 Web、云、身份和常见企业组件。</p>
+  <p class="note">有公开 PoC 9 条，暂无独立利用代码 8 条。Booknetic 未认证 SQL 注入与 Formie 未认证模板注入优先。KEV 无新增。不写利用步骤。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="section" aria-label="分组"><option value="">全部分组</option><option value="有公开 PoC">有公开 PoC（9）</option>
+<option value="暂无经确认的公开 PoC">暂无经确认的公开 PoC（8）</option></select>
+    <label class="check"><input id="train" type="checkbox"> 只看值得培训</label>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2026-138480", "product": "Booknetic", "section": "有公开 PoC", "type": "SQL 注入", "role": "远程入口", "pre": "网络可达 · 未认证 · 站点启用预约面板", "score": "9.3", "kev": false, "training": "是", "impact": "预约面板在未登录时把调用方提供的服务条件送进数据库查询，可据此读取库内数据。", "today": "NVD 于 12 月 5 日入库。6.2.0 已修复。插件在 CodeCanyon 销售。", "poc": "有。Patchstack 记录，另有独立研究仓库。", "training_note": "适合讲面向访客的预约接口直接拼查询。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "Patchstack", "url": "https://patchstack.com/database/wordpress/plugin/booknetic/vulnerability/wordpress-booknetic-plugin-6-2-0-sql-injection-vulnerability?_s_id=cve"}, {"name": "研究仓库", "url": "https://github.com/rxsklife/CVE-2026-138480"}], "affected": "6.2.0 之前", "fixed": "6.2.0", "description": "Booknetic before 6.2.0 has an unauthenticated SQL injection in the public booking panel. The vendor fix is 6.2.0.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138480"}, {"cve": "CVE-2026-141047", "product": "WordPress 插件 Newsletters", "section": "有公开 PoC", "type": "对象注入", "role": "远程入口", "pre": "网络可达 · 未认证 · 影响取决于站点上是否另有可用对象", "score": "9.8", "kev": false, "training": "是", "impact": "日期字段在未登录路径上进入不受类限制的反序列化。插件和 WordPress 核心自身没有可用的利用链。", "today": "NVD 于 12 月 5 日入库。4.18.3 已修复。", "poc": "有。独立研究仓库。", "training_note": "适合讲反序列化没有限制可实例化的类。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "Patchstack", "url": "https://patchstack.com/database/wordpress/plugin/newsletters-lite/vulnerability/wordpress-newsletters-plugin-4-18-3-php-object-injection-vulnerability?_s_id=cve"}, {"name": "研究仓库", "url": "https://github.com/rxsklife/CVE-2026-141047"}], "affected": "4.18.3 之前", "fixed": "4.18.3", "description": "The Newsletters plugin for WordPress before 4.18.3 deserializes a date field on an unauthenticated path without restricting classes. No gadget chain ships in the plugin or in WordPress core.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141047"}, {"cve": "CVE-2026-145572", "product": "Verbb Formie（Craft CMS）", "section": "有公开 PoC", "type": "模板注入", "role": "远程入口", "pre": "网络可达 · 未认证 · 站点有公开表单", "score": "8.8", "kev": false, "training": "是", "impact": "公开表单把查询参数并进跳转地址后再按模板渲染，未登录提交者可以读到安全密钥和数据库连接信息。", "today": "NVD 于 12 月 5 日入库。修复版本 1.7.0、2.2.34、3.1.37。", "poc": "有检测型 PoC。VulnCheck 与 GHSA 都能对上。", "training_note": "适合讲跳转地址被当成模板。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "GHSA", "url": "https://github.com/verbb/formie/security/advisories/GHSA-g66r-rqjj-3fr2"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/formie-1.4.22-before-1.7.0-2.2.34-and-3.1.37-ssti-via-redirect-url"}], "affected": "1.4.22 至 1.7.0 之前、2.x 至 2.2.34 之前、3.x 至 3.1.37 之前", "fixed": "1.7.0、2.2.34、3.1.37", "description": "Formie for Craft CMS renders query parameters inside redirect URLs. An unauthenticated visitor who can submit a public form can read secrets such as the Craft security key and the database DSN. Fixed in 1.7.0, 2.2.34, and 3.1.37.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145572"}, {"cve": "CVE-2026-145558", "product": "WuKongIM", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证 · 管理接口仍使用默认 JWT 密钥", "score": "8.8", "kev": false, "training": "是", "impact": "管理接口沿用产品自带的默认 JWT 密钥时，未认证调用者可以读取消息历史，并管理连接、槽位和频道。", "today": "NVD 于 12 月 5 日入库。受影响范围止于 2.2.5-20260422。3.0.0 及以后不在公告范围内，v3.1.0 已于 12 月 4 日发布。", "poc": "有。研究笔记与 VulnCheck 都能对上。", "training_note": "适合讲示例密钥进了默认配置。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/wukongim-2.0.8-20241129-through-2.2.5-20260422-manager-api-authentication-bypass-via-default-jwt-secret"}, {"name": "研究笔记", "url": "https://hackmd.io/@hieund/wukongim-default-jwt-secret-manager-api-auth-bypass"}, {"name": "PR 1167", "url": "https://github.com/WuKongIM/WuKongIM/pull/1167"}], "affected": "2.0.8-20241129 至 2.2.5-20260422", "fixed": "3.0.0 起不在公告范围", "description": "WuKongIM 2.0.8-20241129 through 2.2.5-20260422 accepts the product's default JWT secret on the manager API. An unauthenticated caller can read message history and manage connections, slots, and channels. Releases from 3.0.0 are outside the stated range.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145558"}, {"cve": "CVE-2026-145493", "product": "next-auth", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证 · 应用使用 withAuth 中间件", "score": "6.3", "kev": false, "training": "是", "impact": "withAuth 用前缀判断哪些路径免登录，未认证请求可以到达本应检查会话的路由。", "today": "NVD 于 12 月 5 日入库。4.24.15 仍是目前最新的 4.x 发布，公告范围内还没有更高的修复版。", "poc": "有检测型 PoC。VulnCheck 与源码位置都能对上。", "training_note": "适合讲放行规则用前缀，邻居路径被一起放过。", "watch": "不进入 watchlist。已有检测型 PoC，但 4.x 还没有更新的修复发布。", "related": "", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/next-auth-4.2.0-through-4.24.15-authentication-bypass-via-withauth-middleware-path-prefix"}, {"name": "中间件源码", "url": "https://github.com/nextauthjs/next-auth/blob/next-auth%404.24.15/packages/next-auth/src/next/middleware.ts#L109-L119"}], "affected": "4.2.0 至 4.24.15", "fixed": "", "description": "next-auth 4.2.0 through 4.24.15 skips the session check in withAuth when the request path matches an unbounded prefix. 4.24.15 is still the latest 4.x release.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145493"}, {"cve": "CVE-2026-145571", "product": "Mesop", "section": "有公开 PoC", "type": "属性污染", "role": "远程入口", "pre": "网络可达 · 未认证 · 能向界面状态接口提交数据", "score": "8.3", "kev": false, "training": "是", "impact": "未认证调用者提交的界面状态会写进类上共享的可变属性，从而改到所有会话共用的配置或角色数据。", "today": "NVD 于 12 月 5 日入库。1.3.5 已修复。", "poc": "有检测型 PoC。VulnCheck 与 GHSA 都能对上。", "training_note": "适合讲客户端状态写进了类属性，而不是实例。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "GHSA", "url": "https://github.com/mesop-dev/mesop/security/advisories/GHSA-683v-j9wx-qrw3"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/mesop-before-1.3.5-class-attribute-pollution-via-userevent-state-restore"}], "affected": "1.3.5 之前", "fixed": "1.3.5", "description": "Mesop before 1.3.5 copies untrusted UI state onto shared class attributes. An unauthenticated caller can change configuration or role data seen by every session. Fixed in 1.3.5.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145571"}, {"cve": "CVE-2026-145489", "product": "tar-fs", "section": "有公开 PoC", "type": "路径穿越", "role": "供应链", "pre": "处理不可信压缩包 · 需要应用去解压", "score": "7.1", "kev": false, "training": "是", "impact": "解压时后写入的条目可以穿过先前的符号链接，在目标目录之外读写文件。", "today": "NVD 于 12 月 5 日入库。2.1.6 与 3.1.4 已修复。", "poc": "有检测型 PoC。VulnCheck 与上游对比都能对上。", "training_note": "适合讲符号链接和路径片段要放在一起检查。", "watch": "不进入 watchlist。", "related": "", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/tar-fs-before-2.1.6-and-3-x-before-3.1.4-symlink-validation-bypass-via-nested-symlinks"}, {"name": "3.1.4 对比", "url": "https://github.com/mafintosh/tar-fs/compare/v3.1.3...v3.1.4"}], "affected": "2.1.6 之前、3.1.4 之前", "fixed": "2.1.6、3.1.4", "description": "tar-fs before 2.1.6 and 3.x before 3.1.4 follows a symlink created earlier in the same archive, so a later entry can read or write outside the destination directory.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145489"}, {"cve": "CVE-2026-145552", "product": "ProFTPD", "section": "有公开 PoC", "type": "访问控制", "role": "远程已认证", "pre": "网络可达 · 已有普通账户 · 站点使用 DefaultRoot 或 Limit", "score": "7.6", "kev": false, "training": "是", "impact": "已登录的普通账户可以在一次被拒绝的匿名登录之后，仍按旧的根目录限制访问本应被挡住的路径。", "today": "NVD 于 12 月 5 日入库。修复在 PR 2535。1.3.9f 与 1.3.10rc6 仍是目前的发布标签。", "poc": "有检测型 PoC。VulnCheck 与上游 PR 都能对上。", "training_note": "适合讲失败的登录把会话里的根目录状态留下了。", "watch": "不进入 watchlist。修复尚未发版。", "related": "同批还有 CVE-2026-145553、CVE-2026-145554、CVE-2026-145555。", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/proftpd-through-1.3-9f-and-1.3-10rc6-defaultroot-and-limit-bypass-via-mod-auth-c"}, {"name": "PR 2535", "url": "https://github.com/proftpd/proftpd/pull/2535"}], "affected": "1.3.9f 及更早、1.3.10rc1 至 1.3.10rc6", "fixed": "", "description": "ProFTPD through 1.3.9f and 1.3.10 release candidates through rc6 keep a stale chroot path after a refused anonymous login. An authenticated user can then reach paths that DefaultRoot and Limit were meant to deny. The fix is in PR 2535 and is not yet a tagged release.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145552"}, {"cve": "CVE-2026-145494", "product": "Hypercorn", "section": "有公开 PoC", "type": "请求头伪造", "role": "远程入口", "pre": "网络可达 · 未认证 · 应用把代理头当成身份", "score": "6.3", "kev": false, "training": "是", "impact": "WSGI 环境把下划线和连字符当成同一个头名，应用可能把外部传入的值当成网关注入的身份。", "today": "NVD 于 12 月 5 日入库。0.18.0 仍是最新标签，还没有修复发布。", "poc": "有检测型 PoC。VulnCheck 与源码位置都能对上。", "training_note": "适合讲网关信任的头和外部传入的头撞了名。", "watch": "不进入 watchlist。已有检测型 PoC，但还没有修复发布。", "related": "", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/hypercorn-through-0.18.0-wsgi-header-spoofing-via-underscore-header-names"}, {"name": "源码", "url": "https://github.com/pgjones/hypercorn/blob/0.18.0/src/hypercorn/app_wrappers.py#L150-L167"}], "affected": "0.18.0 及更早", "fixed": "", "description": "Hypercorn through 0.18.0 folds underscore and hyphen header names into the same WSGI key. A client can supply the underscored form of a header that a reverse proxy only strips in hyphenated form.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145494"}, {"cve": "CVE-2026-142640", "product": "WordPress 插件 FireBox", "section": "暂无经确认的公开 PoC", "type": "账户接管", "role": "远程入口", "pre": "网络可达 · 未认证需要页面上有核心搜索区块 · 否则需要贡献者", "score": "9.8", "kev": false, "training": "是", "impact": "短代码属性被当成导航菜单的回调。站点展示了核心搜索区块时，未登录攻击者可以控制一个已经存在的管理员账户。", "today": "NVD 于 12 月 5 日入库。受影响至 3.1.17，目录现行版本为 3.1.19。", "poc": "否。Wordfence 公告写了成因，未见独立利用仓库。", "training_note": "适合讲短代码属性进了回调，以及核心区块会替攻击者执行短代码。", "watch": "进入 watchlist。同模式的 Essential Widgets CVE-2026-142685 记在同一行。", "related": "Essential Widgets CVE-2026-142685，3.2.1 及更早，目录现行 3.2.2。", "sources": [{"name": "Wordfence", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/433e3e57-579f-43ef-9a1a-5f1fcac0daef?source=cve"}], "affected": "3.1.17 及更早", "fixed": "3.1.19", "description": "The FireBox plugin for WordPress through 3.1.17 passes a shortcode attribute through as a navigation-menu callback. Unauthenticated takeover of an existing administrator account requires the core Search block to be shown; otherwise a contributor or higher is required. The plugin directory currently lists 3.1.19.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142640"}, {"cve": "CVE-2026-142685", "product": "WordPress 插件 Essential Widgets", "section": "暂无经确认的公开 PoC", "type": "账户接管", "role": "远程入口", "pre": "网络可达 · 未认证", "score": "9.8", "kev": false, "training": "是", "impact": "标签云短代码把调用者指定的函数交给核心去执行，未登录攻击者可能因此拿到已有管理员的会话。", "today": "NVD 于 12 月 5 日入库。受影响至 3.2.1，目录现行版本为 3.2.2。", "poc": "否。Wordfence 公告写了成因，未见独立利用仓库。", "training_note": "适合讲同一类回调问题：小工具保存路径做了校验，短代码路径没有。", "watch": "与 FireBox CVE-2026-142640 一起跟踪，不另开一行。", "related": "", "sources": [{"name": "Wordfence", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/f0b55cf5-1749-46c6-803c-de9e3a5815cf?source=cve"}], "affected": "3.2.1 及更早", "fixed": "3.2.2", "description": "The Essential Widgets plugin for WordPress through 3.2.1 passes a tag-cloud shortcode attribute to a core callback. An unauthenticated attacker can obtain a session for an existing administrator. The widget save path validates the callback; the shortcode path did not. The plugin directory currently lists 3.2.2.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-142685"}, {"cve": "CVE-2026-116527", "product": "WordPress 插件 A2Reviews", "section": "暂无经确认的公开 PoC", "type": "认证缺失", "role": "远程入口", "pre": "网络可达 · 未认证 · 默认安装", "score": "未评分", "kev": false, "training": "是", "impact": "默认安装下，未认证攻击者可以创建一把绑定到管理员、同时具备读写权限的 WooCommerce REST 密钥。", "today": "NVD 于 12 月 5 日入库，尚未给出分数。1.3.0 已修复，目录现行版本为 1.3.2。", "poc": "否。公开页面只有 WPScan 条目。", "training_note": "适合讲引导接口的校验材料在默认状态下是空的或可公开推算的。", "watch": "进入 watchlist。", "related": "", "sources": [{"name": "WPScan", "url": "https://wpscan.com/vulnerability/12ba2318-7cb6-4a5a-a92e-5cec3a62c335/"}], "affected": "1.3.0 之前", "fixed": "1.3.0", "description": "A2Reviews for WordPress before 1.3.0 accepts a bootstrap request whose authorization material is empty or derived from public information in the default install. An unauthenticated attacker can create a WooCommerce REST API key with read and write access bound to an administrator.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116527"}, {"cve": "CVE-2026-118203", "product": "WordPress 插件 Events Manager", "section": "暂无经确认的公开 PoC", "type": "信息泄露", "role": "远程入口", "pre": "网络可达 · 未认证 · 站点有已发布活动", "score": "7.5", "kev": false, "training": "是", "impact": "未登录请求可以读到活动所有者的姓名、账户名、邮箱、电话，以及用户元数据里的二次验证密钥和接口密钥。", "today": "NVD 于 12 月 5 日入库。7.4.11 已修复，目录现行版本为 7.9。", "poc": "否。未见独立利用仓库。", "training_note": "适合讲输出模板把联系人元数据回显给了匿名请求。", "watch": "进入 watchlist。", "related": "", "sources": [{"name": "Wordfence", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/0f3817e0-08b5-47a6-8190-90273d243fc4?source=cve"}], "affected": "7.4.10 及更早", "fixed": "7.4.11", "description": "Events Manager for WordPress through 7.4.10 lets an unauthenticated caller read the event owner's contact details and arbitrary user meta, including second-factor secrets and API keys, when any event is published. Fixed in 7.4.11.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-118203"}, {"cve": "CVE-2026-138520", "product": "VikBooking", "section": "暂无经确认的公开 PoC", "type": "文件包含", "role": "远程入口", "pre": "网络可达 · 未认证", "score": "9.8", "kev": false, "training": "是", "impact": "未认证的本地文件包含。公告没有展开路径细节。", "today": "NVD 于 12 月 5 日入库。1.8.23 已修复。", "poc": "否。仅有 Patchstack 条目。", "training_note": "适合讲预订插件上的未认证文件包含。", "watch": "进入 watchlist。", "related": "", "sources": [{"name": "Patchstack", "url": "https://patchstack.com/database/wordpress/plugin/vikbooking/vulnerability/wordpress-vikbooking-hotel-booking-engine-pms-plugin-1-8-23-local-file-inclusion-vulnerability?_s_id=cve"}], "affected": "1.8.23 之前", "fixed": "1.8.23", "description": "VikBooking before 1.8.23 has an unauthenticated local file inclusion. Fixed in 1.8.23. The public advisory does not include exploit code.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138520"}, {"cve": "CVE-2026-141060", "product": "WooCommerce Multilingual & Multicurrency", "section": "暂无经确认的公开 PoC", "type": "代码注入", "role": "远程入口", "pre": "网络可达 · 未认证", "score": "9.4", "kev": false, "training": "是", "impact": "Patchstack 记为未认证代码注入。这是 WPML 系里常见的多币种插件。", "today": "NVD 于 12 月 5 日入库。5.9.2 已修复。", "poc": "否。仅有 Patchstack 条目。", "training_note": "适合讲常见电商插件上的未认证代码注入。", "watch": "进入 watchlist。", "related": "", "sources": [{"name": "Patchstack", "url": "https://patchstack.com/database/wordpress/plugin/woocommerce-multilingual/vulnerability/wordpress-woocommerce-multilingual-multicurrency-plugin-5-9-2-arbitrary-code-execution-vulnerability?_s_id=cve"}], "affected": "5.9.2 之前", "fixed": "5.9.2", "description": "WooCommerce Multilingual & Multicurrency before 5.9.2 is listed by Patchstack as unauthenticated code injection. Fixed in 5.9.2. No public exploit repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141060"}, {"cve": "CVE-2026-141996", "product": "undici", "section": "暂无经确认的公开 PoC", "type": "证书校验", "role": "供应链", "pre": "应用跟随重定向 · 第一次请求带有 TLS 服务器名", "score": "7.4", "kev": false, "training": "是", "impact": "跨源重定向之后，仍用第一次请求的 TLS 服务器名去校验证书，目标站点的证书对上了错误的名字。", "today": "NVD 于 12 月 5 日入库。修复版本 6.29.2、7.30.4、8.14.1。", "poc": "否。公告未附独立利用代码。", "training_note": "适合讲重定向以后证书要按新的主机名重查。", "watch": "进入 watchlist。补丁已出，一周内无 PoC 则降级。", "related": "同日还有多条 undici 拒绝服务、缓存和代理 TLS 选项问题，不单列。", "sources": [{"name": "GHSA", "url": "https://github.com/nodejs/undici/security/advisories/GHSA-fgj4-8x8v-fqhm"}], "affected": "6.8.0 至 6.29.2 之前、7.0.0 至 7.30.4 之前、8.0.0 至 8.14.1 之前", "fixed": "6.29.2、7.30.4、8.14.1", "description": "undici reuses the first request's TLS server name when following a cross-origin redirect, so the next host's certificate is checked against the wrong name. Fixed in 6.29.2, 7.30.4, and 8.14.1.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141996"}, {"cve": "CVE-2026-136895", "product": "WordPress 插件 Arigato Autoresponder", "section": "暂无经确认的公开 PoC", "type": "SQL 注入", "role": "远程入口", "pre": "网络可达 · 未认证 · 站点使用该表单", "score": "7.5", "kev": false, "training": "是", "impact": "未登录提交的表单姓名字段会进入已有 SQL 查询，可用来读取数据库。", "today": "NVD 于 12 月 5 日入库。2.7.2.9 已修复。", "poc": "否。未见独立利用仓库。", "training_note": "适合讲公开表单字段进了查询。", "watch": "不进入 watchlist。补丁已出，严重度低于同日的未认证接管。", "related": "", "sources": [{"name": "Wordfence", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/189cb91b-bda2-47f5-af5c-9b25a86c9352?source=cve"}], "affected": "2.7.2.8 及更早", "fixed": "2.7.2.9", "description": "The Arigato Autoresponder and Newsletter plugin for WordPress through 2.7.2.8 places an unauthenticated form name field into an existing SQL query. Fixed in 2.7.2.9.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136895"}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const section = document.getElementById("section");
+const train = document.getElementById("train");
+const kev = document.getElementById("kev");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (section.value && card.section !== section.value) return false;
+    if (train.checked && card.training !== "是") return false;
+    if (kev.checked && !card.kev) return false;
+    if (!query) return true;
+    const hay = [card.cve, card.product, card.type, card.impact, card.today].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = (card.sources || []).map((item) => `<li>${esc(item.name)} · <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    const related = card.related ? `<div class="meta">关联：${esc(card.related)}</div>` : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.section)}</span>
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        <span class="tag">培训 ${esc(card.training)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <div class="meta">今日：${esc(card.today)}</div>
+      <div class="meta">PoC：${esc(card.poc)}</div>
+      <div class="meta">培训：${esc(card.training_note)}</div>
+      <div class="meta">跟踪：${esc(card.watch)}</div>
+      ${related}
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">NVD 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, section].forEach((node) => node.addEventListener("input", resetPage));
+train.addEventListener("change", resetPage);
+kev.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>
