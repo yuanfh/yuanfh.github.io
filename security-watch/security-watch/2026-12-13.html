@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞简报 2026-12-13</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead, .note { color: var(--muted); margin: 0 0 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>漏洞简报 2026-12-13</h1>
+  <p class="lead">窗口：2026-12-12 09:15 至 2026-12-13 09:15（北京时间），接上一日简报。NVD 新增 179 条，CVSS ≥ 7 的有 75 条。这一页只收 Web、云、身份和常见企业组件。</p>
+  <p class="note">Mint 与 Hanko 有公告内复现；External Secrets 仍无修复版本。不写利用步骤。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="section" aria-label="分组"><option value="">全部分组</option><option value="有公开 PoC">有公开 PoC（10）</option>
+<option value="暂无经确认的公开 PoC">暂无经确认的公开 PoC（4）</option></select>
+    <label class="check"><input id="train" type="checkbox"> 只看值得培训</label>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2026-150644", "product": "Hanko", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证 · 没有配置 secret_keys", "score": "8.6", "kev": false, "training": "是", "impact": "未设置密钥时，第三方登录状态用了一把公开的默认密钥。未认证调用者可以伪造状态并拿到别人的会话。", "today": "NVD 于 12 月 12 日入库。3.2.1 及更早受影响。3.2.2 已修复。公告有复现标题，这里不转述，也不重复默认密钥。", "poc": "有。公告内复现。VulnCheck 与 GHSA 对得上。默认密钥不写入本页。", "training_note": "适合讲默认密钥通过了「至少有一把密钥」的检查。", "watch": "不进入 watchlist。已有公告内复现。", "related": "只影响没有自行配置密钥的部署。", "sources": [{"name": "GHSA", "url": "https://github.com/teamhanko/hanko/security/advisories/GHSA-f69f-xmgp-jr7p"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/hanko-before-3.2.2-account-takeover-via-hard-coded-default-secret-key"}], "affected": "3.2.1 及更早", "fixed": "3.2.2", "description": "Hanko through 3.2.1 falls back to a publicly known default secret when secret_keys is unset. An unauthenticated caller can forge third-party login state and obtain another user's session. Fixed in 3.2.2. CVSS 4.0 is 8.6. The GitHub advisory rates it critical and contains a reproduction section that is not repeated here. The default secret value is not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150644"}, {"cve": "CVE-2026-150674", "product": "better-auth", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证 · 使用 emailOTP · 数据库不区分重音", "score": "9.1", "kev": false, "training": "是", "impact": "数据库不区分重音时，未认证调用者可以用只差重音的邮箱重置对方密码。", "today": "NVD 于 12 月 12 日入库。1.3.7 至 1.7.16 之前，以及 1.8.0-beta.5 之前的 beta 受影响。公告把验证码次数和改邮箱写在一起，综合分是 4.8。", "poc": "有检测型 PoC。VulnCheck 与 GHSA 对得上。公告没有复现标题。", "training_note": "适合讲查找账号和收取验证码的地址不是同一个。", "watch": "不进入 watchlist。", "related": "改邮箱验证码默认关闭。验证码次数在并发下可以少计，不是这一条的分数。", "sources": [{"name": "GHSA", "url": "https://github.com/better-auth/better-auth/security/advisories/GHSA-2f9c-7xj7-gh55"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/better-auth-1.3.7-before-1.7.16-and-1.8.0-beta.0-before-1.8.0-beta.5-account-takeover-via-emailotp"}], "affected": "1.3.7 至 1.7.16 之前、1.8.0-beta.0 至 1.8.0-beta.5 之前", "fixed": "1.7.16、1.8.0-beta.5", "description": "better-auth emailOTP from 1.3.7 before 1.7.16, and from 1.8.0-beta.0 before 1.8.0-beta.5, can reset another user's password when the database collation ignores accents and the caller receives mail at an accent-variant of that address. NVD CVSS 4.0 is 9.1. The advisory also covers a raced OTP attempt counter and email-change codes, and the advisory API score is 4.8. Fixed in 1.7.16 and 1.8.0-beta.5. VulnCheck matches the advisory. There is no reproduction heading. The reproduction is not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150674"}, {"cve": "CVE-2026-150675", "product": "@better-auth/electron", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 注册了 electron 插件 · 用户开了双因素 · 调用者知道密码", "score": "9.1", "kev": false, "training": "是", "impact": "知道密码的人可以在第二因素之前换到桌面登录码。同一次公告里，登录应答还可能带回服务密钥。", "today": "NVD 于 12 月 12 日入库。修复版本与 emailOTP 相同。插件如果曾经开过，升级后还要轮换密钥。", "poc": "有检测型 PoC。VulnCheck 对得上双因素这一条。这里不转述应答字段。", "training_note": "适合讲第二因素还没过，登录码已经发出。", "watch": "不进入 watchlist。", "related": "服务密钥出现在登录应答里，没有单独的 CVE。卸掉插件只能当临时办法。", "sources": [{"name": "GHSA", "url": "https://github.com/better-auth/better-auth/security/advisories/GHSA-9p5w-h4pr-fcrc"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/better-auth-electron-1.5.0-beta.12-before-1.7.16-and-1.8.0-beta.0-before-1.8.0-beta.5-2fa-bypass"}], "affected": "1.5.0-beta.12 至 1.7.16 之前、1.8.0-beta.0 至 1.8.0-beta.5 之前", "fixed": "1.7.16、1.8.0-beta.5", "description": "@better-auth/electron from 1.5.0-beta.12 before 1.7.16, and from 1.8.0-beta.0 before 1.8.0-beta.5, can issue a desktop sign-in code before two-factor authentication is checked. Someone who knows the password can exchange that code for a session. The same advisory says a sign-in response can also include the server auth secret and configured social client secrets, which must be rotated if the plugin was enabled. That disclosure does not have its own CVE. Fixed in 1.7.16 and 1.8.0-beta.5. NVD CVSS 4.0 for the two-factor issue is 9.1. VulnCheck matches that issue. Response fields are not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150675"}, {"cve": "CVE-2026-144982", "product": "mint", "section": "有公开 PoC", "type": "证书校验", "role": "客户端所信任的网络", "pre": "客户端信任库里有终端证书 · 默认系统信任库不受影响", "score": "9.1", "kev": false, "training": "是", "impact": "信任库里放了终端证书时，网络上的人可以冒充任意主机，读写这名客户端的流量。", "today": "GHSA 于 12 月 12 日 17:57 UTC 公开，NVD 同日入库。0.1.0 至 1.12.0 之前受影响。1.12.0 已修复。", "poc": "有。公告内复现。这里不转述。", "training_note": "适合讲部分链处理把终端证书当成了信任锚，主机名检查被跳过。", "watch": "不进入 watchlist。", "related": "同一窗口还有多条资源耗尽，不进主表。", "sources": [{"name": "GHSA", "url": "https://github.com/elixir-mint/mint/security/advisories/GHSA-7hwx-r6jm-pwgw"}], "affected": "0.1.0 至 1.12.0 之前", "fixed": "1.12.0", "description": "elixir-mint before 1.12.0 installs a default partial_chain handler that can treat an end-entity certificate in the trust store as a trusted anchor and then skip the hostname check. A network attacker can impersonate any host to a client that pinned a server certificate this way. The default operating-system trust store does not match this handler, so default configurations are not affected. Fixed in 1.12.0. CVSS 4.0 is 9.1. The advisory was published on 2026-12-12 and contains a reproduction section that is not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144982"}, {"cve": "CVE-2026-150683", "product": "Incus", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 持有受限 TLS 证书 · 请求被集群转发", "score": "9.4", "kev": false, "training": "是", "impact": "集群转发请求上的调用者头可以被伪造成本地管理员，受限证书从而拿到整个集群。", "today": "NVD 于 12 月 12 日入库。7.7.0 已修复。与昨天的 OIDC CVE-2026-150341 不是同一条。批量目录不作为依据。", "poc": "有检测型 PoC。VulnCheck 与 GHSA 对得上。这里不转述头的名字用法。", "training_note": "适合讲转发头被当成了调用者身份。", "watch": "不进入 watchlist。", "related": "CVE-2026-150681、CVE-2026-150682、CVE-2026-150684、CVE-2026-150685，修复都在 7.7.0。", "sources": [{"name": "GHSA", "url": "https://github.com/lxc/incus/security/advisories/GHSA-9m5m-cr24-m367"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/incus-before-7.7.0-authentication-bypass-via-cluster-forwarded-requestor-headers"}], "affected": "7.7.0 之前", "fixed": "7.7.0", "description": "Incus before 7.7.0 lets a holder of a restricted TLS certificate impersonate another user, including a local administrator, by supplying forwarded requestor headers on a cluster-forwarded request. Fixed in 7.7.0. CVSS 4.0 is 9.4. VulnCheck matches the advisory. The same release also fixes CVE-2026-150681, CVE-2026-150682, CVE-2026-150684, and CVE-2026-150685. This is a different issue from yesterday's OIDC advisory CVE-2026-150341. A same-day bulk repository is not the basis of this judgment. Header usage is not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150683"}, {"cve": "CVE-2026-150514", "product": "socket-proxy", "section": "有公开 PoC", "type": "访问控制", "role": "已获授权的客户端", "pre": "已被允许创建容器、Swarm 服务或卷 · 通常在相邻网络", "score": "9.4", "kev": false, "training": "是", "impact": "已获授权的客户端可以绕过绑定来源限制，把允许清单之外的宿主机目录挂进容器。", "today": "NVD 于 12 月 12 日入库。1.8.0 至 1.12.3 受影响。1.13.0 已修复。GHSA CVSS 3.1 为 9.6，攻击向量是相邻网络。", "poc": "有检测型 PoC。VulnCheck 与 GHSA 对得上。公告没有复现标题。", "training_note": "适合讲检查只覆盖带版本号的 API 路径。", "watch": "不进入 watchlist。", "related": "已经能创建特权容器的客户端，这份限制本来就不是边界。", "sources": [{"name": "GHSA", "url": "https://github.com/wollomatic/socket-proxy/security/advisories/GHSA-c7vj-4cqh-8cv9"}, {"name": "1.13.0", "url": "https://github.com/wollomatic/socket-proxy/releases/tag/1.13.0"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/wollomatic-socket-proxy-1.8.0-before-1.13.0-bind-mount-restriction-bypass-via-allowbindmountfrom"}], "affected": "1.8.0 至 1.12.3", "fixed": "1.13.0", "description": "wollomatic socket-proxy from 1.8.0 through 1.12.3 does not apply the bind-mount source allowlist to every Docker API form that can create a host mount. A client already allowed to create containers, Swarm services, or volumes can mount a host directory outside that list. Fixed in 1.13.0. NVD CVSS 4.0 is 9.4. The advisory CVSS 3.1 is 9.6 with an adjacent-network vector. VulnCheck matches the advisory. There is no reproduction heading. Clients that can already create privileged containers may have equivalent host access without this bug.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150514"}, {"cve": "CVE-2026-150504", "product": "Wizarr", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 已经知道管理员口令 · 该账户启用了通行密钥", "score": "9.2", "kev": false, "training": "是", "impact": "知道管理员口令的人可以跳过通行密钥这第二因素，直接拿到管理员会话。", "today": "NVD 于 12 月 12 日入库。2025.7.5 至 2026.12.0 之前受影响。2026.12.0 已修复。GHSA CVSS 3.1 为 8.1。", "poc": "有检测型 PoC。VulnCheck 与 GHSA 对得上。公告没有复现标题。", "training_note": "适合讲完成端点没有核对通行密钥是否真的验证过。", "watch": "不进入 watchlist。", "related": "产品是自建的媒体邀请面板。", "sources": [{"name": "GHSA", "url": "https://github.com/wizarrrr/wizarr/security/advisories/GHSA-3wc3-pjc7-wg3m"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/wizarr-2025.7.5-before-2026.12.0-authentication-bypass-via-complete-2fa-passkey"}], "affected": "2025.7.5 至 2026.12.0 之前", "fixed": "2026.12.0", "description": "Wizarr from 2025.7.5 before 2026.12.0 completes admin sign-in after the password step without checking that the passkey ceremony succeeded. Someone who already knows the password can skip the second factor. Fixed in 2026.12.0. NVD CVSS 4.0 is 9.2. The advisory CVSS 3.1 is 8.1. VulnCheck matches the advisory. There is no reproduction heading.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150504"}, {"cve": "CVE-2026-150511", "product": "Wiki.js", "section": "有公开 PoC", "type": "代码执行", "role": "已有仓库写权限", "pre": "使用 Git 存储 · 调用者能写该仓库", "score": "8.7", "kev": false, "training": "是", "impact": "能写仓库的人可以让资源写入跟进符号链接，写到 Git 目录里，再以 Wiki.js 进程的权限执行命令。", "today": "NVD 于 12 月 12 日入库。3.0.0 至 3.3.1 之前受影响。3.3.1 已修复。GHSA 标为 medium。", "poc": "有。公告内复现。这里不转述。", "training_note": "适合讲同步下来的符号链接被写进了 .git。", "watch": "不进入 watchlist。", "related": "不用 Git 存储的安装不受这一条影响。", "sources": [{"name": "GHSA", "url": "https://github.com/requarks/wiki/security/advisories/GHSA-x6q9-c4vx-rf3g"}, {"name": "3.3.1", "url": "https://github.com/requarks/wiki/releases/tag/3.3.1"}], "affected": "3.0.0 至 3.3.1 之前", "fixed": "3.3.1", "description": "Wiki.js from 3.0.0 before 3.3.1 follows a symlink committed to a Git storage repository and can write inside the .git directory, where a crafted config can run commands as the Wiki.js process. The caller needs write access to that repository. Fixed in 3.3.1. NVD CVSS 4.0 is 8.7. The advisory severity is medium and it contains a reproduction section that is not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150511"}, {"cve": "CVE-2026-150516", "product": "Hacdias WebDAV", "section": "有公开 PoC", "type": "访问控制", "role": "远程入口", "pre": "已登录，或没有启用用户 · 路径规则比实际访问的集合更宽", "score": "8.6", "kev": false, "training": "是", "impact": "路径规则看的是还没解开的请求路径，更宽的规则又盖住了集合本身。没启用用户时可以不登录。", "today": "NVD 于 12 月 12 日入库。5.14.2 修了点段路径 CVE-2026-150515。5.15.1 修了集合被宽规则盖住的这一条。", "poc": "有。两条公告都有复现标题。这里不转述路径。", "training_note": "适合讲规则匹配的路径和实际碰到的集合不是同一层。", "watch": "不进入 watchlist。本行代表这一对。", "related": "CVE-2026-150515，5.14.2 已修复。只升到 5.14.2 盖不住这一条。", "sources": [{"name": "5.15.1 公告", "url": "https://github.com/hacdias/webdav/security/advisories/GHSA-93vf-vcw9-7v4f"}, {"name": "5.14.2 公告", "url": "https://github.com/hacdias/webdav/security/advisories/GHSA-chxv-mvjv-f92j"}], "affected": "5.14.2 之前、5.14.2 至 5.15.1 之前", "fixed": "5.15.1", "description": "Hacdias WebDAV before 5.15.1 applies path rules to unresolved request paths and lets a broader rule cover a bare collection. CVE-2026-150515, fixed in 5.14.2, is the unresolved-path issue. CVE-2026-150516, fixed in 5.15.1, is the collection-shadowing follow-up. CVSS 4.0 is 8.6 for each. When no users are configured, the later issue can be reached without signing in. Both advisories contain a reproduction section. Paths from those sections are not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150516"}, {"cve": "CVE-2026-150513", "product": "nginx-sso", "section": "有公开 PoC", "type": "访问控制", "role": "已登录用户", "pre": "已登录 · 同时属于允许组和拒绝组", "score": "8.6", "kev": false, "training": "是", "impact": "访问检查碰到第一个匹配的组就返回，拒绝规则可以不生效。", "today": "NVD 于 12 月 12 日入库。0.27.8 之前受影响。0.27.8 已修复。", "poc": "有检测型 PoC。VulnCheck 与 GHSA 对得上。公告没有复现标题。", "training_note": "适合讲组的先后决定了拒绝有没有生效。", "watch": "不进入 watchlist。", "sources": [{"name": "GHSA", "url": "https://github.com/Luzifer/nginx-sso/security/advisories/GHSA-8vcm-4gq3-w9fr"}, {"name": "0.27.8", "url": "https://github.com/Luzifer/nginx-sso/releases/tag/v0.27.8"}], "affected": "0.27.8 之前", "fixed": "0.27.8", "description": "nginx-sso before 0.27.8 returns on the first matching group in an ACL check. A signed-in user who is in both an allow group and a deny group can reach a backend the deny rule was meant to block, depending on group order. Fixed in 0.27.8. CVSS 4.0 is 8.6. VulnCheck matches the advisory. There is no reproduction heading.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150513"}, {"cve": "CVE-2026-130877", "product": "External Secrets Operator", "section": "暂无经确认的公开 PoC", "type": "提权", "role": "已登录租户", "pre": "已登录 · 能在命名空间里管理 ExternalSecret 一类资源 · OpenShift 上的该操作器", "score": "9.9", "kev": false, "training": "是", "impact": "能管理密钥资源的已登录用户可以让控制器把服务账户令牌交到调用者指定的地址，再拿到集群管理员。", "today": "Red Hat 于 12 月 12 日 17:00 UTC 公开。NVD 同日入库。还没有修复版本。默认 edit 和 admin 带有所需权限。", "poc": "未见公开 PoC。公告和漏洞库都没有利用代码。", "training_note": "适合讲租户的编辑权够到了操作器的集群令牌。", "watch": "进入 watchlist。修复版本公布前不按一周降级。", "related": "Red Hat 评为 Important，CVSS 3.1 为 9.9。", "sources": [{"name": "Red Hat", "url": "https://access.redhat.com/security/cve/CVE-2026-130877"}, {"name": "RHSB-2026-022", "url": "https://access.redhat.com/security/vulnerabilities/RHSB-2026-022"}], "affected": "OpenShift 上的 External Secrets Operator，修复版本未公布", "fixed": "尚未公布", "description": "External Secrets Operator on OpenShift lets an authenticated user who can manage secret custom resources point the controller at an attacker-controlled provider so that the controller sends its service-account token there. That token can be used to reach cluster administrator. Red Hat rates the issue Important, CVSS 3.1 9.9, and says the required permissions are aggregated into the default edit and admin roles. Published 2026-12-12. No fixed build is listed, and no public exploit was found.", "source_url": "https://access.redhat.com/security/cve/CVE-2026-130877"}, {"cve": "CVE-2026-92614", "product": "Events Manager", "section": "暂无经确认的公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证 · 站点启用了该插件自带的 OAuth 服务器", "score": "7.5", "kev": false, "training": "是", "impact": "自带的 OAuth 服务器允许未认证注册客户端，回调主机也没有名单。未认证调用者可以借此接管账户。", "today": "NVD 于 12 月 12 日入库。7.4.3 及更早受影响。7.4.4 已修复，目录现行 7.9。与昨天降级的信息泄露不是同一条。", "poc": "未见公开 PoC。公开材料是代码和变更记录。", "training_note": "适合讲动态客户端注册不登录，也不限制回调主机。", "watch": "进入 watchlist。补丁已出。若一周内无 PoC，降级为已修复观察。", "related": "CVE-2026-118203 是另一条信息泄露，今天降级。", "sources": [{"name": "7.4.4 变更", "url": "https://plugins.trac.wordpress.org/changeset?old_path=/events-manager/tags/7.4.3&new_path=/events-manager/tags/7.4.4"}, {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-92614"}], "affected": "7.4.3 及更早", "fixed": "7.4.4", "description": "Events Manager through 7.4.3 ships an OAuth 2.0 authorization server that allows unauthenticated dynamic client registration and does not restrict redirect hosts. An unauthenticated caller can use that to take over an account. Fixed in 7.4.4. The directory's current release is 7.9. CVSS 3.1 is 7.5. No advisory reproduction section and no confirmed exploit repository were found. This is a different issue from CVE-2026-118203.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-92614"}, {"cve": "CVE-2026-121654", "product": "Complianz", "section": "暂无经确认的公开 PoC", "type": "文件读取", "role": "远程入口", "pre": "网络可达 · 未认证 · 评论或同类输入会进到页面 HTML", "score": "8.1", "kev": false, "training": "是", "impact": "Cookie 拦截过滤器把竖线当成引号。未认证调用者可以读到服务器上的文件。", "today": "NVD 于 12 月 12 日入库。7.5.8 及更早受影响。7.5.9 已修复。", "poc": "未见公开 PoC。公开材料是 Wordfence 和代码。", "training_note": "适合讲输出过滤器多认了一种引号。", "watch": "进入 watchlist。补丁已出。若一周内无 PoC，降级为已修复观察。", "sources": [{"name": "Wordfence", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/37eb838a-ef58-409f-b3ee-6c33e2b6719a?source=cve"}, {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121654"}], "affected": "7.5.8 及更早", "fixed": "7.5.9", "description": "Complianz through 7.5.8 treats a pipe as a quote while its cookie-blocker filter scans rendered HTML, so an unauthenticated caller can place a carrier URL in content that is later rendered and read a file from the server. Fixed in 7.5.9. CVSS 3.1 is 8.1. Wordfence records the issue. No confirmed exploit repository was found. The input shape is not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121654"}, {"cve": "CVE-2026-9020", "product": "Simple User Registration", "section": "暂无经确认的公开 PoC", "type": "提权", "role": "远程入口", "pre": "网络可达 · 未认证 · 注册页开放", "score": "8.8", "kev": false, "training": "是", "impact": "注册字段里的角色没有白名单，未认证调用者可以把自己注册成任意角色。", "today": "NVD 于 12 月 12 日入库。6.8 及更早受影响。目录现行 6.9。", "poc": "未见公开 PoC。公开材料是 Wordfence 和代码。", "training_note": "适合讲注册字段里的角色直接进了创建用户。", "watch": "进入 watchlist。补丁已出。若一周内无 PoC，降级为已修复观察。", "related": "插件目录名是 wp-registration，展示名是 MemberHero。", "sources": [{"name": "Wordfence", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/9ccf1503-d9e9-4b3b-ad24-c2c4a4a132c3?source=cve"}, {"name": "目录 6.9", "url": "https://plugins.svn.wordpress.org/wp-registration/trunk/readme.txt"}], "affected": "6.8 及更早", "fixed": "6.9", "description": "Simple User Registration (wp-registration) through 6.8 passes an attacker-supplied role from the registration field array into user creation without an allowlist. An unauthenticated caller can register as an arbitrary role. The directory stable tag is 6.9. CVSS 3.1 is 8.8. Wordfence records the issue. No confirmed exploit repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-9020"}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const section = document.getElementById("section");
+const train = document.getElementById("train");
+const kev = document.getElementById("kev");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (section.value && card.section !== section.value) return false;
+    if (train.checked && card.training !== "是") return false;
+    if (kev.checked && !card.kev) return false;
+    if (!query) return true;
+    const hay = [card.cve, card.product, card.type, card.impact, card.today].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = (card.sources || []).map((item) => `<li>${esc(item.name)} · <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    const related = card.related ? `<div class="meta">关联：${esc(card.related)}</div>` : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.section)}</span>
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        <span class="tag">培训 ${esc(card.training)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <div class="meta">今日：${esc(card.today)}</div>
+      <div class="meta">PoC：${esc(card.poc)}</div>
+      <div class="meta">培训：${esc(card.training_note)}</div>
+      <div class="meta">跟踪：${esc(card.watch)}</div>
+      ${related}
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">NVD 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, section].forEach((node) => node.addEventListener("input", resetPage));
+train.addEventListener("change", resetPage);
+kev.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>
