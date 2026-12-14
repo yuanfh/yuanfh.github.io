@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞简报 2026-12-14</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead, .note { color: var(--muted); margin: 0 0 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>漏洞简报 2026-12-14</h1>
+  <p class="lead">窗口：2026-12-13 09:15 至 2026-12-14 09:15（北京时间），接上一日简报。NVD 新增 197 条，CVSS ≥ 7 的有 56 条。这一页只收 Web、云、身份和常见企业组件。</p>
+  <p class="note">Question2Answer 仍无修复版本；FortiWeb、PaperCut、Ivanti vTM 今天出现公开仓库。不写利用步骤。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="section" aria-label="分组"><option value="">全部分组</option><option value="有公开 PoC">有公开 PoC（10）</option>
+<option value="暂无公开 PoC">暂无公开 PoC（3）</option></select>
+    <label class="check"><input id="train" type="checkbox"> 只看值得培训</label>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2026-151064", "product": "Question2Answer", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证 · 持有退订邮件里的验证码", "score": "9.1", "kev": false, "training": "是", "impact": "退订邮件里的验证码还能用来改密码，而且用过也不作废。拿到这封邮件的人可以接管账户。", "today": "NVD 于 12 月 13 日入库。问题单今天 04:18 UTC 打开，仍未关闭。标签仍是 1.8.8。", "poc": "有检测型 PoC。VulnCheck 与上游问题单对得上。问题单有复现标题，这里不转述。", "training_note": "适合讲退订凭证和重置密码用的是同一段。", "watch": "不进入 watchlist。已有检测型 PoC。没有修复版本，简报里继续点出。", "related": "目录最新标签是 2023 年的 1.8.8。", "sources": [{"name": "问题单", "url": "https://github.com/q2a/question2answer/issues/1019"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/question2answer-through-1.8.8-weak-password-recovery-via-reusable-unsubscribe-emailcode"}], "affected": "1.8.8 及更早", "fixed": "未见", "description": "Question2Answer through 1.8.8 reuses the unsubscribe email code as a password-reset credential and does not consume it. Someone who has that code can take over the account. NVD CVSS 4.0 is 9.1. The upstream issue opened on 2026-12-13 and is still open. The latest tag is still 1.8.8. VulnCheck matches the issue. The issue has a reproduction heading that is not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151064"}, {"cve": "CVE-2026-151059", "product": "SiYuan", "section": "有公开 PoC", "type": "跨站脚本", "role": "远程入口", "pre": "用户审阅不受信任的牌组", "score": "8.7", "kev": false, "training": "是", "impact": "审阅不受信任的牌组时，模板替换发生在净化之后，脚本跑在用户的会话里，可以读改工作区。", "today": "GHSA 于 12 月 12 日 16:43 UTC 公开，NVD 今天入库。公告写升到 3.9.1，仓库标签目前还是 alpha。", "poc": "有检测型 PoC。VulnCheck 与 GHSA 对得上。公告没有复现标题。", "training_note": "适合讲净化做在模板展开之前。", "watch": "不进入 watchlist。", "related": "影响的是桌面或自建知识库在审阅导入牌组时的会话。", "sources": [{"name": "GHSA", "url": "https://github.com/siyuan-note/siyuan/security/advisories/GHSA-qmh5-jw5f-fxfh"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/siyuan-3.9.0-before-3.9.1-stored-xss-via-anki-flashcard-template-rendering"}], "affected": "3.9.0 至 3.9.1 之前", "fixed": "3.9.1（标签仍是 alpha）", "description": "SiYuan 3.9.0 runs script from an untrusted Anki deck while a card is reviewed, because template substitution happens after sanitization. The session can read or modify workspace data. NVD CVSS 4.0 is 8.7. The GitHub advisory rates it critical and was published 2026-12-12. It says to upgrade to 3.9.1. Published tags are still 3.9.1 alphas. VulnCheck matches the advisory. There is no reproduction heading.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151059"}, {"cve": "CVE-2026-151068", "product": "Celery", "section": "有公开 PoC", "type": "明文传输", "role": "路径上的读取", "pre": "结果后端是 CouchDB · 配置了 https · 路径上有人能看流量", "score": "8.2", "kev": false, "training": "是", "impact": "结果后端丢了地址里的 https，改走明文。路径上的人可以读到口令和任务结果。", "today": "NVD 于 12 月 13 日入库。问题单今天打开。合并请求 11253 仍未合并，没有发行号。", "poc": "有检测型 PoC。VulnCheck 与上游问题单、合并请求对得上。没有复现标题。", "training_note": "适合讲配置写了 https，客户端仍按 http 去连。", "watch": "不进入 watchlist。已有检测型 PoC。没有发行号，简报里继续点出。", "related": "只在选用 CouchDB 结果后端时有关。", "sources": [{"name": "问题单", "url": "https://github.com/celery/celery/issues/11249"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/celery-through-5.7.0-cleartext-credential-transmission-via-couchdb-result-backend"}], "affected": "5.7.0 及更早", "fixed": "未见", "description": "Celery through 5.7.0 drops the URL scheme in the CouchDB result backend and uses plaintext HTTP even when the configuration says https. Someone on the path can read basic-auth credentials and task results. NVD CVSS 4.0 is 8.2. The issue opened on 2026-12-13. Pull request 11253 is still open, and there is no release. VulnCheck matches the issue and the pull request. There is no reproduction heading.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151068"}, {"cve": "CVE-2026-151062", "product": "Warpgate", "section": "有公开 PoC", "type": "会话失效", "role": "远程入口", "pre": "已登录用户曾经持有目标角色 · 之后角色被收回或到期", "score": "7.6", "kev": false, "training": "是", "impact": "自助门票在签发时查过角色。角色到期或被收回之后，门票仍然能打开原来的目标。", "today": "NVD 于 12 月 13 日入库。0.31.1 于 12 月 1 日发布。GHSA 标为 medium，NVD CVSS 4.0 为 7.6。", "poc": "有。公告内复现。VulnCheck 与 GHSA 对得上。这里不转述。", "training_note": "适合讲授权查在发门票的时候，使用时不再查。", "watch": "不进入 watchlist。", "related": "0.24.0 至 0.31.1 之前。", "sources": [{"name": "GHSA", "url": "https://github.com/warp-tech/warpgate/security/advisories/GHSA-vv28-4wq5-g7q8"}, {"name": "0.31.1", "url": "https://github.com/warp-tech/warpgate/releases/tag/v0.31.1"}], "affected": "0.24.0 至 0.31.1 之前", "fixed": "0.31.1", "description": "Warpgate from 0.24.0 before 0.31.1 checks a role when a self-service ticket is issued and does not check it again when the ticket is used. After the role expires or is revoked, the ticket still opens the target. NVD CVSS 4.0 is 7.6. The GitHub advisory rates it medium and contains a reproduction section that is not repeated here. Fixed in 0.31.1, released 2026-12-01. VulnCheck matches the advisory.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151062"}, {"cve": "CVE-2026-151060", "product": "Higress", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 调用者已经是某个消费者 · 使用 basic-auth、hmac-auth 或 oauth 插件", "score": "7.2", "kev": false, "training": "是", "impact": "已经登录的消费者可以让网关把自己认成另一个消费者。", "today": "NVD 于 12 月 13 日入库。GHSA 和 2.2.8 都在 11 月 30 日。", "poc": "有。公告内复现。这里不转述。", "training_note": "适合讲身份头先留着调用者带来的值，插件再把自己的值接在后面。", "watch": "不进入 watchlist。", "related": "本行代表 basic-auth、hmac-auth 和 oauth 三个插件。", "sources": [{"name": "GHSA", "url": "https://github.com/higress-group/higress/security/advisories/GHSA-4jx5-gxj3-xx54"}, {"name": "2.2.8", "url": "https://github.com/higress-group/higress/releases/tag/v2.2.8"}], "affected": "2.0.0 至 2.2.8 之前", "fixed": "2.2.8", "description": "Higress from 2.0.0 before 2.2.8 lets an authenticated consumer impersonate another consumer. The basic-auth, hmac-auth, and oauth plugins keep a caller-supplied identity and append the gateway's own value. NVD CVSS 4.0 is 7.2. Fixed in 2.2.8, released 2026-11-30. The GitHub advisory contains a reproduction section that is not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151060"}, {"cve": "CVE-2026-150765", "product": "changedetection.io", "section": "有公开 PoC", "type": "信息泄露", "role": "远程入口", "pre": "网络可达 · 默认安装没有设置口令 · 操作者打开了别的网站", "score": "7.1", "kev": false, "training": "是", "impact": "默认安装把跨源策略开成任意网站。访客的浏览器可以读到实例页面，包括设置页。", "today": "NVD 于 12 月 13 日入库。0.71.3 于 12 月 11 日发布。", "poc": "有。公告内复现。这里不转述。", "training_note": "适合讲没口令的默认安装还反射了任意来源。", "watch": "不进入 watchlist。", "related": "同一次发布还有 RSS 存储型脚本 CVE-2026-150762，不单列。", "sources": [{"name": "GHSA", "url": "https://github.com/dgtlmoon/changedetection.io/security/advisories/GHSA-p4wr-ww9p-6h4v"}, {"name": "0.71.3", "url": "https://github.com/dgtlmoon/changedetection.io/releases/tag/0.71.3"}], "affected": "0.71.3 之前", "fixed": "0.71.3", "description": "changedetection.io before 0.71.3 sends a wildcard cross-origin policy. On a default install with no password, a page the operator opens can read the application, including the settings page. NVD CVSS 4.0 is 7.1. Fixed in 0.71.3, released 2026-12-11. The GitHub advisory contains a reproduction section that is not repeated here. CVE-2026-150762 is a separate stored XSS in the same release.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150765"}, {"cve": "CVE-2026-150763", "product": "ntfy", "section": "有公开 PoC", "type": "授权绕过", "role": "远程入口", "pre": "网络可达 · 已登录 · 管理员用下划线写了主题通配规则", "score": "7.1", "kev": false, "training": "是", "impact": "已登录用户可以预定管理员用下划线通配符盖住的主题，因为规则把下划线当成单字符。", "today": "NVD 于 12 月 13 日入库。2.38.2 于 11 月 24 日发布。", "poc": "有检测型 PoC。VulnCheck 与发行说明对得上。没有复现标题。", "training_note": "适合讲访问规则里的下划线不是字面量。", "watch": "不进入 watchlist。", "related": "同版 CVE-2026-150764 把限额 0 当成不限制，分数 5.3，修复版本相同。", "sources": [{"name": "2.38.2", "url": "https://github.com/binwiederhier/ntfy/releases/tag/v2.38.2"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/ntfy-before-2.38.2-incorrect-authorization-via-underscore-wildcard-topic-reservation"}], "affected": "2.38.2 之前", "fixed": "2.38.2", "description": "ntfy before 2.38.2 lets an authenticated user reserve topics that an administrator wildcard was meant to cover, because the pattern treats an underscore as a single-character match. NVD CVSS 4.0 is 7.1. Fixed in 2.38.2, released 2026-11-24. VulnCheck matches the release notes. There is no reproduction heading. CVE-2026-150764, score 5.3, treats a reservation limit of 0 as unlimited and is fixed in the same release.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150763"}, {"cve": "CVE-2026-151065", "product": "TurboGears", "section": "有公开 PoC", "type": "授权绕过", "role": "远程入口", "pre": "网络可达 · 目标动作有权限装饰，同时配了校验失败的错误处理", "score": "6.9", "kev": false, "training": "是", "impact": "参数没通过校验时，请求改走错误处理，原来的权限装饰不再执行。", "today": "NVD 于 12 月 13 日入库。修复提交 12 月 12 日合入。标签仍是 2.5.1。", "poc": "有检测型 PoC。VulnCheck 与上游提交对得上。", "training_note": "适合讲失败分支没有再跑一遍权限检查。", "watch": "不进入 watchlist。", "related": "2.5.1 及更早。发行标签还没有往前走。", "sources": [{"name": "提交", "url": "https://github.com/TurboGears/tg2/commit/60bab5ce380d191d80ab71fd951ba8f37bdac9fb"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/turbogears-tg2-through-2.5.1-authorization-bypass-via-validation-error-handler"}], "affected": "2.5.1 及更早", "fixed": "提交已合入，标签仍是 2.5.1", "description": "TurboGears through 2.5.1 skips the permission decorator when validation fails and the request is handed to the error handler. An unauthenticated or under-privileged caller can reach that handler. NVD CVSS 4.0 is 6.9. The fix commit merged on 2026-12-12. The latest tag is still 2.5.1. VulnCheck matches the commit.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151065"}, {"cve": "CVE-2026-150766", "product": "Hanko", "section": "有公开 PoC", "type": "信息泄露", "role": "远程入口", "pre": "网络可达 · 未认证 · 口令登录", "score": "6.9", "kev": false, "training": "是", "impact": "未认证调用者可以从口令登录的耗时看出邮箱有没有注册。慢哈希只对已经存在的账户做。", "today": "NVD 于 12 月 13 日入库。GHSA 于 12 月 11 日公开。3.2.2 已修复。昨天的主表是另一条默认密钥。", "poc": "有。公告内复现。这里不转述。", "training_note": "适合讲账号不存在时跳过了慢哈希。", "watch": "不进入 watchlist。", "related": "与 CVE-2026-150644 的默认密钥不是同一条。修复版本都是 3.2.2。", "sources": [{"name": "GHSA", "url": "https://github.com/teamhanko/hanko/security/advisories/GHSA-v9v5-r739-4v77"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/hanko-before-3.2.2-account-enumeration-via-password-login-timing-discrepancy"}], "affected": "3.2.2 之前", "fixed": "3.2.2", "description": "Hanko before 3.2.2 lets an unauthenticated caller learn whether an email is registered by comparing password-login response times. The slow hash runs only for an existing account. NVD CVSS 4.0 is 6.9. Fixed in 3.2.2. The GitHub advisory was published 2026-12-11 and contains a reproduction section that is not repeated here. This is not the default-key issue CVE-2026-150644.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150766"}, {"cve": "CVE-2026-150456", "product": "Microweber", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证", "score": "6.9", "kev": false, "training": "是", "impact": "未认证调用者可以碰到不该公开的接口。NVD 写明利用代码已经公开。", "today": "NVD 于 12 月 13 日入库。2.0.21 于 11 月 19 日发布。独立仓库不附链接。", "poc": "有。NVD 写明利用代码已公开。这里不转述，也不附仓库。", "training_note": "适合讲装完之后，安装和文件接口仍然不登录就能碰到。", "watch": "不进入 watchlist。", "related": "NVD 的分数是缺失认证这一条的 6.9。", "sources": [{"name": "2.0.21", "url": "https://github.com/microweber/microweber/releases/tag/v2.0.21"}, {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150456"}], "affected": "2.0.20 及更早", "fixed": "2.0.21", "description": "Microweber through 2.0.20 exposes interfaces that do not require authentication. NVD CVSS 4.0 is 6.9 and says exploit code is public. Fixed in 2.0.21, released 2026-11-19. The public repository named by NVD is not linked here, and its contents are not repeated.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150456"}, {"cve": "CVE-2026-151084", "product": "Image::ExifTool", "section": "暂无公开 PoC", "type": "代码执行", "role": "处理不受信任的文件", "pre": "进程会拷贝攻击者提供的图片标签", "score": "未评分", "kev": false, "training": "是", "impact": "拷贝标签时，元数据里的一层结构会被当成要执行的代码。", "today": "NVD 于 12 月 13 日入库。13.68 的变更日期是 12 月 10 日，只写了安全更新。", "poc": "否。变更说明和差异里没有复现标题，也没有 VulnCheck。", "training_note": "适合讲读图的库在拷贝标签时执行了元数据里的代码。", "watch": "进入 watchlist。补丁已出。若一周内无 PoC，降级为已修复观察。", "related": "13.20 至 13.68 之前。", "sources": [{"name": "13.68 变更", "url": "https://metacpan.org/release/EXIFTOOL/Image-ExifTool-13.68/changes"}, {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151084"}], "affected": "13.20 至 13.68 之前", "fixed": "13.68", "description": "Image::ExifTool from 13.20 before 13.68 evaluates Perl code from a structure in image metadata while copying tags. Version 13.68, dated 2026-12-10, says only that it is a security update. NVD has no score yet. There is no reproduction heading and no VulnCheck advisory. The way the code is placed in metadata is not described here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151084"}, {"cve": "CVE-2026-129847", "product": "Mail::DKIM2", "section": "暂无公开 PoC", "type": "完整性", "role": "处理不受信任的邮件", "pre": "验签方使用 0.22 至 0.35 之前", "score": "未评分", "kev": false, "training": "是", "impact": "签过名的邮件可以再插进一行不像头的内容，签名仍然通过。", "today": "NVD 于 12 月 14 日 00:17 UTC 入库。0.35 已修复。同一次发布的资源消耗不单列。", "poc": "否。变更记录没有复现标题，也没有 VulnCheck。", "training_note": "适合讲验签丢掉了头区里不像头的那一行。", "watch": "进入 watchlist。补丁已出。若一周内无 PoC，降级为已修复观察。", "related": "本行不代表同库的资源消耗条目。", "sources": [{"name": "0.35 变更", "url": "https://metacpan.org/release/BRONG/Mail-DKIM2-0.35/changes"}, {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129847"}], "affected": "0.22 至 0.35 之前", "fixed": "0.35", "description": "Mail::DKIM2 from 0.22 before 0.35 accepts a signed message after a line that is not a header field is added in the header section. The signature still verifies. Fixed in 0.35. NVD has no score yet. The changelog has no reproduction heading and there is no VulnCheck advisory. Sibling records about resource use are not this issue.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129847"}, {"cve": "CVE-2026-149261", "product": "ClearPress", "section": "暂无公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 应用没有配置自己的会话密钥", "score": "未评分", "kev": false, "training": "是", "impact": "应用没配会话密钥时，用的是写在代码里的默认值，别人可以伪造会话。", "today": "NVD 于 12 月 14 日 00:17 UTC 入库。2026.12.13 已修复。", "poc": "否。公开材料是提交和变更记录，没有复现标题。", "training_note": "适合讲缺省密钥通过了「已经有一把密钥」的检查。", "watch": "进入 watchlist。本行代表会话这一对。补丁已出。若一周内无 PoC，降级为已修复观察。", "related": "同版 CVE-2026-149263 可以改掉令牌里的用户名。口令摘要 CVE-2026-149260 一并修复。", "sources": [{"name": "提交", "url": "https://github.com/rmp/libclearpress-perl/commit/b59171d5b61b40b22ae5c130fc6ab057f328eefa.patch"}, {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149261"}], "affected": "2026.12.13 之前", "fixed": "2026.12.13", "description": "ClearPress before 2026.12.13 uses a hard-coded default session key when the application does not set one, so a session cookie can be forged. NVD has no score yet. Fixed in 2026.12.13. CVE-2026-149263 lets a user change the username inside their own token. CVE-2026-149260 is the unsalted password digest, fixed in the same release. There is no reproduction heading. The default key value is not repeated here.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149261"}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const section = document.getElementById("section");
+const train = document.getElementById("train");
+const kev = document.getElementById("kev");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (section.value && card.section !== section.value) return false;
+    if (train.checked && card.training !== "是") return false;
+    if (kev.checked && !card.kev) return false;
+    if (!query) return true;
+    const hay = [card.cve, card.product, card.type, card.impact, card.today].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = (card.sources || []).map((item) => `<li>${esc(item.name)} · <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    const related = card.related ? `<div class="meta">关联：${esc(card.related)}</div>` : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.section)}</span>
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        <span class="tag">培训 ${esc(card.training)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <div class="meta">今日：${esc(card.today)}</div>
+      <div class="meta">PoC：${esc(card.poc)}</div>
+      <div class="meta">培训：${esc(card.training_note)}</div>
+      <div class="meta">跟踪：${esc(card.watch)}</div>
+      ${related}
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">NVD 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, section].forEach((node) => node.addEventListener("input", resetPage));
+train.addEventListener("change", resetPage);
+kev.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>
