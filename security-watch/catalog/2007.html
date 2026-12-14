@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2007 靶机选题</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>2007 靶机选题</h1>
+  <p class="lead">共 10 条，其中 Exploit-DB 9 条。每条都有学生能打开的利用代码或复现说明。选远程入口，再从本地提权里配一条，组成练习链。检测模板没有收进来。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="role" aria-label="攻击链位置"><option value="">全部位置</option><option value="远程入口">远程入口（8）</option>
+<option value="本地提权">本地提权（1）</option>
+<option value="本地">本地（1）</option></select>
+    <select id="type" aria-label="漏洞类型"><option value="">全部类型</option><option value="其他">其他（5）</option>
+<option value="命令执行">命令执行（1）</option>
+<option value="路径穿越">路径穿越（1）</option>
+<option value="代码执行">代码执行（1）</option>
+<option value="本地提权">本地提权（1）</option>
+<option value="内存破坏">内存破坏（1）</option></select>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <label class="check"><input id="edb" type="checkbox"> 只看 Exploit-DB</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+      <option value="200">每页 200 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2007-0681", "product": "extcalendar project extcalendar", "affected": "2", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "extcalendar project extcalendar，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "extcalendar project extcalendar 存在其他问题。", "description": "profile.php in ExtCalendar 2 and earlier allows remote attackers to change the passwords of arbitrary users without providing the original password, and possibly perform other unauthorized actions, via modified values to register.php.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2007-0681", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/3239", "label": "Extcalendar 2 - 'profile.php' Remote User Pass Change"}]}, {"cve": "CVE-2007-1383", "product": "php php", "affected": "4.0", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "php php，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "php php 存在其他问题。", "description": "Integer overflow in the 16 bit variable reference counter in PHP 4 allows context-dependent attackers to execute arbitrary code by overflowing this counter, which causes the same variable to be destroyed twice, a related issue to CVE-2007-…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2007-1383", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/3394", "label": "PHP 4 - Userland ZVAL Reference Counter Overflow Crash (PoC)"}]}, {"cve": "CVE-2007-1399", "product": "php php", "affected": "5.2.0、5.2.1、1.8.4 之前", "fixed": "1.8.4", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "php php，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "php php 存在其他问题。", "description": "Stack-based buffer overflow in the zip:// URL wrapper in PECL ZIP 1.8.3 and earlier, as bundled with PHP 5.2.0 and 5.2.1, allows remote attackers to execute arbitrary code via a long zip:// URL, as demonstrated by actively triggering URL a…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2007-1399", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/3440", "label": "PHP 5.2.0 / PHP with PECL ZIP 1.8.3 - 'zip://' URL Wrapper Buffer Overflow"}]}, {"cve": "CVE-2007-3010", "product": "al-enterprise omnipcx enterprise communication server", "affected": "7.1", "fixed": "", "type": "命令执行", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": true, "impact": "al-enterprise omnipcx enterprise communication server，命令执行。网络可达 · 未认证 · 不用点击。", "summary_zh": "al-enterprise omnipcx enterprise communication server 存在命令执行问题。", "description": "masterCGI in the Unified Maintenance Tool in Alcatel OmniPCX Enterprise Communication Server R7.1 and earlier allows remote attackers to execute arbitrary commands via shell metacharacters in the user parameter during a ping action.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2007-3010", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/30591", "label": "Alcatel-Lucent OmniPCX Enterprise 7.1 - 'user' Remote Command Injection"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/16857", "label": "Alcatel-Lucent OmniPCX Enterprise - masterCGI Arbitrary Command Execution (Metas"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/10031", "label": "Alcatel-Lucent OmniPCX Enterprise Communication Server 7.1 - masterCGI Command I"}]}, {"cve": "CVE-2007-3798", "product": "tcpdump tcpdump", "affected": "3.9.6、6.06、6.10 等", "fixed": "5.5、6.1", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "tcpdump tcpdump，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "tcpdump tcpdump 存在其他问题。", "description": "Integer overflow in print-bgp.c in the BGP dissector in tcpdump 3.9.6 and earlier allows remote attackers to execute arbitrary code via crafted TLVs in a BGP packet, related to an unchecked return value.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2007-3798", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/30319", "label": "tcpdump \u003c= 3.9.6 - Print-bgp.C Remote Integer Underflow"}]}, {"cve": "CVE-2007-4559", "product": "python python", "affected": "3.6.16 之前、3.7.0 至 3.8.17 之前、3.9.0 至 3.9.17 之前 等", "fixed": "3.6.16、3.8.17", "type": "路径穿越", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "python python，路径穿越。网络可达 · 未认证 · 不用点击。", "summary_zh": "python python 存在路径穿越问题。", "description": "Directory traversal vulnerability in the (1) extract and (2) extractall functions in the tarfile module in Python allows user-assisted remote attackers to overwrite arbitrary files via a .. (dot dot) sequence in filenames in a TAR archive,…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2007-4559", "exps": [{"source": "PoC-in-GitHub", "url": "https://github.com/advanced-threat-research/Creosote", "label": ""}, {"source": "PoC-in-GitHub", "url": "https://github.com/Ooscaar/MALW", "label": "MALW"}, {"source": "PoC-in-GitHub", "url": "https://github.com/davidholiday/CVE-2007-4559", "label": "CVE-2007-4559"}]}, {"cve": "CVE-2007-5775", "product": "bitdefender antivirus", "affected": "", "fixed": "", "type": "代码执行", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "bitdefender antivirus，代码执行。网络可达 · 未认证 · 不用点击。", "summary_zh": "bitdefender antivirus 存在代码执行问题。", "description": "Unspecified vulnerability in BitDefender allows attackers to execute arbitrary code via unspecified vectors, aka EEYEB-20071024. NOTE: as of 20071029, the only disclosure is a vague pre-advisory with no actionable information. However, sin…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2007-5775", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/4663", "label": "BitDefender Online Scanner 8 - ActiveX 'initx' Heap Buffer Overflow"}]}, {"cve": "CVE-2007-3365", "product": "myserverproject myserver", "affected": "0.8.9", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "myserverproject myserver，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "myserverproject myserver 存在其他问题。", "description": "MyServer 0.8.9 and earlier does not properly handle uppercase characters in filename extensions, which allows remote attackers to obtain sensitive information (script source code) via a modified extension, as demonstrated by post.mscgI.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2007-3365", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/30219", "label": "MyServer 0.8.9 - Filename Parse Error Information Disclosure"}]}, {"cve": "CVE-2007-0257", "product": "grsecurity grsecurity kernel patch", "affected": "1.9.4、2.0.1、2.0.2 等", "fixed": "", "type": "本地提权", "role": "local_privesc", "role_label": "本地提权", "pre": "需本地用户 · 低权限 · 不用点击", "score": 7.8, "kev": false, "impact": "grsecurity grsecurity kernel patch，本地提权。需本地用户 · 低权限 · 不用点击。", "summary_zh": "grsecurity grsecurity kernel patch 存在本地提权问题。", "description": "Unspecified vulnerability in the expand_stack function in grsecurity PaX allows local users to gain privileges via unspecified vectors. NOTE: the grsecurity developer has disputed this issue, stating that \"the function they claim the vulne…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2007-0257", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/29446", "label": "Grsecurity Kernel PaX - Local Privilege Escalation (LPE)"}]}, {"cve": "CVE-2007-5659", "product": "adobe acrobat", "affected": "8.1.2 之前", "fixed": "8.1.2", "type": "内存破坏", "role": "local_other", "role_label": "本地", "pre": "需本地用户 · 未认证 · 需要点击", "score": 7.8, "kev": true, "impact": "adobe acrobat，内存破坏。需本地用户 · 未认证 · 需要点击。", "summary_zh": "adobe acrobat 存在内存破坏问题。", "description": "Multiple buffer overflows in Adobe Reader and Acrobat 8.1.1 and earlier allow remote attackers to execute arbitrary code via a PDF file with long arguments to unspecified JavaScript methods. NOTE: this issue might be subsumed by CVE-2008-0…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2007-5659", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/16674", "label": "Adobe Reader/Acrobat Professional 8.1.1 - 'Collab.collectEmailInfo()' Local Buff"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/31114", "label": "Adobe Acrobat and Reader 8.1.1 - Multiple Arbitrary Code Execution / Security Vu"}, {"source": "Metasploit", "url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/fileformat/adobe_collectemailinfo.rb", "label": "exploit/windows/fileformat/adobe_collectemailinfo"}]}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const role = document.getElementById("role");
+const type = document.getElementById("type");
+const kev = document.getElementById("kev");
+const edb = document.getElementById("edb");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function hasExploitDb(card) {
+  return (card.exps || []).some((exp) => exp.source === "Exploit-DB");
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (role.value && card.role_label !== role.value) return false;
+    if (type.value && card.type !== type.value) return false;
+    if (kev.checked && !card.kev) return false;
+    if (edb.checked && !hasExploitDb(card)) return false;
+    if (!query) return true;
+    const sources = (card.exps || []).map((exp) => [exp.source, exp.label, exp.url].join(" ")).join(" ");
+    const hay = [card.cve, card.product, card.type, card.affected, card.impact, card.summary_zh, sources].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = card.exps.map((exp) => `<li>${esc(exp.source)} · <a href="${esc(exp.url)}">${esc(exp.label || exp.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role_label)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.summary_zh || card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">${esc(card.source_name)} 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, role, type].forEach((node) => node.addEventListener("input", resetPage));
+kev.addEventListener("change", resetPage);
+edb.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>

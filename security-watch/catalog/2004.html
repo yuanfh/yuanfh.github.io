@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2004 靶机选题</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>2004 靶机选题</h1>
+  <p class="lead">共 11 条，其中 Exploit-DB 11 条。每条都有学生能打开的利用代码或复现说明。选远程入口，再从本地提权里配一条，组成练习链。检测模板没有收进来。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="role" aria-label="攻击链位置"><option value="">全部位置</option><option value="远程入口">远程入口（6）</option>
+<option value="本地提权">本地提权（2）</option>
+<option value="需要用户点击">需要用户点击（2）</option>
+<option value="本地">本地（1）</option></select>
+    <select id="type" aria-label="漏洞类型"><option value="">全部类型</option><option value="其他">其他（7）</option>
+<option value="本地提权">本地提权（2）</option>
+<option value="路径穿越">路径穿越（1）</option>
+<option value="SSRF">SSRF（1）</option></select>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <label class="check"><input id="edb" type="checkbox"> 只看 Exploit-DB</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+      <option value="200">每页 200 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2004-0030", "product": "phpgedview phpgedview", "affected": "2.61", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "phpgedview phpgedview，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "phpgedview phpgedview 存在其他问题。", "description": "PHP remote file inclusion vulnerability in (1) functions.php, (2) authentication_index.php, and (3) config_gedcom.php for PHPGEDVIEW 2.61 allows remote attackers to execute arbitrary PHP code by modifying the PGV_BASE_DIRECTORY parameter t…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-0030", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/23520", "label": "PHPGedView 2.61 - Multiple Remote File Inclusions (RFI)"}]}, {"cve": "CVE-2004-0285", "product": "allmyguests project allmyguests", "affected": "0.1.2、0.3、0.4 等", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "allmyguests project allmyguests，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "allmyguests project allmyguests 存在其他问题。", "description": "PHP remote file inclusion vulnerabilities in include/footer.inc.php in (1) AllMyVisitors, (2) AllMyLinks, and (3) AllMyGuests allow remote attackers to execute arbitrary PHP code via a URL in the _AMVconfig[cfg_serverpath] parameter.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-0285", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/23699", "label": "AllMyPHP AllMyLinks 0.x - 'footer.inc.php' Remote File Inclusion (RFI) / Remote "}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/23698", "label": "AllMyPHP AllMyVisitors 0.x - 'info.inc.php' Remote File Inclusion (RFI) / Remote"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/23697", "label": "AllMyPHP AllMyGuests 0.x - 'info.inc.php' Remote File Inclusion (RFI) / Remote C"}]}, {"cve": "CVE-2004-0847", "product": "microsoft asp.net", "affected": "1.1", "fixed": "", "type": "路径穿越", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "microsoft asp.net，路径穿越。网络可达 · 未认证 · 不用点击。", "summary_zh": "microsoft asp.net 存在路径穿越问题。", "description": "The Microsoft .NET forms authentication capability for ASP.NET allows remote attackers to bypass authentication for .aspx files in restricted directories via a request containing a (1) \"\\\" (backslash) or (2) \"%5C\" (encoded backslash), aka…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-0847", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/24666", "label": "Microsoft ASP.NET 1.x - URI Canonicalization Unauthorized Web Access"}]}, {"cve": "CVE-2004-2061", "product": "risearch risearch", "affected": "1.0.01、3.2.6", "fixed": "", "type": "SSRF", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "risearch risearch，SSRF。网络可达 · 未认证 · 不用点击。", "summary_zh": "risearch risearch 存在SSRF问题。", "description": "RiSearch 1.0.01 and RiSearch Pro 3.2.06 allows remote attackers to use the show.pl script as an open proxy, or read arbitrary local files, by setting the url parameter to a (1) http://, (2) ftp://, or (3) file:// URL.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-2061", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/24327", "label": "RiSearch 0.99 /RiSearch Pro 3.2.6 - show.pl Arbitrary File Access"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/24326", "label": "RiSearch 0.99 /RiSearch Pro 3.2.6 - show.pl Open Proxy Relay"}]}, {"cve": "CVE-2004-2761", "product": "ietf md5", "affected": "", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "ietf md5，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "ietf md5 存在其他问题。", "description": "The MD5 Message-Digest Algorithm is not collision resistant, which makes it easier for context-dependent attackers to conduct spoofing attacks, as demonstrated by attacks on the use of MD5 in the signature algorithm of an X.509 certificate.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-2761", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/24807", "label": "MD5 - Message Digest Algorithm Hash Collision"}]}, {"cve": "CVE-2004-2172", "product": "netsourcecommerce productcart", "affected": "2.53 之前", "fixed": "2.53", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "netsourcecommerce productcart，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "netsourcecommerce productcart 存在其他问题。", "description": "EarlyImpact ProductCart uses a weak encryption scheme to encrypt passwords, which allows remote attackers to obtain the password via a chosen plaintext attack.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-2172", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/23702", "label": "Early Impact ProductCart 1.x/2.x - Weak Cryptography"}]}, {"cve": "CVE-2004-0210", "product": "microsoft interix", "affected": "2.2、4.0", "fixed": "", "type": "本地提权", "role": "local_privesc", "role_label": "本地提权", "pre": "需本地用户 · 低权限 · 不用点击", "score": 7.8, "kev": true, "impact": "microsoft interix，本地提权。需本地用户 · 低权限 · 不用点击。", "summary_zh": "microsoft interix 存在本地提权问题。", "description": "The POSIX component of Microsoft Windows NT and Windows 2000 allows local users to execute arbitrary code via certain parameters, possibly by modifying message length values and causing a buffer overflow.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-0210", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/24277", "label": "Microsoft Windows NT 4.0/2000 - POSIX Subsystem Local Buffer Overflow / Local Pr"}]}, {"cve": "CVE-2004-0213", "product": "microsoft windows 2000", "affected": "", "fixed": "", "type": "本地提权", "role": "local_privesc", "role_label": "本地提权", "pre": "需本地用户 · 低权限 · 不用点击", "score": 7.8, "kev": false, "impact": "microsoft windows 2000，本地提权。需本地用户 · 低权限 · 不用点击。", "summary_zh": "microsoft windows 2000 存在本地提权问题。", "description": "Utility Manager in Windows 2000 launches winhlp32.exe while Utility Manager is running with raised privileges, which allows local users to gain system privileges via a \"Shatter\" style attack that sends a Windows message to cause Utility Ma…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-0213", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/355", "label": "Microsoft Windows Server 2000 - Utility Manager All-in-One (MS04-019)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/352", "label": "Microsoft Windows Server 2000 - Universal Language Utility Manager (MS04-019)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/351", "label": "Microsoft Windows Server 2000 - POSIX Subsystem Local Privilege Escalation (LPE)"}]}, {"cve": "CVE-2004-1703", "product": "fusionphp fusion news", "affected": "3.6.1", "fixed": "", "type": "其他", "role": "remote_user_interaction", "role_label": "需要用户点击", "pre": "网络可达 · 未认证 · 需要点击", "score": 8.8, "kev": false, "impact": "fusionphp fusion news，其他。网络可达 · 未认证 · 需要点击。", "summary_zh": "fusionphp fusion news 存在其他问题。", "description": "Fusion News 3.6.1 allows remote attackers to add user accounts, if the administrator is logged in, via a comment that contains an img bbcode tag that calls index.php with the signup action, which is executed when the administrator's browse…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-1703", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/24341", "label": "Fusionphp Fusion News 3.3/3.6 - Cross-Site Request Forgery (CSRF)"}]}, {"cve": "CVE-2004-1842", "product": "phpnuke php-nuke", "affected": "6.0–7.1", "fixed": "", "type": "其他", "role": "remote_user_interaction", "role_label": "需要用户点击", "pre": "网络可达 · 未认证 · 需要点击", "score": 8.8, "kev": false, "impact": "phpnuke php-nuke，其他。网络可达 · 未认证 · 需要点击。", "summary_zh": "phpnuke php-nuke 存在其他问题。", "description": "Cross-site request forgery (CSRF) vulnerability in Php-Nuke 6.x through 7.1.0 allows remote attackers to gain administrative privileges via an img tag with a URL to admin.php.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-1842", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/23835", "label": "PHP-Nuke 6.x/7.0/7.1 - '[img]' Tag Add Admin Cross-Site Request Forgery (CSRF)"}]}, {"cve": "CVE-2004-0940", "product": "apache http server", "affected": "1.3–1.3.32、2.0、2.1 等", "fixed": "", "type": "其他", "role": "local_other", "role_label": "本地", "pre": "需本地用户 · 低权限 · 不用点击", "score": 7.8, "kev": false, "impact": "apache http server，其他。需本地用户 · 低权限 · 不用点击。", "summary_zh": "apache http server 存在其他问题。", "description": "Buffer overflow in the get_tag function in mod_include for Apache 1.3.x to 1.3.32 allows local users who can create SSI documents to execute arbitrary code as the apache user via SSI (XSSI) documents that trigger a length calculation error.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2004-0940", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/24694", "label": "Apache 1.3.x mod_include - Local Buffer Overflow"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/587", "label": "Apache 1.3.31 mod_include - Local Buffer Overflow"}]}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const role = document.getElementById("role");
+const type = document.getElementById("type");
+const kev = document.getElementById("kev");
+const edb = document.getElementById("edb");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function hasExploitDb(card) {
+  return (card.exps || []).some((exp) => exp.source === "Exploit-DB");
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (role.value && card.role_label !== role.value) return false;
+    if (type.value && card.type !== type.value) return false;
+    if (kev.checked && !card.kev) return false;
+    if (edb.checked && !hasExploitDb(card)) return false;
+    if (!query) return true;
+    const sources = (card.exps || []).map((exp) => [exp.source, exp.label, exp.url].join(" ")).join(" ");
+    const hay = [card.cve, card.product, card.type, card.affected, card.impact, card.summary_zh, sources].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = card.exps.map((exp) => `<li>${esc(exp.source)} · <a href="${esc(exp.url)}">${esc(exp.label || exp.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role_label)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.summary_zh || card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">${esc(card.source_name)} 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, role, type].forEach((node) => node.addEventListener("input", resetPage));
+kev.addEventListener("change", resetPage);
+edb.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2006 靶机选题</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>2006 靶机选题</h1>
+  <p class="lead">共 9 条，其中 Exploit-DB 7 条。每条都有学生能打开的利用代码或复现说明。选远程入口，再从本地提权里配一条，组成练习链。检测模板没有收进来。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="role" aria-label="攻击链位置"><option value="">全部位置</option><option value="远程入口">远程入口（6）</option>
+<option value="要先有账号">要先有账号（1）</option>
+<option value="本地提权">本地提权（1）</option>
+<option value="需要用户点击">需要用户点击（1）</option></select>
+    <select id="type" aria-label="漏洞类型"><option value="">全部类型</option><option value="其他">其他（3）</option>
+<option value="代码执行">代码执行（2）</option>
+<option value="本地提权">本地提权（2）</option>
+<option value="SQL 注入">SQL 注入（1）</option>
+<option value="路径穿越">路径穿越（1）</option></select>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <label class="check"><input id="edb" type="checkbox"> 只看 Exploit-DB</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+      <option value="200">每页 200 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2006-4428", "product": "jupiter cms jupiter cms", "affected": "1.1.5", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "jupiter cms jupiter cms，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "jupiter cms jupiter cms 存在其他问题。", "description": "PHP remote file inclusion vulnerability in index.php in Jupiter CMS 1.1.5 allows remote attackers to execute arbitrary PHP code via a URL in the template parameter. NOTE: CVE disputes this claim, since the $template variable is defined as…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2006-4428", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/28430", "label": "Jupiter CMS 1.1.5 - 'index.php' Remote File Inclusion (RFI)"}]}, {"cve": "CVE-2006-5021", "product": "redblog redblog", "affected": "0.5", "fixed": "", "type": "代码执行", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "redblog redblog，代码执行。网络可达 · 未认证 · 不用点击。", "summary_zh": "redblog redblog 存在代码执行问题。", "description": "Multiple PHP remote file inclusion vulnerabilities in redgun RedBLoG 0.5 allow remote attackers to execute arbitrary PHP code via a URL in (1) the root parameter in imgen.php, and the root_path parameter in (2) admin/config.php, (3) common…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2006-5021", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/28614", "label": "RedBLoG 0.5 - '/admin/index.php?root_path' Remote File Inclusion (RFI)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/28613", "label": "RedBLoG 0.5 - 'common.php?root_path' Remote File Inclusion (RFI)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/28612", "label": "RedBLoG 0.5 - '/admin/config.php?root_path' Remote File Inclusion (RFI)"}]}, {"cve": "CVE-2006-5603", "product": "snitz communications snitz forums 2000", "affected": "3.4.06", "fixed": "", "type": "SQL 注入", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "snitz communications snitz forums 2000，SQL 注入。网络可达 · 未认证 · 不用点击。", "summary_zh": "snitz communications snitz forums 2000 存在SQL 注入问题。", "description": "SQL injection vulnerability in pop_mail.asp in Snitz Forums 2000 3.4.06 allows remote attackers to execute arbitrary SQL commands via the RC parameter. NOTE: the provenance of this information is unknown; the details are obtained from thir…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2006-5603", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/28857", "label": "Snitz Forums 2000 3.4.6 - 'pop_mail.asp' SQL Injection (SQLi)"}]}, {"cve": "CVE-2006-6863", "product": "enigma wordpress bridge", "affected": "", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "enigma wordpress bridge，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "enigma wordpress bridge 存在其他问题。", "description": "PHP remote file inclusion vulnerability in the Enigma2 plugin (Enigma2.php) in Enigma WordPress Bridge allows remote attackers to execute arbitrary PHP code via a URL in the boarddir parameter. NOTE: CVE disputes this issue, since $boarddi…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2006-6863", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/3051", "label": "WordPress Plugin Enigma 2 Bridge - 'boarddir' Remote File Inclusion (RFI)"}]}, {"cve": "CVE-2006-7079", "product": "exv2 content management system", "affected": "2.0.4.3", "fixed": "", "type": "路径穿越", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "exv2 content management system，路径穿越。网络可达 · 未认证 · 不用点击。", "summary_zh": "exv2 content management system 存在路径穿越问题。", "description": "Variable extraction vulnerability in include/common.php in exV2 2.0.4.3 and earlier allows remote attackers to overwrite arbitrary program variables and conduct directory traversal attacks to execute arbitrary code by modifying the $xoopsO…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2006-7079", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/2415", "label": "exV2 \u003c= 2.0.4.3 - 'extract()' Remote Command Execution"}]}, {"cve": "CVE-2006-5051", "product": "openbsd openssh", "affected": "4.4、3.1、10.3.9 之前 等", "fixed": "10.3.9", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 8.1, "kev": false, "impact": "openbsd openssh，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "openbsd openssh 存在其他问题。", "description": "Signal handler race condition in OpenSSH before 4.4 allows remote attackers to cause a denial of service (crash), and possibly execute arbitrary code if GSSAPI authentication is enabled, via unspecified vectors that lead to a double-free.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2006-5051", "exps": [{"source": "PoC-in-GitHub", "url": "https://github.com/bigb0x/CVE-2024-6387", "label": ""}, {"source": "PoC-in-GitHub", "url": "https://github.com/anhvutuan/CVE-2024-6387-poc-1", "label": "CVE-2024-6387-poc-1"}]}, {"cve": "CVE-2006-5014", "product": "cpanel cpanel", "affected": "5.0、5.3、6.0 等", "fixed": "", "type": "本地提权", "role": "remote_authenticated", "role_label": "要先有账号", "pre": "网络可达 · 低权限 · 不用点击", "score": 8.8, "kev": false, "impact": "cpanel cpanel，本地提权。网络可达 · 低权限 · 不用点击。", "summary_zh": "cpanel cpanel 存在本地提权问题。", "description": "Unspecified vulnerability in cPanel before 10.9.0 12 Tree allows remote authenticated users to gain privileges via unspecified vectors in (1) mysqladmin and (2) hooksadmin.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2006-5014", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/2466", "label": "cPanel 10.8.x - cpwrap via MySQLAdmin Local Privilege Escalation (LPE)"}]}, {"cve": "CVE-2006-1078", "product": "acme labs thttpd", "affected": "2.25b", "fixed": "", "type": "本地提权", "role": "local_privesc", "role_label": "本地提权", "pre": "需本地用户 · 未认证 · 不用点击", "score": 8.4, "kev": false, "impact": "acme labs thttpd，本地提权。需本地用户 · 未认证 · 不用点击。", "summary_zh": "acme labs thttpd 存在本地提权问题。", "description": "Multiple buffer overflows in htpasswd, as used in Acme thttpd 2.25b, and possibly other products such as Apache, might allow local users to gain privileges via (1) a long command line argument and (2) a long line in a file. NOTE: since htp…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2006-1078", "exps": [{"source": "Packet Storm", "url": "http://packetstormsecurity.com/files/175949/m-privacy-TightGate-Pro-Code-Execution-Insecure-Permissions.html", "label": ""}]}, {"cve": "CVE-2006-3730", "product": "microsoft ie", "affected": "6.0", "fixed": "", "type": "代码执行", "role": "remote_user_interaction", "role_label": "需要用户点击", "pre": "网络可达 · 未认证 · 需要点击", "score": 8.8, "kev": false, "impact": "microsoft ie，代码执行。网络可达 · 未认证 · 需要点击。", "summary_zh": "microsoft ie 存在代码执行问题。", "description": "Integer overflow in Microsoft Internet Explorer 6 on Windows XP SP2 allows remote attackers to cause a denial of service (crash) and execute arbitrary code via a 0x7fffffff argument to the setSlice method on a WebViewFolderIcon ActiveX obj…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2006-3730", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/16564", "label": "Microsoft Internet Explorer - WebViewFolderIcon 'MS06-057'/'setSlice()' Overflow"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/2460", "label": "Microsoft Internet Explorer - WebViewFolderIcon 'setSlice()' Remote Code Executi"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/2458", "label": "Microsoft Internet Explorer - WebViewFolderIcon 'setSlice()' Remote Code Executi"}]}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const role = document.getElementById("role");
+const type = document.getElementById("type");
+const kev = document.getElementById("kev");
+const edb = document.getElementById("edb");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function hasExploitDb(card) {
+  return (card.exps || []).some((exp) => exp.source === "Exploit-DB");
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (role.value && card.role_label !== role.value) return false;
+    if (type.value && card.type !== type.value) return false;
+    if (kev.checked && !card.kev) return false;
+    if (edb.checked && !hasExploitDb(card)) return false;
+    if (!query) return true;
+    const sources = (card.exps || []).map((exp) => [exp.source, exp.label, exp.url].join(" ")).join(" ");
+    const hay = [card.cve, card.product, card.type, card.affected, card.impact, card.summary_zh, sources].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = card.exps.map((exp) => `<li>${esc(exp.source)} · <a href="${esc(exp.url)}">${esc(exp.label || exp.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role_label)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.summary_zh || card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">${esc(card.source_name)} 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, role, type].forEach((node) => node.addEventListener("input", resetPage));
+kev.addEventListener("change", resetPage);
+edb.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>

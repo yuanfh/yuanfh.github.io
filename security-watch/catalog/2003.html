@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2003 靶机选题</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>2003 靶机选题</h1>
+  <p class="lead">共 4 条，其中 Exploit-DB 4 条。每条都有学生能打开的利用代码或复现说明。选远程入口，再从本地提权里配一条，组成练习链。检测模板没有收进来。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="role" aria-label="攻击链位置"><option value="">全部位置</option><option value="远程入口">远程入口（4）</option></select>
+    <select id="type" aria-label="漏洞类型"><option value="">全部类型</option><option value="其他">其他（4）</option></select>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <label class="check"><input id="edb" type="checkbox"> 只看 Exploit-DB</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+      <option value="200">每页 200 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2003-0466", "product": "redhat wu ftpd", "affected": "2.6.1-16、2.5.0–2.6.2、10.2.6 等", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "redhat wu ftpd，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "redhat wu ftpd 存在其他问题。", "description": "Off-by-one error in the fb_realpath() function, as derived from the realpath function in BSD, may allow attackers to execute arbitrary code, as demonstrated in wu-ftpd 2.5.0 through 2.6.2 via commands that cause pathnames of length MAXPATH…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2003-0466", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/22976", "label": "FreeBSD 4.8 - 'realpath()' Authenticated Off-by-One Buffer Overflow"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/22975", "label": "WU-FTPD 2.6.0/2.6.1/2.6.2 - 'realpath()' Authenticated Off-by-One Buffer Overflo"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/22974", "label": "WU-FTPD 2.6.2 - 'realpath()' Authenticated Off-by-One Buffer Overflow"}]}, {"cve": "CVE-2003-0899", "product": "acme thttpd", "affected": "2.21 至 2.23 之前、2.23", "fixed": "2.23", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "acme thttpd，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "acme thttpd 存在其他问题。", "description": "Buffer overflow in defang in libhttpd.c for thttpd 2.21 to 2.23b1 allows remote attackers to execute arbitrary code via requests that contain '\u003c' or '>' characters, which trigger the overflow when the characters are expanded to \"&lt;\" and…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2003-0899", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/23306", "label": "thttpd 2.2x - 'defang' Remote Buffer Overflow"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/23305", "label": "thttpd 2.2x - 'defang' Remote Buffer Overflow (PoC)"}]}, {"cve": "CVE-2003-0411", "product": "oracle sun one application server", "affected": "7.0", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "oracle sun one application server，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "oracle sun one application server 存在其他问题。", "description": "Sun ONE Application Server 7.0 for Windows 2000/XP allows remote attackers to obtain JSP source code via a request that uses the uppercase \".JSP\" extension instead of the lowercase .jsp extension.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2003-0411", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/22664", "label": "Sun ONE Application Server 7.0 - Source Code Disclosure"}]}, {"cve": "CVE-2003-0625", "product": "hadrons xfstt", "affected": "1.5.1 之前", "fixed": "1.5.1", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "hadrons xfstt，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "hadrons xfstt 存在其他问题。", "description": "Off-by-one error in certain versions of xfstt allows remote attackers to read potentially sensitive memory via a malformed client request in the connection handshake, which leaks the memory in the server's response.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2003-0625", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/22952", "label": "xfstt 1.2/1.4 - Memory Disclosure"}]}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const role = document.getElementById("role");
+const type = document.getElementById("type");
+const kev = document.getElementById("kev");
+const edb = document.getElementById("edb");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function hasExploitDb(card) {
+  return (card.exps || []).some((exp) => exp.source === "Exploit-DB");
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (role.value && card.role_label !== role.value) return false;
+    if (type.value && card.type !== type.value) return false;
+    if (kev.checked && !card.kev) return false;
+    if (edb.checked && !hasExploitDb(card)) return false;
+    if (!query) return true;
+    const sources = (card.exps || []).map((exp) => [exp.source, exp.label, exp.url].join(" ")).join(" ");
+    const hay = [card.cve, card.product, card.type, card.affected, card.impact, card.summary_zh, sources].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = card.exps.map((exp) => `<li>${esc(exp.source)} · <a href="${esc(exp.url)}">${esc(exp.label || exp.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role_label)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.summary_zh || card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">${esc(card.source_name)} 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, role, type].forEach((node) => node.addEventListener("input", resetPage));
+kev.addEventListener("change", resetPage);
+edb.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>

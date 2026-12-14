@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2002 靶机选题</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>2002 靶机选题</h1>
+  <p class="lead">共 26 条，其中 Exploit-DB 26 条。每条都有学生能打开的利用代码或复现说明。选远程入口，再从本地提权里配一条，组成练习链。检测模板没有收进来。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="role" aria-label="攻击链位置"><option value="">全部位置</option><option value="远程入口">远程入口（17）</option>
+<option value="本地提权">本地提权（4）</option>
+<option value="本地">本地（4）</option>
+<option value="要先有账号">要先有账号（1）</option></select>
+    <select id="type" aria-label="漏洞类型"><option value="">全部类型</option><option value="其他">其他（16）</option>
+<option value="本地提权">本地提权（5）</option>
+<option value="内存破坏">内存破坏（3）</option>
+<option value="SSRF">SSRF（1）</option>
+<option value="文件上传">文件上传（1）</option></select>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <label class="check"><input id="edb" type="checkbox"> 只看 Exploit-DB</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+      <option value="200">每页 200 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-1999-0006", "product": "qualcomm qpopper", "affected": "qualcomm qpopper 2.4", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "qualcomm qpopper，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "qualcomm qpopper 存在其他问题。", "description": "Buffer overflow in POP servers based on BSD/Qualcomm's qpopper allows remote attackers to gain root access using a long PASS command.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0006", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19110", "label": "Qualcomm qpopper 2.4 - POP Server Buffer Overflow (2)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19109", "label": "Qualcomm qpopper 2.4 - POP Server Buffer Overflow (1)"}]}, {"cve": "CVE-1999-0066", "product": "john_s._roberts anyform", "affected": "john_s._roberts anyform 1.0、2.0", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "john_s._roberts anyform，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "john_s._roberts anyform 存在其他问题。", "description": "AnyForm CGI remote execution.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0066", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19557", "label": "John S.2 Roberts AnyForm 1.0/2.0 - CGI Semicolon"}]}, {"cve": "CVE-1999-0426", "product": "suse suse linux", "affected": "6.0", "fixed": "", "type": "本地提权", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "suse suse linux，本地提权。网络可达 · 未认证 · 不用点击。", "summary_zh": "suse suse linux 存在本地提权问题。", "description": "The default permissions of /dev/kmem in Linux versions before 2.0.36 allows IP spoofing.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0426", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19458", "label": "Linux Kernel 2.0.30/2.0.35/2.0.36/2.0.37 - Blind TCP Spoofing"}]}, {"cve": "CVE-1999-1588", "product": "sun solaris", "affected": "sun solaris 2.4", "fixed": "", "type": "内存破坏", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "sun solaris，内存破坏。网络可达 · 未认证 · 不用点击。", "summary_zh": "sun solaris 存在内存破坏问题。", "description": "Buffer overflow in nlps_server in Sun Solaris x86 2.4, 2.5, and 2.5.1 allows remote attackers to execute arbitrary code as root via a long string beginning with \"NLPS:002:002:\" to the listen (aka System V listener) port, TCP port 2766.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-1999-1588", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/20602", "label": "Sun Solaris x86 2.4/2.5 - nlps_server Buffer Overflow"}]}, {"cve": "CVE-2000-0944", "product": "cgi script center news update", "affected": "1.1", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "cgi script center news update，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "cgi script center news update 存在其他问题。", "description": "CGI Script Center News Update 1.1 does not properly validate the original news administration password during a password change operation, which allows remote attackers to modify the password without knowing the original password.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2000-0944", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/179", "label": "News Update 1.1 - 'newsup.pl' Unauthenticated Admin Password Change"}]}, {"cve": "CVE-2001-0609", "product": "infodrom cfingerd", "affected": "1.4.3", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "infodrom cfingerd，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "infodrom cfingerd 存在其他问题。", "description": "Format string vulnerability in Infodrom cfingerd 1.4.3 and earlier allows a remote attacker to gain additional privileges via a malformed ident reply that is passed to the syslog function.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2001-0609", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/20749", "label": "cfingerd 1.4 - 'syslog()' Format String (2)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/20748", "label": "cfingerd 1.4 - 'syslog()' Format String (1)"}]}, {"cve": "CVE-2001-0766", "product": "apache http server", "affected": "1.3.14", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "apache http server，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "apache http server 存在其他问题。", "description": "Apache on MacOS X Client 10.0.3 with the HFS+ file system allows remote attackers to bypass access restrictions via a URL that contains some characters whose case is not matched by Apache's filters.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2001-0766", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/20911", "label": "Apache 1.3.14 - Mac File Protection Bypass"}]}, {"cve": "CVE-2001-1291", "product": "3com superstack ii ps hub 40 firmware", "affected": "", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "3com superstack ii ps hub 40 firmware，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "3com superstack ii ps hub 40 firmware 存在其他问题。", "description": "The telnet server for 3Com hardware such as PS40 SuperStack II does not delay or disconnect remote attackers who provide an incorrect username or password, which makes it easier to break into the server via brute force password guessing.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2001-1291", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21011", "label": "3Com SuperStack II PS Hub 40 - TelnetD Weak Password Protection"}]}, {"cve": "CVE-2001-1339", "product": "anybus ipc\\@chip firmware", "affected": "", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "anybus ipc\\@chip firmware，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "anybus ipc\\@chip firmware 存在其他问题。", "description": "Beck IPC GmbH IPC@CHIP telnet service does not delay or disconnect users from the service when bad passwords are entered, which makes it easier for remote attackers to conduct brute force password guessing attacks.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2001-1339", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/20881", "label": "Beck IPC GmbH IPC@CHIP - 'telnetd' Login Account Brute Force"}]}, {"cve": "CVE-2002-0083", "product": "immunix immunix", "affected": "7.0、7.2、2.0 至 3.1 之前 等", "fixed": "3.1", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "immunix immunix，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "immunix immunix 存在其他问题。", "description": "Off-by-one error in the channel code of OpenSSH 2.0 through 3.0.2 allows local users or remote malicious servers to gain privileges.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2002-0083", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21314", "label": "OpenSSH 2.x/3.0.1/3.0.2 - Channel Code Off-by-One"}]}, {"cve": "CVE-2002-1484", "product": "siemens db4web", "affected": "3.4、3.6", "fixed": "", "type": "SSRF", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "siemens db4web，SSRF。网络可达 · 未认证 · 不用点击。", "summary_zh": "siemens db4web 存在SSRF问题。", "description": "DB4Web server, when configured to use verbose debug messages, allows remote attackers to use DB4Web as a proxy and attempt TCP connections to other systems (port scan) via a request for a URL that specifies the target IP address and port,…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2002-1484", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21801", "label": "DB4Web 3.4/3.6 - Server-Side Request Forgery (SSRF)"}]}, {"cve": "CVE-2002-1816", "product": "redshift atphttpd", "affected": "0.4b", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "redshift atphttpd，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "redshift atphttpd 存在其他问题。", "description": "Off-by-one buffer overflow in the sock_gets function in sockhelp.c for ATPhttpd 0.4b and earlier allows remote attackers to execute arbitrary code via a long HTTP GET request.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2002-1816", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21936", "label": "ATP HTTPd 0.4 - Single Byte Buffer Overflow"}]}, {"cve": "CVE-2002-1798", "product": "midicart midicart php", "affected": "", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.1, "kev": false, "impact": "midicart midicart php，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "midicart midicart php 存在其他问题。", "description": "MidiCart PHP, PHP Plus, and PHP Maxi allows remote attackers to (1) upload arbitrary php files via a direct request to admin/upload.php or (2) access sensitive information via a direct request to admin/credit_card_info.php.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2002-1798", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21896", "label": "MidiCart PHP - 'admin/upload.php' Unauthenticated Arbitrary File Upload"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21894", "label": "MidiCart PHP - 'admin/credit_card_info.php' Unauthenticated Information Disclosu"}]}, {"cve": "CVE-1999-0236", "product": "apache http server", "affected": "1.0 之前", "fixed": "1.0", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "apache http server，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "apache http server 存在其他问题。", "description": "ScriptAlias directory in NCSA and Apache httpd allowed attackers to read CGI programs.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0236", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/20595", "label": "NCSA 1.3/1.4.x/1.5 / Apache HTTPd 0.8.11/0.8.14 - ScriptAlias Source Retrieval"}]}, {"cve": "CVE-1999-0239", "product": "netscape fasttrack server", "affected": "3.01", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "netscape fasttrack server，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "netscape fasttrack server 存在其他问题。", "description": "Netscape FastTrack Web server lists files when a lowercase \"get\" command is used instead of an uppercase GET.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0239", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19363", "label": "Netscape FastTrack Server 3.0.1 - 'get/' Root Directory Listing"}]}, {"cve": "CVE-2000-0342", "product": "qualcomm eudora", "affected": "4.0", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "qualcomm eudora，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "qualcomm eudora 存在其他问题。", "description": "Eudora 4.x allows remote attackers to bypass the user warning for executable attachments such as .exe, .com, and .bat by using a .lnk file that refers to the attachment, aka \"Stealth Attachment.\"", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2000-0342", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/23399", "label": "Qualcomm Eudora 6.0.1/6.1.1 - Attachment LaunchProtect Warning Bypass (2)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/23398", "label": "Qualcomm Eudora 6.0.1/6.1.1 - Attachment LaunchProtect Warning Bypass (1)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/22627", "label": "Qualcomm Eudora 5.2.1/6.0 - File Attachment Spoofing Variant"}]}, {"cve": "CVE-2002-1910", "product": "click-2 ingenium learning management system", "affected": "5.1、6.1", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "click-2 ingenium learning management system，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "click-2 ingenium learning management system 存在其他问题。", "description": "Click2Learn Ingenium Learning Management System 5.1 and 6.1 uses weak encryption for passwords (reversible algorithm), which allows attackers to obtain passwords.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2002-1910", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21942", "label": "Ingenium Learning Management System 5.1/6.1 - Reversible Password Hash"}]}, {"cve": "CVE-2001-1471", "product": "phpbb phpbb", "affected": "1.4.0", "fixed": "", "type": "其他", "role": "remote_authenticated", "role_label": "要先有账号", "pre": "网络可达 · 低权限 · 不用点击", "score": 8.8, "kev": false, "impact": "phpbb phpbb，其他。网络可达 · 低权限 · 不用点击。", "summary_zh": "phpbb phpbb 存在其他问题。", "description": "prefs.php in phpBB 1.4.0 and earlier allows remote authenticated users to execute arbitrary PHP code via an invalid language value, which prevents the variables (1) $l_statsblock in prefs.php or (2) $l_privnotify in auth.php from being pro…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2001-1471", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21065", "label": "phpBB 1.x - Page Header Arbitrary Command Execution"}]}, {"cve": "CVE-1999-0029", "product": "sgi irix", "affected": "", "fixed": "", "type": "本地提权", "role": "local_privesc", "role_label": "本地提权", "pre": "需本地用户 · 未认证 · 不用点击", "score": 8.4, "kev": false, "impact": "sgi irix，本地提权。需本地用户 · 未认证 · 不用点击。", "summary_zh": "sgi irix 存在本地提权问题。", "description": "root privileges via buffer overflow in ordist command on SGI IRIX systems.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0029", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19317", "label": "SGI IRIX 5.3/6.2 - 'ordist' Local Privilege Escalation (LPE)"}]}, {"cve": "CVE-2001-1546", "product": "mckesson pathways homecare", "affected": "6.5", "fixed": "", "type": "本地提权", "role": "local_privesc", "role_label": "本地提权", "pre": "需本地用户 · 低权限 · 不用点击", "score": 7.8, "kev": false, "impact": "mckesson pathways homecare，本地提权。需本地用户 · 低权限 · 不用点击。", "summary_zh": "mckesson pathways homecare 存在本地提权问题。", "description": "Pathways Homecare 6.5 uses weak encryption for user names and passwords, which allows local users to gain privileges by recovering the passwords from the pwhc.ini file.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2001-1546", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21173", "label": "McKesson Pathways Homecare 6.5 - 'pwhc.ini' Weak Username and Password Encryptio"}]}, {"cve": "CVE-2002-0184", "product": "sudo project sudo", "affected": "1.6.6 之前、2.2", "fixed": "1.6.6", "type": "本地提权", "role": "local_privesc", "role_label": "本地提权", "pre": "需本地用户 · 低权限 · 不用点击", "score": 7.8, "kev": false, "impact": "sudo project sudo，本地提权。需本地用户 · 低权限 · 不用点击。", "summary_zh": "sudo project sudo 存在本地提权问题。", "description": "Sudo before 1.6.6 contains an off-by-one error that can result in a heap-based buffer overflow that may allow local users to gain root privileges via special characters in the -p (prompt) argument, which are not properly expanded.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2002-0184", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21420", "label": "Sudo 1.6.x - Password Prompt Heap Buffer Overflow"}]}, {"cve": "CVE-2002-0367", "product": "microsoft windows 2000", "affected": "4.0", "fixed": "", "type": "本地提权", "role": "local_privesc", "role_label": "本地提权", "pre": "需本地用户 · 低权限 · 不用点击", "score": 7.8, "kev": true, "impact": "microsoft windows 2000，本地提权。需本地用户 · 低权限 · 不用点击。", "summary_zh": "microsoft windows 2000 存在本地提权问题。", "description": "smss.exe debugging subsystem in Windows NT and Windows 2000 does not properly authenticate programs that connect to other programs, which allows local users to gain administrator or SYSTEM privileges by duplicating a handle to a privileged…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2002-0367", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21344", "label": "Microsoft Windows NT 4.0/2000 - Process Handle Local Privilege Escalation (LPE)"}]}, {"cve": "CVE-1999-0036", "product": "sgi irix", "affected": "sgi irix 5.0、5.0.1、5.1 等", "fixed": "", "type": "文件上传", "role": "local_other", "role_label": "本地", "pre": "需本地用户 · 未认证 · 不用点击", "score": 8.4, "kev": false, "impact": "sgi irix，文件上传。需本地用户 · 未认证 · 不用点击。", "summary_zh": "sgi irix 存在文件上传问题。", "description": "IRIX login program with a nonzero LOCKOUT parameter allows creation or damage to files.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0036", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19310", "label": "SGI IRIX 6.4 - 'login' Local Privilege Escalation (LPE)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/336", "label": "SGI IRIX - '/bin/login' Local Buffer Overflow"}]}, {"cve": "CVE-1999-0038", "product": "ibm xlock", "affected": "1.0、2.0、3.0 等", "fixed": "", "type": "内存破坏", "role": "local_other", "role_label": "本地", "pre": "需本地用户 · 未认证 · 不用点击", "score": 8.4, "kev": false, "impact": "ibm xlock，内存破坏。需本地用户 · 未认证 · 不用点击。", "summary_zh": "ibm xlock 存在内存破坏问题。", "description": "Buffer overflow in xlock program allows local users to execute commands as root.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0038", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19173", "label": "BSD/OS 2.1 / DG/UX 7.0 / Debian 1.3 / HP-UX 10.34 / IBM AIX 4.2 / SGI IRIX 6.4 /"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19172", "label": "BSD/OS 2.1 / DG/UX 7.0 / Debian 1.3 / HP-UX 10.34 / IBM AIX 4.2 / SGI IRIX 6.4 /"}]}, {"cve": "CVE-1999-0069", "product": "sun sunos", "affected": "sun sunos 5.5", "fixed": "", "type": "内存破坏", "role": "local_other", "role_label": "本地", "pre": "需本地用户 · 未认证 · 不用点击", "score": 8.4, "kev": false, "impact": "sun sunos，内存破坏。需本地用户 · 未认证 · 不用点击。", "summary_zh": "sun sunos 存在内存破坏问题。", "description": "Solaris ufsrestore buffer overflow.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-1999-0069", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19534", "label": "Sun Solaris 7.0 - 'ufsdump' Local Buffer Overflow (2)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/19533", "label": "Sun Solaris 7.0 - 'ufsdump' Local Buffer Overflow (1)"}]}, {"cve": "CVE-2002-0653", "product": "modssl mod ssl", "affected": "2.8.9", "fixed": "", "type": "其他", "role": "local_other", "role_label": "本地", "pre": "需本地用户 · 低权限 · 不用点击", "score": 7.8, "kev": false, "impact": "modssl mod ssl，其他。需本地用户 · 低权限 · 不用点击。", "summary_zh": "modssl mod ssl 存在其他问题。", "description": "Off-by-one buffer overflow in the ssl_compat_directive function, as called by the rewrite_command hook for mod_ssl Apache module 2.8.9 and earlier, allows local users to execute arbitrary code as the Apache server user via .htaccess files…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2002-0653", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/21575", "label": "Apache mod_ssl 2.8.x - '.htaccess' Off-by-One Buffer Overflow Crash (PoC)"}]}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const role = document.getElementById("role");
+const type = document.getElementById("type");
+const kev = document.getElementById("kev");
+const edb = document.getElementById("edb");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function hasExploitDb(card) {
+  return (card.exps || []).some((exp) => exp.source === "Exploit-DB");
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (role.value && card.role_label !== role.value) return false;
+    if (type.value && card.type !== type.value) return false;
+    if (kev.checked && !card.kev) return false;
+    if (edb.checked && !hasExploitDb(card)) return false;
+    if (!query) return true;
+    const sources = (card.exps || []).map((exp) => [exp.source, exp.label, exp.url].join(" ")).join(" ");
+    const hay = [card.cve, card.product, card.type, card.affected, card.impact, card.summary_zh, sources].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = card.exps.map((exp) => `<li>${esc(exp.source)} · <a href="${esc(exp.url)}">${esc(exp.label || exp.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role_label)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.summary_zh || card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">${esc(card.source_name)} 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, role, type].forEach((node) => node.addEventListener("input", resetPage));
+kev.addEventListener("change", resetPage);
+edb.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>

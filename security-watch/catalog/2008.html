@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2008 靶机选题</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0 0 18px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>2008 靶机选题</h1>
+  <p class="lead">共 18 条，其中 Exploit-DB 16 条。每条都有学生能打开的利用代码或复现说明。选远程入口，再从本地提权里配一条，组成练习链。检测模板没有收进来。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="role" aria-label="攻击链位置"><option value="">全部位置</option><option value="远程入口">远程入口（11）</option>
+<option value="需要用户点击">需要用户点击（4）</option>
+<option value="本地">本地（2）</option>
+<option value="本地提权">本地提权（1）</option></select>
+    <select id="type" aria-label="漏洞类型"><option value="">全部类型</option><option value="其他">其他（9）</option>
+<option value="内存破坏">内存破坏（3）</option>
+<option value="代码执行">代码执行（2）</option>
+<option value="硬编码凭据">硬编码凭据（1）</option>
+<option value="SQL 注入">SQL 注入（1）</option>
+<option value="路径穿越">路径穿越（1）</option>
+<option value="本地提权">本地提权（1）</option></select>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <label class="check"><input id="edb" type="checkbox"> 只看 Exploit-DB</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+      <option value="200">每页 200 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2008-0081", "product": "microsoft excel", "affected": "2000、2002、2003 等", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "microsoft excel，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "microsoft excel 存在其他问题。", "description": "Unspecified vulnerability in Microsoft Excel 2000 SP3 through 2003 SP2, Viewer 2003, and Office 2004 for Mac allows user-assisted remote attackers to execute arbitrary code via crafted macros, aka \"Macro Validation Vulnerability,\" a differ…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-0081", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/5287", "label": "Microsoft Excel - Code Execution (MS08-014)"}]}, {"cve": "CVE-2008-1160", "product": "zyxel zywall 1050 firmware", "affected": "", "fixed": "", "type": "硬编码凭据", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "zyxel zywall 1050 firmware，硬编码凭据。网络可达 · 未认证 · 不用点击。", "summary_zh": "zyxel zywall 1050 firmware 存在硬编码凭据问题。", "description": "ZyXEL ZyWALL 1050 has a hard-coded password for the Quagga and Zebra processes that is not changed when it is set by a user, which allows remote attackers to gain privileges.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-1160", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/5289", "label": "Zyxel ZyWALL Quagga/Zebra - 'Default Password' Remote Code Execution (RCE)"}]}, {"cve": "CVE-2008-1511", "product": "oocomments oocomments", "affected": "1.0", "fixed": "", "type": "代码执行", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "oocomments oocomments，代码执行。网络可达 · 未认证 · 不用点击。", "summary_zh": "oocomments oocomments 存在代码执行问题。", "description": "Multiple PHP remote file inclusion vulnerabilities in ooComments 1.0 allow remote attackers to execute arbitrary PHP code via a URL in the PathToComment parameter for (1) classes/class_admin.php and (2) classes/class_comments.php. NOTE: th…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-1511", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/31470", "label": "ooComments 1.0 - '/classes/class_comments.php?PathToComment' Remote File Inclusi"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/31469", "label": "ooComments 1.0 - '/classes/class_admin.php?PathToComment' Remote File Inclusion "}]}, {"cve": "CVE-2008-3604", "product": "zeescripts zeebuddy", "affected": "2.1", "fixed": "", "type": "SQL 注入", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "zeescripts zeebuddy，SQL 注入。网络可达 · 未认证 · 不用点击。", "summary_zh": "zeescripts zeebuddy 存在SQL 注入问题。", "description": "SQL injection vulnerability in bannerclick.php in ZeeBuddy 2.1 allows remote attackers to execute arbitrary SQL commands via the adid parameter.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-3604", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/6230", "label": "ZeeBuddy 2.1 - 'adid' SQL Injection (SQLi)"}]}, {"cve": "CVE-2008-4250", "product": "microsoft windows 2000", "affected": "", "fixed": "", "type": "代码执行", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": true, "impact": "microsoft windows 2000，代码执行。网络可达 · 未认证 · 不用点击。", "summary_zh": "microsoft windows 2000 存在代码执行问题。", "description": "The Server service in Microsoft Windows 2000 SP4, XP SP2 and SP3, Server 2003 SP1 and SP2, Vista Gold and SP1, Server 2008, and 7 Pre-Beta allows remote attackers to execute arbitrary code via a crafted RPC request that triggers the overfl…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-4250", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/16362", "label": "Microsoft Windows Server - Service Relative Path Stack Corruption (MS08-067) (Me"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/7132", "label": "Microsoft Windows Server 2000/2003 - Code Execution (MS08-067)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/7104", "label": "Microsoft Windows Server - Code Execution (MS08-067)"}]}, {"cve": "CVE-2008-5784", "product": "v3chat v3 chat profiles dating script", "affected": "3.0.2", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 9.8, "kev": false, "impact": "v3chat v3 chat profiles dating script，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "v3chat v3 chat profiles dating script 存在其他问题。", "description": "V3 Chat - Profiles/Dating Script 3.0.2 allows remote attackers to bypass authentication and gain administrative access by setting the admin cookie to 1.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-5784", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/7069", "label": "V3 Chat Live Support 3.0.4 - 'admin' Insecure Cookie Handling"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/7063", "label": "V3 Chat Profiles/Dating Script 3.0.2 - Insecure Cookie Handling"}]}, {"cve": "CVE-2008-1083", "product": "microsoft windows 2000", "affected": "", "fixed": "", "type": "内存破坏", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 8.1, "kev": false, "impact": "microsoft windows 2000，内存破坏。网络可达 · 未认证 · 不用点击。", "summary_zh": "microsoft windows 2000 存在内存破坏问题。", "description": "Heap-based buffer overflow in the CreateDIBPatternBrushPt function in GDI in Microsoft Windows 2000 SP4, XP SP2, Server 2003 SP1 and SP2, Vista, and Server 2008 allows remote attackers to execute arbitrary code via an EMF or WMF image file…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-1083", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/6656", "label": "Microsoft Windows - GDI (EMR_COLORMATCHTOTARGETW) (MS08-021)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/5442", "label": "Microsoft Windows - GDI Image Parsing Stack Buffer Overflow (MS08-021)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/6330", "label": "Microsoft Windows - GDI (CreateDIBPatternBrushPt) Heap Buffer Overflow (PoC)"}]}, {"cve": "CVE-2008-5748", "product": "bloofox bloofoxcms", "affected": "0.3.4", "fixed": "", "type": "路径穿越", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 8.1, "kev": false, "impact": "bloofox bloofoxcms，路径穿越。网络可达 · 未认证 · 不用点击。", "summary_zh": "bloofox bloofoxcms 存在路径穿越问题。", "description": "Directory traversal vulnerability in plugins/spaw2/dialogs/dialog.php in BloofoxCMS 0.3.4 allows remote attackers to read arbitrary files via the (1) lang, (2) theme, and (3) module parameters.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-5748", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/7580", "label": "BloofoxCMS 0.3.4 - 'dialog.php' Multiple Local File Inclusions (LFI)"}]}, {"cve": "CVE-2008-0141", "product": "webportal cms project webportal cms", "affected": "0.6.0", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "webportal cms project webportal cms，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "webportal cms project webportal cms 存在其他问题。", "description": "actions.php in WebPortal CMS 0.6-beta generates predictable passwords containing only the time of day, which makes it easier for remote attackers to obtain access to any account via a lostpass action.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-0141", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/4835", "label": "WebPortal CMS 0.6-beta - 'actions.php' Remote Password Change"}]}, {"cve": "CVE-2008-0166", "product": "openssl openssl", "affected": "0.9.8c-1–0.9.8g、6.06、7.04 等", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "openssl openssl，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "openssl openssl 存在其他问题。", "description": "OpenSSL 0.9.8c-1 up to versions before 0.9.8g-9 on Debian-based operating systems uses a random number generator that generates predictable numbers, which makes it easier for remote attackers to conduct brute force guessing attacks against…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-0166", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/5720", "label": "OpenSSL 0.9.8c-1 \u003c 0.9.8g-9 (Debian and Derivatives) - Predictable PRNG Brute Fo"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/5632", "label": "OpenSSL 0.9.8c-1 \u003c 0.9.8g-9 (Debian and Derivatives) - Predictable PRNG Brute Fo"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/5622", "label": "OpenSSL 0.9.8c-1 \u003c 0.9.8g-9 (Debian and Derivatives) - Predictable PRNG Brute Fo"}]}, {"cve": "CVE-2008-6157", "product": "sepcity classified ads", "affected": "", "fixed": "", "type": "其他", "role": "remote_entry", "role_label": "远程入口", "pre": "网络可达 · 未认证 · 不用点击", "score": 7.5, "kev": false, "impact": "sepcity classified ads，其他。网络可达 · 未认证 · 不用点击。", "summary_zh": "sepcity classified ads 存在其他问题。", "description": "SepCity Classified Ads stores the admin password in cleartext in data/classifieds.mdb, which allows context-dependent attackers to obtain sensitive information.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-6157", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/7613", "label": "Sepcity Classified - 'ID' SQL Injection (SQLi)"}]}, {"cve": "CVE-2008-6827", "product": "symantec altiris deployment solution", "affected": "6.0 至 6.9.355 之前、6.9.355", "fixed": "6.9.355", "type": "本地提权", "role": "local_privesc", "role_label": "本地提权", "pre": "需本地用户 · 低权限 · 不用点击", "score": 7.8, "kev": false, "impact": "symantec altiris deployment solution，本地提权。需本地用户 · 低权限 · 不用点击。", "summary_zh": "symantec altiris deployment solution 存在本地提权问题。", "description": "The ListView control in the Client GUI (AClient.exe) in Symantec Altiris Deployment Solution 6.x before 6.9.355 SP1 allows local users to gain SYSTEM privileges and execute arbitrary commands via a \"Shatter\" style attack on the \"command pr…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-6827", "exps": [{"source": "PoC-in-GitHub", "url": "https://github.com/alt3kx/CVE-2008-6827", "label": ""}]}, {"cve": "CVE-2008-0015", "product": "microsoft windows 2003 server", "affected": "", "fixed": "", "type": "内存破坏", "role": "remote_user_interaction", "role_label": "需要用户点击", "pre": "网络可达 · 未认证 · 需要点击", "score": 8.8, "kev": true, "impact": "microsoft windows 2003 server，内存破坏。网络可达 · 未认证 · 需要点击。", "summary_zh": "microsoft windows 2003 server 存在内存破坏问题。", "description": "Stack-based buffer overflow in the CComVariant::ReadFromStream function in the Active Template Library (ATL), as used in the MPEG2TuneRequest ActiveX control in msvidctl.dll in DirectShow, in Microsoft Windows 2000 SP4, XP SP2 and SP3, Ser…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-0015", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/9108", "label": "Microsoft Internet Explorer 7 Video - 'msvidctl.dll' ActiveX Remote Buffer Overf"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/16615", "label": "Microsoft DirectShow - 'msvidctl.dll' MPEG-2 Memory Corruption (MS09-032/MS09-03"}, {"source": "Metasploit", "url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/browser/msvidctl_mpeg2.rb", "label": "exploit/windows/browser/msvidctl_mpeg2"}]}, {"cve": "CVE-2008-3431", "product": "oracle virtualbox", "affected": "1.6.4 之前", "fixed": "1.6.4", "type": "其他", "role": "local_other", "role_label": "本地", "pre": "需本地用户 · 低权限 · 不用点击", "score": 8.8, "kev": true, "impact": "oracle virtualbox，其他。需本地用户 · 低权限 · 不用点击。", "summary_zh": "oracle virtualbox 存在其他问题。", "description": "The VBoxDrvNtDeviceControl function in VBoxDrv.sys in Sun xVM VirtualBox before 1.6.4 uses the METHOD_NEITHER communication method for IOCTLs and does not properly validate a buffer associated with the Irp object, which allows local users…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-3431", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/6218", "label": "Sun xVM VirtualBox \u003c 1.6.4 - Privilege Escalation (PoC)"}]}, {"cve": "CVE-2008-3938", "product": "opendb opendb", "affected": "1.0.6", "fixed": "", "type": "其他", "role": "remote_user_interaction", "role_label": "需要用户点击", "pre": "网络可达 · 未认证 · 需要点击", "score": 8.8, "kev": false, "impact": "opendb opendb，其他。网络可达 · 未认证 · 需要点击。", "summary_zh": "opendb opendb 存在其他问题。", "description": "Cross-site request forgery (CSRF) vulnerability in user_admin.php in Open Media Collectors Database (OpenDb) 1.0.6 allows remote attackers to change arbitrary passwords via an update_password action.", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-3938", "exps": [{"source": "Packet Storm", "url": "http://packetstorm.linuxsecurity.com/0808-exploits/omcd-xssxsrf.txt", "label": ""}]}, {"cve": "CVE-2008-4128", "product": "cisco ios", "affected": "12.4", "fixed": "", "type": "其他", "role": "remote_user_interaction", "role_label": "需要用户点击", "pre": "网络可达 · 未认证 · 需要点击", "score": 8.1, "kev": true, "impact": "cisco ios，其他。网络可达 · 未认证 · 需要点击。", "summary_zh": "cisco ios 存在其他问题。", "description": "Multiple cross-site request forgery (CSRF) vulnerabilities in the HTTP Administration component in Cisco IOS 12.4 on the 871 Integrated Services Router allow remote attackers to execute arbitrary commands via (1) a certain \"show privilege\"…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-4128", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/6477", "label": "Cisco Router - '/level/15/exec/-/configure/http' HTTP Administration Cross-Site "}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/6476", "label": "Cisco Router - '/level/15/exec/-' HTTP Administration Cross-Site Request Forgery"}]}, {"cve": "CVE-2008-2992", "product": "adobe acrobat", "affected": "8.1.2、10", "fixed": "", "type": "内存破坏", "role": "local_other", "role_label": "本地", "pre": "需本地用户 · 未认证 · 需要点击", "score": 7.8, "kev": true, "impact": "adobe acrobat，内存破坏。需本地用户 · 未认证 · 需要点击。", "summary_zh": "adobe acrobat 存在内存破坏问题。", "description": "Stack-based buffer overflow in Adobe Acrobat and Reader 8.1.2 and earlier allows remote attackers to execute arbitrary code via a PDF file that calls the util.printf JavaScript function with a crafted format string argument, a related issu…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-2992", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/16504", "label": "Adobe - 'util.printf()' Local Buffer Overflow (Metasploit) (1)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/16624", "label": "Adobe - 'util.printf()' Local Buffer Overflow (Metasploit) (2)"}, {"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/7006", "label": "Adobe Reader - 'util.printf()' JavaScript Function Stack Buffer Overflow (2)"}]}, {"cve": "CVE-2008-20001", "product": "activePDF WebGrabber", "affected": "activePDF WebGrabber 3.8.2.0 及更早", "fixed": "", "type": "其他", "role": "remote_user_interaction", "role_label": "需要用户点击", "pre": "网络可达 · 未认证", "score": 7.5, "kev": false, "impact": "activePDF WebGrabber，其他。网络可达 · 未认证。", "summary_zh": "activePDF WebGrabber 存在其他问题。", "description": "activePDF WebGrabber version 3.8.2.0 contains a stack-based buffer overflow vulnerability in the GetStatus() method of the APWebGrb.ocx ActiveX control. By passing an overly long string to this method, a remote attacker can execute arbitra…", "source_name": "NVD", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2008-20001", "exps": [{"source": "Exploit-DB", "url": "https://www.exploit-db.com/exploits/16635", "label": "activePDF WebGrabber 3.8 - 'APWebGrb.ocx'/'GetStatus()' ActiveX Control Buffer O"}, {"source": "Metasploit", "url": "https://github.com/rapid7/metasploit-framework/blob/master/modules/exploits/windows/fileformat/activepdf_webgrabber.rb", "label": "exploit/windows/fileformat/activepdf_webgrabber"}]}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const role = document.getElementById("role");
+const type = document.getElementById("type");
+const kev = document.getElementById("kev");
+const edb = document.getElementById("edb");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function hasExploitDb(card) {
+  return (card.exps || []).some((exp) => exp.source === "Exploit-DB");
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (role.value && card.role_label !== role.value) return false;
+    if (type.value && card.type !== type.value) return false;
+    if (kev.checked && !card.kev) return false;
+    if (edb.checked && !hasExploitDb(card)) return false;
+    if (!query) return true;
+    const sources = (card.exps || []).map((exp) => [exp.source, exp.label, exp.url].join(" ")).join(" ");
+    const hay = [card.cve, card.product, card.type, card.affected, card.impact, card.summary_zh, sources].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = card.exps.map((exp) => `<li>${esc(exp.source)} · <a href="${esc(exp.url)}">${esc(exp.label || exp.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role_label)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.summary_zh || card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">${esc(card.source_name)} 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, role, type].forEach((node) => node.addEventListener("input", resetPage));
+kev.addEventListener("change", resetPage);
+edb.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>
