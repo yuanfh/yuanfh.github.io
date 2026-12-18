@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞简报 2026-12-18</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead, .note { color: var(--muted); margin: 0 0 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>漏洞简报 2026-12-18</h1>
+  <p class="lead">窗口：2026-12-17 09:15 至 2026-12-18 09:15（北京时间），接上一日简报。NVD 新增 832 条，CVSS ≥ 7 的有 400 条。这一页只收 Web、云、身份和常见企业组件。</p>
+  <p class="note">Node.js 26 的 JSON.parse 可以在解析失败后执行代码；PingAM 自助注册今天列入 KEV，仍无公开 PoC。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="section" aria-label="分组"><option value="">全部分组</option><option value="暂无公开 PoC">暂无公开 PoC（10）</option>
+<option value="有公开 PoC">有公开 PoC（5）</option></select>
+    <label class="check"><input id="train" type="checkbox"> 只看值得培训</label>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2026-143945", "product": "Node.js 26", "section": "有公开 PoC", "type": "内存破坏", "role": "远程入口", "pre": "网络可达 · 未认证 · 应用会解析调用者送来的 JSON · 仅 26.x", "score": "9.8", "kev": false, "training": "是", "impact": "未认证调用者把 JSON 发给应用之后，解析抛错，进程仍带着损坏的内存继续跑。项目确认可以执行代码。", "today": "安全通告今天发布。修复已在 12 月 12 日的 26.15.1 里。NVD 于 12 月 17 日 19:18 UTC 入库。", "poc": "有公开材料。独立仓库对照了 26.15.0 和 26.15.1，写到内存破坏和进程崩溃。厂商另行确认可以向项目演示代码执行。不附仓库，不写输入。", "training_note": "适合讲框架接住解析错误，也挡不住后面的内存已经坏了。", "watch": "不进入 watchlist。已有公开材料。", "related": "22 与 24 不受影响。", "sources": [{"name": "Node.js", "url": "https://nodejs.org/en/blog/vulnerability/december-2026-json-parse-vulnerability"}, {"name": "邮件", "url": "http://www.openwall.com/lists/oss-security/2026/12/17/12"}], "affected": "26.0.0–26.15.0", "fixed": "26.15.1", "description": "Node.js 26.x bundles a V8 JSON parser that can corrupt process memory when JSON.parse() rejects certain malformed input. The call throws SyntaxError, and catching it does not clear the corrupted state. A remote unauthenticated attacker who can send JSON to an application can crash the process. The project says code execution was demonstrated to them. Node.js 22 and 24 are not affected. The fix shipped in the regular release 26.15.1 on 2026-12-12; the security notice was published on 2026-12-17. NVD scores it CVSS 3.0 9.8. An independent repository compares 26.15.0 and 26.15.1 and documents memory corruption and a process crash. It is not linked, and the input is not described.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-143945"}, {"cve": "CVE-2026-151070", "product": "PHP mysqlnd", "section": "有公开 PoC", "type": "SQL 注入", "role": "远程入口", "pre": "网络可达 · 未认证 · 连接字符集为 gb18030 · 请求字符串进入转义或模拟预处理", "score": "9.3", "kev": false, "training": "是", "impact": "连接使用 gb18030，请求里的字符串又经过转义或模拟预处理再拼进 SQL 时，未认证调用者可以改写语句。", "today": "PHP 安全公告于 12 月 17 日发布。独立靶场对照了 8.4.28 和 8.4.29。", "poc": "有公开 PoC。靶场不是批量模板。不附靶场，不写字节序列。", "training_note": "适合讲转义函数认的字符集，和数据库认的不是同一套。", "watch": "不进入 watchlist。", "related": "修复版本 8.2.37、8.3.38、8.4.29、8.5.14、8.6.1。问题从 PHP 5.6.0 起就在。", "sources": [{"name": "GHSA", "url": "https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph"}], "affected": "5.6.0 至上述修复版本之前", "fixed": "8.2.37、8.3.38、8.4.29、8.5.14、8.6.1", "description": "PHP's MySQL native driver has escaped strings incorrectly for the gb18030 connection charset since PHP 5.6.0. An unauthenticated attacker who can place a request string into SQL through the affected escaping functions, or through emulated prepared statements, can change the statement. Applications that do not use gb18030 are outside this issue. CVSS 4.0 is 9.3. Fixed releases are 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1. An independent lab compares 8.4.28 and 8.4.29. The lab is not linked and the byte sequence is not described. The GitHub advisory has no proof-of-concept heading.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151070"}, {"cve": "CVE-2026-128988", "product": "PHP", "section": "有公开 PoC", "type": "命令注入", "role": "远程入口", "pre": "请求数据进入 shell 转义 · 字符集为 GBK、GB18030、Big5 或 Shift_JIS 这一类", "score": "9.2", "kev": false, "training": "是", "impact": "请求数据进到 escapeshellcmd、escapeshellarg 或 mail 的第五个参数时，可以执行命令。", "today": "与 CVE-2026-151070 同一次 PHP 安全发布。独立靶场。", "poc": "有公开 PoC。不附靶场，不写输入。", "training_note": "适合讲多字节字符的尾字节可以让引号和元字符留在命令里。", "watch": "不进入 watchlist。", "related": "同一次发布的 Apache 模块和 JIT 内存破坏不单列。修复版本相同。", "sources": [{"name": "GHSA", "url": "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"}], "affected": "5.2.6 至上述修复版本之前", "fixed": "8.2.37、8.3.38、8.4.29、8.5.14、8.6.1", "description": "PHP's escapeshellcmd(), escapeshellarg(), and the fifth argument of mail() can leave shell metacharacters unescaped when a multibyte charset whose trail bytes include ASCII is in use, such as GBK, GB18030, Big5, or Shift_JIS. An attacker who controls data that reaches those escaping boundaries can run commands as the PHP process. CVSS 4.0 is 9.2. The affected escaping behavior dates from PHP 5.2.6. Fixed releases match CVE-2026-151070. An independent lab exists. It is not linked and the input is not described. The advisory has no proof-of-concept heading. The same release also fixes Apache-module and JIT memory corruption, which are not listed separately.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-128988"}, {"cve": "CVE-2026-154269", "product": "Drupal core JSON:API", "section": "有公开 PoC", "type": "访问控制", "role": "远程入口", "pre": "网络可达 · 未认证 · JSON:API 模块已启用", "score": "5.3", "kev": true, "training": "是", "impact": "开了 JSON:API 时，未认证调用者可以碰到本来读不到的数据。", "today": "今天列入 KEV，期限 12 月 20 日。Drupal 标 Critical。NVD 记 5.3。", "poc": "有公开 PoC。两份独立仓库对照了 11.4.14 和 11.4.15。不附仓库，不写过滤条件。", "training_note": "适合讲集合查询的访问检查没有盖住引用的那一侧。", "watch": "不进入 watchlist。今天才出现，已有公开材料。", "related": "没开 JSON:API 的站点不受影响。", "sources": [{"name": "SA-CORE-2026-020", "url": "https://www.drupal.org/sa-core-2026-020"}, {"name": "KEV", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-154269"}], "affected": "10.6.24 之前、11.0.0 至 11.4.15 之前、11.5.0 至 11.5.1 之前、12.0.0 至 12.0.1 之前", "fixed": "10.6.24、11.4.15、11.5.1、12.0.1", "description": "Drupal core's JSON:API module does not sufficiently enforce access checks on restricted data and values. An unauthenticated caller can reach data that should not be readable when the module is enabled. Sites that do not enable JSON:API are not affected. Drupal rates the advisory Critical. NVD's CVSS 3.1 score is 5.3, limited to low confidentiality. CISA added it to KEV on 2026-12-17, due 2026-12-20, and marks exploitation as active. Fixed releases are 10.6.24, 11.4.15, 11.5.1, and 12.0.1. Two independent repositories compare 11.4.14 and 11.4.15. They are not linked, and the filter is not described.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154269"}, {"cve": "CVE-2026-93417", "product": "Kata Containers", "section": "有公开 PoC", "type": "虚拟机逃逸", "role": "本地提权", "pre": "攻击者已能控制客户机内核 · Dragonball virtio-blk · 3.x", "score": "9.0", "kev": false, "training": "是", "impact": "已经能控制客户机内核的人，可以让宿主机上以 root 运行的 shim 越界读写。", "today": "NVD 于 12 月 17 日入库。4.0.0 已修复。", "poc": "有公告内复现。复现内容不转述。", "training_note": "适合讲客户机交给设备的长度，没有先限制在已映射的内存里。", "watch": "不进入 watchlist。", "related": "GHSA 标 high，NVD CVSS 4.0 为 9.0。", "sources": [{"name": "GHSA", "url": "https://github.com/kata-containers/kata-containers/security/advisories/GHSA-fgm4-mv68-h344"}], "affected": "3.0.0 至 4.0.0 之前", "fixed": "4.0.0", "description": "Kata Containers 3.x Dragonball virtio-blk emulation does not check that guest-supplied buffer lengths stay inside mapped guest memory. An attacker who already controls the guest kernel can read and write out of bounds in the root-privileged host shim and escape the VM. CVSS 4.0 is 9.0. The GitHub advisory rates the severity high and has a proof-of-concept heading. The reproduction is not repeated. Version 4.0.0 is the fix.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93417"}, {"cve": "CVE-2026-133146", "product": "PingAM", "section": "暂无公开 PoC", "type": "权限提升", "role": "远程入口", "pre": "自托管 · 默认未加固 · 顶层 realm 暴露自助注册", "score": "9.5", "kev": true, "training": "是", "impact": "攻击者可以注册一个和保留身份撞名的用户，并暂时拿到过高的权限。", "today": "今天列入 KEV，期限 12 月 20 日。向量写明已被利用。", "poc": "无公开 PoC。今天没有同名仓库。", "training_note": "适合讲自助注册接受了不该占用的身份名。", "watch": "进入 watchlist。置顶。期限到了也不移除。", "related": "修复构建在需要登录的公告里，公开记录没有点名版本号。", "sources": [{"name": "SECADV202609", "url": "https://support.pingidentity.com/s/article/SECADV202609-Privilege-Escalation-through-Self-Service-Registration-in-PingAM-and-ForgeOps-Platform-deployments"}, {"name": "CVE 记录", "url": "https://www.cve.org/CVERecord?id=CVE-2026-133146"}, {"name": "KEV", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-133146"}], "affected": "7.0–7.5 与 8.0、8.1 的列出区间", "fixed": "以 SECADV202609 为准", "description": "Default, unhardened self-hosted PingAM, including standalone PingAM with PingIDM and ForgeOps, can let an attacker register a username that collides with a reserved identity and gain temporary elevated access when a self-service registration journey is exposed in the top-level realm. CVSS 4.0 is 9.5 and the vector marks exploit maturity as Attacked. The CVE record lists 7.0.0 through 7.0.2, 7.1.0 through 7.1.4, 7.2.0 through 7.2.2, 7.3.0 through 7.3.3, 7.4.0 through 7.4.2, 7.5.0 through 7.5.3, 8.0.0 through 8.0.2, and 8.1.0 through 8.1.1. Fixed build numbers are in SECADV202609, which requires a login, and are not copied from the release timeline. CISA added it to KEV on 2026-12-17, due 2026-12-20. No public PoC repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-133146"}, {"cve": "CVE-2026-125148", "product": "Microsoft Purview", "section": "暂无公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证", "score": "9.8", "kev": false, "training": "是", "impact": "未认证调用者可以借伪造通过认证检查，并在网络上提升权限。", "today": "NVD 于 12 月 17 日入库。公开文字只有缺陷类别。", "poc": "无公开 PoC。今天没有同名仓库。", "training_note": "适合讲身份可以被伪造到通过检查。", "watch": "进入 watchlist。补丁以 MSRC 为准。", "related": "细节以更新指南为准。", "sources": [{"name": "MSRC", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-125148"}], "affected": "以 MSRC 为准", "fixed": "以 MSRC 为准", "description": "Microsoft Purview has an authentication bypass by spoofing. An unauthorized attacker can elevate privileges over the network. CVSS 3.1 is 9.8. NVD published the record on 2026-12-17. The public text does not name versions or include a reproduction. No same-day repository was found. The fix is the update listed by MSRC.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125148"}, {"cve": "CVE-2026-122186", "product": "Microsoft Dataverse", "section": "暂无公开 PoC", "type": "SQL 注入", "role": "远程入口", "pre": "网络可达 · 未认证", "score": "9.3", "kev": false, "training": "是", "impact": "未认证调用者可以借 SQL 注入在网络上提升权限。", "today": "NVD 于 12 月 17 日入库。公开文字只有缺陷类别。", "poc": "无公开 PoC。今天没有同名仓库。", "training_note": "适合讲查询里的调用者输入没有先隔开。", "watch": "进入 watchlist。补丁以 MSRC 为准。", "related": "细节以更新指南为准。", "sources": [{"name": "MSRC", "url": "https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122186"}], "affected": "以 MSRC 为准", "fixed": "以 MSRC 为准", "description": "Microsoft Dataverse has an SQL injection that lets an unauthorized attacker elevate privileges over the network. CVSS 3.1 is 9.3. NVD published the record on 2026-12-17. The public text does not name versions or include a reproduction. No same-day repository was found. The fix is the update listed by MSRC.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-122186"}, {"cve": "CVE-2026-138352", "product": "Apache Pinot", "section": "暂无公开 PoC", "type": "代码执行", "role": "远程入口", "pre": "能改实时表配置 · 管理接口允许匿名写表时不需要凭据", "score": "9.8", "kev": false, "training": "是", "impact": "能改实时表配置的人可以让服务器在初始化解码器时执行代码。", "today": "1.6.1 于 12 月 16 日发布。NVD 今天入库。报告人演示过，邮件没有复现标题。", "poc": "无公开 PoC。今天没有同名仓库。", "training_note": "适合讲表配置可以指定服务器去加载的代码。", "watch": "进入 watchlist。本行代表 1.6.1 这一批。", "related": "同版还有 broker 管理接口认证绕过 CVE-2026-136456，以及未设置初始口令时的固定管理员口令 CVE-2026-138351。口令不写入本页。", "sources": [{"name": "邮件", "url": "https://lists.apache.org/thread/72zkz4xl0lq01wsjvocrvbhto9yfdght"}, {"name": "1.6.1", "url": "https://pinot.apache.org/download/"}], "affected": "1.2.0–1.6.0", "fixed": "1.6.1", "description": "Apache Pinot 1.2.0 through 1.6.0 let a realtime table configuration select a Java JAR for the Protobuf codegen decoder from a location an untrusted party could write. A caller who could configure that table and supply the JAR could run code as the Pinot Server when the decoder initialized. Where the controller management API allowed anonymous table and segment writes, a remote caller could do this without credentials. CVSS 3.1 is 9.8. The reporter demonstrated the issue on 1.6.0. The mailing list does not have a reproduction heading, and no same-day repository was found. Pinot 1.6.1, released 2026-12-16, contains the fix. CVE-2026-136456 is a broker administration authentication bypass when ZooKeeper-backed Basic Auth is enabled. CVE-2026-138351 is a fixed bootstrap password when the operator omits the initial password. That password is not repeated.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-138352"}, {"cve": "CVE-2026-152656", "product": "Wren:IDM", "section": "暂无公开 PoC", "type": "权限提升", "role": "远程入口", "pre": "网络可达 · 未认证 · 已开启自助注册", "score": "9.8", "kev": false, "training": "是", "impact": "开了自助注册时，未认证调用者可以借身份提供者数据拿到管理员。", "today": "NVD 于 12 月 17 日入库。7.3.4 已修复。", "poc": "无公开 PoC。公告的检测一节不是复现标题。今天没有同名仓库。", "training_note": "适合讲注册请求里的身份提供者数据被当成了已经证明过的身份。", "watch": "进入 watchlist。补丁已出。", "related": "没开自助注册的部署不在这条里。", "sources": [{"name": "GHSA", "url": "https://github.com/WrenSecurity/wrenidm/security/advisories/GHSA-8hm7-fj8j-95m8"}], "affected": "7.3.3 及更早", "fixed": "7.3.4", "description": "Wren:IDM before 7.3.4 accepts identity-provider data during self-service registration in a way that lets an unauthenticated attacker obtain administrator access when that registration service is enabled. CVSS 3.1 is 9.8. Release 7.3.4 is the fix. The advisory has Impact, Workarounds, and Detection headings, and no proof-of-concept heading. No same-day repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152656"}, {"cve": "CVE-2026-153857", "product": "Eclipse Vert.x LDAP", "section": "暂无公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "网络可达 · 未认证 · 目录服务器接受未认证绑定", "score": "9.1", "kev": false, "training": "是", "impact": "空口令会被拿去绑定。目录服务器接受未认证绑定时，调用者可以不要口令就登录。", "today": "NVD 于 12 月 17 日入库。4.5.38 与 5.2.5 已修复。", "poc": "无公开 PoC。公告没有复现标题。今天没有同名仓库。", "training_note": "适合讲空口令没有在绑定之前被拒绝。", "watch": "进入 watchlist。本行代表 Vert.x 这一对。", "related": "CVE-2026-153824 是 PostgreSQL 客户端没有执行 ChannelBinding.REQUIRE，只影响 5.2.0 至 5.2.4。", "sources": [{"name": "GHSA", "url": "https://github.com/eclipse-vertx/vertx-auth/security/advisories/GHSA-p4cv-gmpp-wv5h"}], "affected": "4.5.37 及更早、5.0.0–5.2.4", "fixed": "4.5.38、5.2.5", "description": "Eclipse Vert.x LDAP authentication does not reject an empty password. On a directory server that accepts unauthenticated binds, a caller can log in without a password. CVSS 4.0 is 9.1 and attack complexity is High. Fixed releases are 4.5.38 for the 4.x line through 4.5.37, and 5.2.5 for 5.0.0 through 5.2.4. The advisory has no proof-of-concept heading. No same-day repository was found. CVE-2026-153824, fixed in the same 5.2.5 release, does not enforce ChannelBinding.REQUIRE outside the SCRAM path in vertx-pg-client 5.2.0 through 5.2.4.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-153857"}, {"cve": "CVE-2026-74910", "product": "RackTables", "section": "暂无公开 PoC", "type": "代码执行", "role": "远程入口", "pre": "安装器仍可改配置文件 · 公告写未认证 · NVD 向量为低权限", "score": "9.9", "kev": false, "training": "是", "impact": "安装器把数据库连接参数写进配置文件时没有转义，特定条件下可以盖掉已有文件并执行代码。", "today": "0.22.1 的邮件今天转发到 oss-security。只有 googlesky 批量目录。", "poc": "无经确认公开 PoC。googlesky 的批量结构不确认，不附链接。", "training_note": "适合讲连接参数被写进了会被执行的配置。", "watch": "进入 watchlist。补丁已出。", "related": "NVD 向量里的所需权限是 Low，公告文字写未认证。", "sources": [{"name": "邮件", "url": "http://www.openwall.com/lists/oss-security/2026/12/17/11"}, {"name": "提交", "url": "https://github.com/RackTables/racktables/commit/a3aa825f0689b1ac61b363024d46b217b132b83d"}], "affected": "0.22.1 之前", "fixed": "0.22.1", "description": "RackTables before 0.22.1 writes database connection parameters into the installer configuration file without escaping them, and under specific conditions can overwrite a file that already has contents. The announcement describes unauthenticated remote code execution. The NVD CVSS 3.1 vector is 9.9 with low privileges required. Release 0.22.1 is the fix. The only same-day repository is a googlesky bulk layout and is not treated as confirmed. It is not linked.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-74910"}, {"cve": "CVE-2026-154844", "product": "OpenStack Manila", "section": "暂无公开 PoC", "type": "配置注入", "role": "远程入口", "pre": "已登录的项目成员 · Python 3.9 及以后 · LVM 或通用共享驱动", "score": "9.0", "kev": false, "training": "是", "impact": "已登录的项目成员可以给 NFS 共享加上构造过的访问规则，把提供共享的那台机器整盘导出。", "today": "OSSA 日期是 12 月 16 日，oss-security 与 NVD 在今天。", "poc": "无公开 PoC。OSSA 没有复现标题。今天没有同名仓库。", "training_note": "适合讲访问规则在写进导出配置之前没有收口。", "watch": "进入 watchlist。本行代表今天这组 OpenStack 公告。", "related": "Glance CVE-2026-145740 与 glance_store CVE-2026-144710 同日公布，不单列。", "sources": [{"name": "OSSA-2026-059", "url": "https://security.openstack.org/ossa/OSSA-2026-059.html"}], "affected": "5.0.0 至 21.0.4 之前、22.0.0 至 22.0.3 之前、23.0.0 至 23.0.2 之前", "fixed": "21.0.4、22.0.3、23.0.2", "description": "OpenStack Manila before the listed fixes does not validate IPv6 access rules. An authenticated project member can add a rule that is written into the NFS exports of the machine serving the share, exporting that machine's root filesystem read-write. Only deployments on Python 3.9 or later that use the LVM or generic share drivers, or an out-of-tree driver that writes IP rules into NFS export configuration, are affected. CVSS 4.0 is 9.0. Fixed releases are 21.0.4, 22.0.3, and 23.0.2. The advisory has no reproduction heading. No same-day repository was found. The same day also published Glance image-ownership CVE-2026-145740 and glance_store CVE-2026-144710. Those are named here and are not separate rows.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154844"}, {"cve": "CVE-2026-115432", "product": "Intercede MyID CMS", "section": "暂无公开 PoC", "type": "SQL 注入", "role": "远程入口", "pre": "网络可达 · 未认证 · WebPIV 数据库选择功能", "score": "9.3", "kev": false, "training": "是", "impact": "未认证调用者可以读改数据库。", "today": "NVD 于 12 月 17 日入库。2026.1.0 已修复。", "poc": "无公开 PoC。公告没有复现标题。今天没有同名仓库。", "training_note": "适合讲选择数据库的参数进了 SQL。", "watch": "进入 watchlist。补丁已出。", "related": "更早版本的补丁向厂商引用 SUP-425。", "sources": [{"name": "NCSC", "url": "https://github.com/NCSC-Assess/Advisories/blob/main/advisories/2026/CVE-2026-115432/advisory.md"}], "affected": "12.0.0–12.18.0", "fixed": "2026.1.0", "description": "Intercede MyID CMS 12.0.0 through 12.18.0 has an SQL injection in the WebPIV database selection feature. An unauthenticated attacker can read and modify database data. CVSS 4.0 is 9.3. MyID CMS 2026.1.0 is the fix. Earlier versions are directed to Intercede support with reference SUP-425. The advisory has no proof-of-concept heading. No same-day repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115432"}, {"cve": "CVE-2026-154293", "product": "XStream", "section": "暂无公开 PoC", "type": "反序列化", "role": "远程入口", "pre": "应用反序列化调用者提供的 XML · JDK 14 及以后 · 使用 Java record · 有额外攻击条件", "score": "9.2", "kev": false, "training": "是", "impact": "配了类型白名单时，record 转换器仍会按调用者给的类名去加载类，并可能执行代码。", "today": "NVD 于 12 月 17 日入库。研究说明链接今天打不开。", "poc": "无经确认公开 PoC。打不开的链接不当成 PoC。今天没有同名仓库。", "training_note": "适合讲白名单没有盖住 record 这条加载路径。", "watch": "进入 watchlist。版本范围还没有写明。", "related": "向量里有额外攻击条件。", "sources": [{"name": "XStream", "url": "https://github.com/x-stream/xstream"}, {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154293"}], "affected": "公开记录未写版本", "fixed": "公开记录未写版本", "description": "XStream's RecordConverter bypasses a configured type-permission whitelist when deserializing XML into Java records on JDK 14 or later. It loads an attacker-controlled class name and can run code if a gadget is present. CVSS 4.0 is 9.2 and the vector includes an attack requirement. The public record does not name a version range. The research write-up linked from NVD returned 404, and no repository named with the CVE was found, so it is not treated as a confirmed public PoC.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-154293"}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const section = document.getElementById("section");
+const train = document.getElementById("train");
+const kev = document.getElementById("kev");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (section.value && card.section !== section.value) return false;
+    if (train.checked && card.training !== "是") return false;
+    if (kev.checked && !card.kev) return false;
+    if (!query) return true;
+    const hay = [card.cve, card.product, card.type, card.impact, card.today].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = (card.sources || []).map((item) => `<li>${esc(item.name)} · <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    const related = card.related ? `<div class="meta">关联：${esc(card.related)}</div>` : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.section)}</span>
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        <span class="tag">培训 ${esc(card.training)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <div class="meta">今日：${esc(card.today)}</div>
+      <div class="meta">PoC：${esc(card.poc)}</div>
+      <div class="meta">培训：${esc(card.training_note)}</div>
+      <div class="meta">跟踪：${esc(card.watch)}</div>
+      ${related}
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">NVD 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, section].forEach((node) => node.addEventListener("input", resetPage));
+train.addEventListener("change", resetPage);
+kev.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>
