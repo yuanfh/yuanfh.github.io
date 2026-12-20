@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞简报 2026-12-20</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead, .note { color: var(--muted); margin: 0 0 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>漏洞简报 2026-12-20</h1>
+  <p class="lead">窗口：2026-12-19 09:15 至 2026-12-20 09:15（北京时间），接上一日简报。NVD 新增 8 条，CVSS ≥ 7 的有 5 条。CAPZ 的公告在上一日截止前几小时，上次没有展开。这一页只收 Web、云、身份和常见企业组件。</p>
+  <p class="note">CAPZ 租户可以拿走别的命名空间里的 Azure 凭据；Budibase 4.0.0 之前，能装插件的人可以在服务进程里执行代码。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="section" aria-label="分组"><option value="">全部分组</option><option value="暂无公开 PoC">暂无公开 PoC（4）</option>
+<option value="有公开 PoC">有公开 PoC（3）</option></select>
+    <label class="check"><input id="train" type="checkbox"> 只看值得培训</label>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2026-153060", "product": "Cluster API Provider Azure", "section": "有公开 PoC", "type": "凭据泄露", "role": "远程入口", "pre": "管理集群上能创建或修改 AzureClusterIdentity 的租户", "score": "9.9", "kev": false, "training": "是", "impact": "租户可以引用别的命名空间里的服务主体凭据。控制器会拿去登录 Azure，并把凭据抄进租户自己的命名空间。", "today": "公告于 12 月 18 日 22:16 UTC 发布，Kubernetes 公告 issue 在 12 月 19 日 00:01 UTC。上一日简报没有展开。NVD 还没有这条。", "poc": "有公告内复现。不转述。", "training_note": "适合讲控制器有集群级 Secret 权限，却没有核对 Secret 是不是这个身份自己的命名空间。", "watch": "不进入 watchlist。已有公告内复现。", "related": "同批 CVE-2026-150035 与 CVE-2026-153061 不单列。CVE-2026-153059 另列。", "sources": [{"name": "GHSA", "url": "https://github.com/kubernetes-sigs/cluster-api-provider-azure/security/advisories/GHSA-hxf7-fh84-qwmh"}, {"name": "公告 issue", "url": "https://github.com/kubernetes/kubernetes/issues/145136"}], "affected": "1.26.3 之前、1.27.0 至 1.27.2 之前、1.28.0 至 1.28.2 之前", "fixed": "1.26.3、1.27.2、1.28.2、1.29.0", "description": "Cluster API Provider Azure did not check that AzureClusterIdentity.spec.clientSecret names a Secret in the identity's own namespace. On a management cluster where a tenant can create or update those objects, the tenant can reference a service-principal Secret in another namespace. The controller has cluster-wide Secret access, uses those credentials against Azure, and copies them into Secrets in the tenant namespace. CVSS 3.1 is 9.9. Fixed releases 1.26.3, 1.27.2, 1.28.2, and 1.29.0 were published on 2026-12-18. The GitHub advisory has a proof-of-concept heading. The reproduction is not repeated. Core Kubernetes control planes are not affected. CVE-2026-150035 and CVE-2026-153061 are the same release and are not listed separately.", "source_url": "https://github.com/kubernetes/kubernetes/issues/145136"}, {"cve": "CVE-2026-153059", "product": "Cluster API Provider Azure", "section": "有公开 PoC", "type": "文件读取", "role": "远程入口", "pre": "管理集群上能修改 AzureClusterIdentity 的租户", "score": "9.6", "kev": false, "training": "是", "impact": "租户可以把证书路径指到控制器 Pod 里的文件，让控制器去读。", "today": "与 CVE-2026-153060 同一批 CAPZ 公告。", "poc": "有公告内复现。不转述。", "training_note": "适合讲租户给的路径被控制器当成了自己文件系统上的位置。", "watch": "不进入 watchlist。", "related": "范围从 1.18.0 起。修复版本与凭据那条相同。", "sources": [{"name": "GHSA", "url": "https://github.com/kubernetes-sigs/cluster-api-provider-azure/security/advisories/GHSA-qwpp-jxj9-mmg2"}], "affected": "1.18.0 至 1.26.3 之前、1.27.0 至 1.27.2 之前、1.28.0 至 1.28.2 之前", "fixed": "1.26.3、1.27.2、1.28.2、1.29.0", "description": "A tenant who can set AzureClusterIdentity.spec.certPath can make the CAPZ controller read a file inside the controller pod. CVSS 3.1 is 9.6. Affected ranges start at 1.18.0 and use the same fixed releases as CVE-2026-153060. The GitHub advisory has a proof-of-concept heading. The reproduction is not repeated. Core Kubernetes control planes are not affected.", "source_url": "https://github.com/kubernetes-sigs/cluster-api-provider-azure/security/advisories/GHSA-qwpp-jxj9-mmg2"}, {"cve": "CVE-2026-152009", "product": "Budibase", "section": "有公开 PoC", "type": "代码执行", "role": "远程入口", "pre": "已登录 · 能安装数据源插件的构建者", "score": "9.4", "kev": false, "training": "是", "impact": "能安装数据源插件的构建者，可以让插件代码跑在主服务进程里。默认容器里这个进程是 root。", "today": "NVD 于 12 月 19 日入库。修复版本 4.0.0 已在 11 月 10 日发布。", "poc": "有公告内复现。不转述。", "training_note": "适合讲上传后的插件在主进程里被直接加载。", "watch": "不进入 watchlist。", "related": "不是未认证入口。调用者要先能安装数据源插件。", "sources": [{"name": "GHSA", "url": "https://github.com/Budibase/budibase/security/advisories/GHSA-6wc7-w493-mw5m"}], "affected": "4.0.0 之前", "fixed": "4.0.0", "description": "Budibase before 4.0.0 loads an uploaded datasource plugin inside the main server process. A builder who can install a datasource plugin can run code as that process, which is root in the default container. CVSS 4.0 is 9.4 and the vector requires high privileges. Release 4.0.0 on 2026-11-10 contains the fix. NVD published the record on 2026-12-19. The GitHub advisory has a reproduction section aimed at versions before 4.0.0. The reproduction is not repeated. Current tags are 4.5.0 and newer cloud tags.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152009"}, {"cve": "CVE-2026-152654", "product": "SonicWall SMA 1000", "section": "暂无公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "管理接口从网络可达", "score": "尚未评分", "kev": false, "training": "是", "impact": "管理控制台的 REST API 可以让未认证调用者读走配置，并改安全相关设置。SSH 可达时，记录写可能进一步控制操作系统。", "today": "NVD 于 12 月 17 日入库，前两日简报没有展开。今天有一份分析与检测仓库，不确认。", "poc": "无经确认 PoC。分析与检测仓库不附链接。", "training_note": "适合讲管理接口在证明身份之前就处理了请求。", "watch": "进入 watchlist。修复版本写明之前不按一周降级。", "related": "管理接口不可达的部署不在这条里。", "sources": [{"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"}, {"name": "SNWLID-2026-0024", "url": "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"}], "affected": "12.4.x", "fixed": "公告未写出构建号", "description": "SonicWall SMA 1000 Series firmware 12.4.x has an authentication bypass in the management console REST API. An unauthenticated remote attacker who can reach that interface can read the configuration and change security-relevant settings. The NVD text says that when SSH is reachable the attacker may be able to take control of the operating system. NVD has no CVSS score and names no fixed build. The record was published on 2026-12-17 and was not in the 2026-12-18 briefing. A repository created on 2026-12-19 describes itself as analysis and detection and is not treated as a confirmed PoC. It is not linked.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-152654"}, {"cve": "CVE-2026-140125", "product": "Apache Pinot", "section": "暂无公开 PoC", "type": "授权绕过", "role": "远程入口", "pre": "已登录 · 对该表有查询权限，且启用了行级过滤", "score": "important", "kev": false, "training": "是", "impact": "单阶段 GAPFILL 可以读到行过滤本应排除的行。", "today": "邮件在 12 月 19 日 00:18 UTC，上一日简报没有展开。NVD 还没有这条。", "poc": "无。邮件没有复现标题。", "training_note": "适合讲单阶段 GAPFILL 没有走已经配好的行过滤。", "watch": "进入 watchlist。补丁已出，观察期到 2026-12-27。", "related": "与 CVE-2026-138352 不是同一条。那一条修在 1.6.1。", "sources": [{"name": "邮件", "url": "https://www.openwall.com/lists/oss-security/2026/12/19/1"}], "affected": "1.4.0 至 1.5.1", "fixed": "1.6.0", "description": "Apache Pinot 1.4.0 through 1.5.1 does not apply configured row-level filters to single-stage GAPFILL queries on offline and real-time physical tables. An authenticated user who can query the table can read rows the filter should exclude. The oss-security mail at 2026-12-19 00:18 UTC rates it important and says 1.6.0 applies the filter on the query the servers execute. Release 1.6.0 was published on 2026-10-23. The mail has no reproduction heading. The pull request number in the mail is a May feature merge and is not cited as the fix. This is distinct from CVE-2026-138352, which is fixed in 1.6.1. NVD has no record yet.", "source_url": "https://www.openwall.com/lists/oss-security/2026/12/19/1"}, {"cve": "CVE-2026-92292", "product": "Net::SSLeay", "section": "暂无公开 PoC", "type": "请求注入", "role": "远程入口", "pre": "配置了 HTTP 代理，且主机名由调用者控制", "score": "尚未评分", "kev": false, "training": "是", "impact": "主机名里的换行可以改掉发给代理的 CONNECT 请求。", "today": "邮件在 12 月 19 日 00:25 UTC，上一日简报没有展开。2.00 已于 12 月 18 日发布。", "poc": "无。公告没有复现标题。", "training_note": "适合讲代理请求按主机名拼接，没有拒绝换行。", "watch": "进入 watchlist。补丁已出，观察期到 2026-12-27。", "related": "1.97_03 只是部分修复。没配代理的不在这条里。", "sources": [{"name": "邮件", "url": "https://www.openwall.com/lists/oss-security/2026/12/19/2"}], "affected": "2.00 之前", "fixed": "2.00", "description": "Net::SSLeay::Handle before 2.00 places the host name into the proxy CONNECT request without rejecting carriage return or line feed when a proxy is configured. A caller-controlled host name can change the request sent to the proxy. Version 2.00, released 2026-12-18, is the complete fix. Version 1.97_03 on 2026-12-17 was only partial. No CVSS score is assigned. The oss-security mail has no reproduction heading. Deployments without a proxy, or whose host name is not caller-controlled, are outside this issue.", "source_url": "https://www.openwall.com/lists/oss-security/2026/12/19/2"}, {"cve": "CVE-2026-155940", "product": "Starlette", "section": "暂无公开 PoC", "type": "路径混淆", "role": "远程入口", "pre": "前置代理按字面路径做访问控制", "score": "4.8", "kev": false, "training": "是", "impact": "末尾带换行的路径会匹配到去掉换行的那条路由，前置代理的路径访问控制可以和框架不一致。", "today": "公告于 12 月 18 日发布，NVD 于 12 月 19 日入库。修复版本 1.11.1。", "poc": "无。公告没有复现标题。", "training_note": "适合讲框架和前置代理对路径的规范化不是同一种。", "watch": "进入 watchlist。补丁已出，观察期到 2026-12-27。", "related": "端点自己做授权的应用不受影响。FastAPI 在同样前提下受影响。", "sources": [{"name": "GHSA", "url": "https://github.com/Kludex/starlette/security/advisories/GHSA-r9ph-x68w-rx5r"}], "affected": "0.1.3 至 1.11.1 之前", "fixed": "1.11.1", "description": "Starlette before 1.11.1 matches a request path that ends in a newline to the route without that character. An upstream proxy that authorizes by the literal path can disagree with the route Starlette dispatches. CVSS 3.1 is 4.8. Applications that authorize on the endpoint or on route dependencies are not affected. FastAPI is affected when authorization depends on that path match. Release 1.11.1 was published on 2026-12-18. The advisory has no proof-of-concept heading. NVD published the record on 2026-12-19.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155940"}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const section = document.getElementById("section");
+const train = document.getElementById("train");
+const kev = document.getElementById("kev");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (section.value && card.section !== section.value) return false;
+    if (train.checked && card.training !== "是") return false;
+    if (kev.checked && !card.kev) return false;
+    if (!query) return true;
+    const hay = [card.cve, card.product, card.type, card.impact, card.today].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = (card.sources || []).map((item) => `<li>${esc(item.name)} · <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    const related = card.related ? `<div class="meta">关联：${esc(card.related)}</div>` : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.section)}</span>
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        <span class="tag">培训 ${esc(card.training)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <div class="meta">今日：${esc(card.today)}</div>
+      <div class="meta">PoC：${esc(card.poc)}</div>
+      <div class="meta">培训：${esc(card.training_note)}</div>
+      <div class="meta">跟踪：${esc(card.watch)}</div>
+      ${related}
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">NVD 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, section].forEach((node) => node.addEventListener("input", resetPage));
+train.addEventListener("change", resetPage);
+kev.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>
