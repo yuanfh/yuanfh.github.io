@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞简报 2026-12-23</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead, .note { color: var(--muted); margin: 0 0 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>漏洞简报 2026-12-23</h1>
+  <p class="lead">窗口：2026-12-22 09:15 至 2026-12-23 09:15（北京时间），接上一日简报。NVD 新增 1382 条，CVSS ≥ 7 的有 343 条。KEV 新列入 ServiceNow 与一条苹果客户端问题。这一页只收 Web、云、身份和常见企业组件。</p>
+  <p class="note">ServiceNow 今天列入 KEV，仍无公开 PoC；NPMplus、Lucee 和 Bricksforge 已有公开材料。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="section" aria-label="分组"><option value="">全部分组</option><option value="有公开 PoC">有公开 PoC（10）</option>
+<option value="暂无经确认的公开 PoC">暂无经确认的公开 PoC（10）</option></select>
+    <label class="check"><input id="train" type="checkbox"> 只看值得培训</label>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2026-102738", "product": "NPMplus", "section": "有公开 PoC", "type": "路径穿越", "role": "远程入口", "pre": "未认证", "score": "10.0", "kev": false, "training": "是", "impact": "未认证调用者可以读到应用目录里的签名材料和用户库。", "today": "GHSA 发布于 2026-07-23。NVD 今天入库。公告有复现标题。", "poc": "公告内复现。不转述。", "training_note": "适合讲静态目录的路径拼接把上一级的秘密交了出去。", "watch": "不进入 watchlist。", "related": "上游 Nginx Proxy Manager 不受影响。修复版本 2026-07-23-r1。", "sources": [{"name": "GHSA", "url": "https://github.com/ZoeyVid/NPMplus/security/advisories/GHSA-wj85-328x-ww6r"}], "affected": "2025-12-29-b1 至 2026-07-23-r1 之前", "fixed": "2026-07-23-r1", "description": "NPMplus serves a local avatar cache with a path mismatch that lets an unauthenticated client read files in the parent application directory, including signing material and the user database. CVSS 3.1 is 10.0. The advisory was published on 2026-07-23 and entered NVD on 2026-12-22. The advisory contains a proof-of-concept section, which is not repeated. Upstream Nginx Proxy Manager is not affected. Fixed in 2026-07-23-r1.", "source_url": "https://github.com/ZoeyVid/NPMplus/security/advisories/GHSA-wj85-328x-ww6r"}, {"cve": "CVE-2026-157914", "product": "Lucee", "section": "有公开 PoC", "type": "认证缺失", "role": "远程入口", "pre": "未认证", "score": "9.3", "kev": false, "training": "是", "impact": "管理组件在核对口令之前就接受了计划任务，未认证调用者可以执行代码。", "today": "NVD 今天入库。VulnCheck 与公开 gist 对得上。", "poc": "检测型 PoC。不附 gist。", "training_note": "适合讲管理动作排在认证检查前面。", "watch": "不进入 watchlist。", "related": "修复版本 5.4.4.22 与 6.0.1.1。", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/lucee-before-5.4.4.22-and-6.0-before-6.0.1.1-unauthenticated-rce-via-admin-cfc-invoke"}, {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-157914"}], "affected": "5.4.4.22 之前、6.0 至 6.0.1.1 之前", "fixed": "5.4.4.22、6.0.1.1", "description": "Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 reaches an administrative schedule action before the password check. An unauthenticated client can cause the server to write a page and execute code. CVSS 4.0 is 9.3 and CVSS 3.1 is 9.8. VulnCheck and a public gist agree, so this is treated as a detection PoC. The gist is not linked and the usage is not repeated.", "source_url": "https://www.vulncheck.com/advisories/lucee-before-5.4.4.22-and-6.0-before-6.0.1.1-unauthenticated-rce-via-admin-cfc-invoke"}, {"cve": "CVE-2026-147724", "product": "Bricksforge", "section": "有公开 PoC", "type": "上传", "role": "远程入口", "pre": "未认证，需要公开表单接受这类上传", "score": "9.8", "kev": false, "training": "是", "impact": "未认证调用者可以通过公开表单上传压缩包，解压后可执行文件落到可访问目录。", "today": "NVD 今天入库。Wordfence 写过去 24 小时有拦截。", "poc": "检测型 PoC。NVD 指向的压缩包不附链接。", "training_note": "适合讲只检查压缩包里有没有模型文件，没有限制解压出来的类型。", "watch": "不进入 watchlist。", "related": "修复版本 4.1.1。KEV 还没有列入。", "sources": [{"name": "Wordfence", "url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5bd39b84-0798-4b15-93fa-701bcaa99dac?source=cve"}], "affected": "4.1.0 及更早", "fixed": "4.1.1", "description": "Bricksforge through 4.1.0 extracts an uploaded archive without checking every entry, and a public form can place an executable file in a reachable directory. An unauthenticated client can then run code. CVSS 3.1 is 9.8. Wordfence reports blocked requests against this issue. The archive referenced by NVD is not linked. Fixed in 4.1.1. Not yet in CISA KEV.", "source_url": "https://www.wordfence.com/threat-intel/vulnerabilities/id/5bd39b84-0798-4b15-93fa-701bcaa99dac?source=cve"}, {"cve": "CVE-2026-157031", "product": "Redis Commander", "section": "有公开 PoC", "type": "认证缺失", "role": "远程入口", "pre": "只开单点登录，没有静态口令", "score": "9.3", "kev": false, "training": "是", "impact": "只开了单点登录时，认证被整站关掉，未认证调用者可以读写 Redis。", "today": "NVD 今天入库。GHSA 有复现标题。", "poc": "公告内复现。不转述。", "training_note": "适合讲一种登录方式打开后，另一种没配就被当成不用登录。", "watch": "不进入 watchlist。", "related": "GHSA 分数 8.1。1.0.2 已修复。", "sources": [{"name": "GHSA", "url": "https://github.com/joeferner/redis-commander/security/advisories/GHSA-ffqj-cp2f-gx9w"}], "affected": "0.7.0 至 1.0.2 之前", "fixed": "1.0.2", "description": "Redis Commander from 0.7.0 before 1.0.2 disables authentication when SSO is enabled and static HTTP credentials are not set. An unauthenticated client can read and change Redis data. CVSS 4.0 is 9.3. The GHSA score is 8.1 and the advisory contains a proof-of-concept section, which is not repeated. Deployments that also set static credentials are outside this issue.", "source_url": "https://github.com/joeferner/redis-commander/security/advisories/GHSA-ffqj-cp2f-gx9w"}, {"cve": "CVE-2026-77229", "product": "Camunda 8", "section": "有公开 PoC", "type": "反序列化", "role": "远程入口", "pre": "能访问集群端口", "score": "9.2", "kev": false, "training": "是", "impact": "能碰到集群端口的调用者可以绕过反序列化允许名单。研究页写明在本地演示过命令执行。", "today": "NVD 今天入库。研究页写了本地对照。googlesky 目录不确认。", "poc": "研究页本地演示。不转述。", "training_note": "适合讲允许名单上的一项把内容交给了不受这张名单约束的还原器。", "watch": "不进入 watchlist。", "related": "修复版本 8.9.18 与 8.10.0。集群端口不应暴露到公网。", "sources": [{"name": "研究页", "url": "https://codeant.ai/security-research/cve-2026-77229-camunda-zeebe-kryo-deserialization"}, {"name": "8.9.18", "url": "https://github.com/camunda/camunda/releases/tag/8.9.18"}], "affected": "8.9.0 至 8.9.18 之前、8.10.0-alpha4 至 alpha5", "fixed": "8.9.18、8.10.0", "description": "Camunda 8.9.0 before 8.9.18 and 8.10.0-alpha4 through 8.10.0-alpha5 register a serializer that bypasses the cluster deserialization allowlist. A client that can reach the cluster ports can deserialize unexpected classes. The research note says command execution was shown locally and that a network exploit was not built. CVSS 4.0 is 9.2 and CVSS 3.1 is 8.1. A googlesky repository uses the bulk layout and is not treated as confirmation. The construction is not repeated.", "source_url": "https://codeant.ai/security-research/cve-2026-77229-camunda-zeebe-kryo-deserialization"}, {"cve": "CVE-2026-113805", "product": "ScanWorkX", "section": "有公开 PoC", "type": "反序列化", "role": "远程入口", "pre": "未认证，服务端口可达", "score": "9.3", "kev": false, "training": "是", "impact": "未认证调用者可以向服务端口提交数据，服务还原对象并执行代码。", "today": "Rapid7 今天公开。修复版本号没有读出。", "poc": "研究方公开了脚本。不附脚本。", "training_note": "适合讲业务端口在认证之前就还原了外部对象。", "watch": "不进入 watchlist。", "related": "同一次披露的写文件和列目录不单列。", "sources": [{"name": "Rapid7", "url": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx/"}], "affected": "7.13.0.1 及更早", "fixed": "厂商称已发布补丁，版本号未读出", "description": "ScanWorkX through 7.13.0.1 deserializes client-supplied data on a service port without authentication and can execute code as the service account. CVSS 4.0 is 9.3. Rapid7 published corresponding scripts on 2026-12-22. The scripts are not linked and the usage is not repeated. The vendor patch version was not readable. CVE-2026-113806 and CVE-2026-113807 are not separate rows.", "source_url": "https://www.rapid7.com/blog/post/ve-cve-2026-113805-cve-2026-113806-cve-2026-113807-cloud-inventory-scanworkx/"}, {"cve": "CVE-2026-157933", "product": "Hanko", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "未认证，配置了第三方登录", "score": "9.3", "kev": false, "training": "是", "impact": "第三方登录关联账户时不要求邮箱已经验证，未认证调用者可以拿到受害者的登录令牌。", "today": "NVD 今天入库。VulnCheck 与上游提交对得上。", "poc": "检测型 PoC。", "training_note": "适合讲关联账户看的是对方声明的邮箱，不是已经验证过的邮箱。", "watch": "不进入 watchlist。", "related": "修复版本 backend 3.1.0。", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/hanko-before-3.1.0-account-takeover-via-unverified-third-party-email-linking"}, {"name": "3.1.0", "url": "https://github.com/teamhanko/hanko/releases/tag/backend/v3.1.0"}], "affected": "3.1.0 之前", "fixed": "3.1.0", "description": "Hanko before 3.1.0 links a third-party login without requiring the email to be verified. An unauthenticated client can sign in at a configured provider with an unverified victim email and receive a login token for that account. CVSS 4.0 is 9.3. VulnCheck and the upstream commit agree. This is not the earlier default-secret issue.", "source_url": "https://www.vulncheck.com/advisories/hanko-before-3.1.0-account-takeover-via-unverified-third-party-email-linking"}, {"cve": "CVE-2026-157033", "product": "OpenSign", "section": "有公开 PoC", "type": "认证缺失", "role": "远程入口", "pre": "未认证", "score": "8.8", "kev": false, "training": "是", "impact": "添加管理员的云函数不要求登录，未认证调用者可以创建管理员。", "today": "NVD 今天入库。VulnCheck 与上游对得上。", "poc": "检测型 PoC。", "training_note": "适合讲管理函数挂在未认证就能调用的入口上。", "watch": "不进入 watchlist。本行代表同日的登录码问题。", "related": "CVE-2026-157032 在 3.3.1 修复。", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/opensign-before-3.3.0-missing-authentication-via-addadmin-cloud-function"}, {"name": "3.3.0", "url": "https://github.com/OpenSignLabs/OpenSign/releases/tag/v3.3.0"}], "affected": "3.3.0 之前", "fixed": "3.3.0", "description": "OpenSign before 3.3.0 exposes an add-admin cloud function without authentication. An unauthenticated client can obtain a session and create an administrator. CVSS 4.0 is 8.8. VulnCheck and upstream agree. CVE-2026-157032, a brute-forceable login code fixed in 3.3.1, is represented by this row.", "source_url": "https://www.vulncheck.com/advisories/opensign-before-3.3.0-missing-authentication-via-addadmin-cloud-function"}, {"cve": "CVE-2026-157312", "product": "Proxmox VE", "section": "有公开 PoC", "type": "内存破坏", "role": "远程入口", "pre": "虚拟机控制台权限", "score": "9.4", "kev": false, "training": "是", "impact": "有虚拟机控制台权限的用户可以让控制台进程在宿主机上以 root 执行命令。", "today": "NVD 今天入库。VulnCheck 与研究说明对得上。", "poc": "检测型 PoC。不写构造。", "training_note": "适合讲控制台尺寸没有上限，后面的缓冲区按这个尺寸分配。", "watch": "不进入 watchlist。", "related": "修复版本 spiceterm 3.4.3。SDN 命令注入不单列。", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/proxmox-ve-spiceterm-before-3.4.3-heap-overflow-via-vd-agent-monitors-config-resize"}, {"name": "研究说明", "url": "https://johnjean.io/advisories/proxmox-ve-hypervisor-takeover-from-console/"}], "affected": "spiceterm \u003c3.4.3", "fixed": "3.4.3", "description": "Proxmox VE spiceterm before 3.4.3 does not clamp console dimensions. A user with VM console permission can overflow a host buffer and execute commands as root. CVSS 4.0 is 9.4. VulnCheck and the research note agree. The construction is not repeated. CVE-2026-158251 requires the SDN administrator role and is not a separate row.", "source_url": "https://www.vulncheck.com/advisories/proxmox-ve-spiceterm-before-3.4.3-heap-overflow-via-vd-agent-monitors-config-resize"}, {"cve": "CVE-2026-158243", "product": "Kodbox", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "未认证", "score": "9.3", "kev": false, "training": "是", "impact": "单点登录按请求里的主机名去取身份，未认证调用者可以伪造成管理员。", "today": "NVD 今天入库。VulnCheck 与上游提交对得上。", "poc": "检测型 PoC。", "training_note": "适合讲身份来源跟着调用者改过的主机名走。", "watch": "不进入 watchlist。", "related": "修复版本 1.71.04。", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/kodbox-before-1.71.04-authentication-bypass-via-host-header-in-kodsso"}, {"name": "1.71.04", "url": "https://github.com/kalcaddle/kodbox/releases/tag/1.71.04"}], "affected": "1.71.04 之前", "fixed": "1.71.04", "description": "Kodbox before 1.71.04 resolves single sign-on identity from a caller-controlled host name. An unauthenticated client can present an administrator identity and reach the bundled database manager. CVSS 4.0 is 9.3. VulnCheck and the upstream commit agree.", "source_url": "https://www.vulncheck.com/advisories/kodbox-before-1.71.04-authentication-bypass-via-host-header-in-kodsso"}, {"cve": "CVE-2026-138442", "product": "ServiceNow AI Platform", "section": "暂无经确认的公开 PoC", "type": "沙箱逃逸", "role": "远程入口", "pre": "未认证", "score": "9.3", "kev": true, "training": "是", "impact": "未认证调用者可以绕过脚本沙箱，在实例上执行代码。", "today": "NVD 发布于 2026-12-17。今天列入 KEV，期限 2026-12-25。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲沙箱没有挡住外部输入去挑选要执行的代码。", "watch": "进入 watchlist 并置顶。在野，不按一周降级。", "related": "托管实例厂商写已经更新。自托管按 KB3241765。", "sources": [{"name": "KB3241765", "url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"}, {"name": "KEV", "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-138442"}], "affected": "Yokohama、Zurich、Australia、Brazil 低于公告修复线", "fixed": "以 KB3241765 的版本表为准", "description": "ServiceNow AI Platform lets an unauthenticated client bypass script sandbox restrictions and execute code. ServiceNow reported limited exploitation before remediation. CVSS 4.0 is 9.3 and NVD CVSS 3.1 is 10.0. NVD published the record on 2026-12-17. CISA added it to KEV on 2026-12-22 with a due date of 2026-12-25. No same-name repository was found. Hosted instances were updated by the vendor. Self-hosted customers follow KB3241765.", "source_url": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"}, {"cve": "CVE-2026-155101", "product": "MongoDB Ops Manager", "section": "暂无经确认的公开 PoC", "type": "账户接管", "role": "远程入口", "pre": "未认证，自助注册开启", "score": "9.3", "kev": false, "training": "是", "impact": "开了自助注册时，未认证调用者可以改掉其他本地账户的口令，包括全局所有者。", "today": "NVD 今天入库。变更说明还没有点名修复版本。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲重置口令时大小写处理不一致。", "watch": "进入 watchlist。修复版本写明之前不按一周降级。", "related": "受影响至 9.0.3 与 8.0.29。自助注册默认开启。", "sources": [{"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155101"}, {"name": "变更说明", "url": "https://www.mongodb.com/docs/ops-manager/current/release-notes/application/"}], "affected": "9.0.0 至 9.0.3、8.0.0 至 8.0.29", "fixed": "尚未写出", "description": "MongoDB Ops Manager lets an unauthenticated party set another local user's password, including the Global Owner, when self-registration is enabled. Self-registration is the default. CVSS 4.0 is 9.3. Affected ranges are 9.0.0 through 9.0.3 and 8.0.0 through 8.0.29. The changelog visible on 2026-12-23 does not name a fixed release. No same-name repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155101"}, {"cve": "CVE-2026-146670", "product": "Evidian Web Access Manager", "section": "暂无经确认的公开 PoC", "type": "认证缺失", "role": "远程入口", "pre": "未认证", "score": "9.3", "kev": false, "training": "是", "impact": "WebAuthn 接口不要求认证，远程调用者可以给已有账户登记自己的认证器并登录。", "today": "NVD 今天入库。厂商页返回 403。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲登记认证器的接口没有先确认调用者是谁。", "watch": "进入 watchlist。修复号以厂商页为准。", "related": "本地部署 9.0.7.5 至 9.0.9.10，SaaS 至 2026-12-14。", "sources": [{"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146670"}], "affected": "9.0.7.5 至 9.0.9.10、SaaS 至 2026-12-14", "fixed": "厂商页今天打不开", "description": "Evidian Web Access Manager does not authenticate the WebAuthn registration API. A remote client can register an authenticator on an existing account and then sign in as that user. CVSS 4.0 is 9.3. Affected on-premise versions are 9.0.7.5 through 9.0.9.10, and SaaS through 2026-12-14. The vendor page returned 403, so a fixed build is not recorded here. No same-name repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-146670"}, {"cve": "CVE-2026-149110", "product": "Perforce Helix Authentication Service", "section": "暂无经确认的公开 PoC", "type": "默认密钥", "role": "远程入口", "pre": "未改签名证书", "score": "9.3", "kev": false, "training": "是", "impact": "服务用产品自带的示例密钥签发 SAML 断言，未认证调用者可以伪造断言。", "today": "NVD 今天入库。2026.2 已修复。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲身份提供者的签名密钥是公开的示例值。", "watch": "进入 watchlist。", "related": "已经换成自己证书的不在这条里。示例密钥不写入。", "sources": [{"name": "CVE 记录", "url": "https://www.cve.org/CVERecord?id=CVE-2026-149110"}, {"name": "2026.2", "url": "https://github.com/perforce/helix-authentication-service/releases/tag/2026.2"}], "affected": "2021.2 至 2026.1", "fixed": "2026.2", "description": "Perforce Helix Authentication Service 2021.2 through 2026.1 signs SAML assertions with a bundled sample key when the deployment still points at the sample certificate. An unauthenticated client can forge assertions for applications that trust that identity provider. CVSS 4.0 is 9.3. The sample key is not repeated. Version 2026.2 is unaffected. No same-name repository was found.", "source_url": "https://www.cve.org/CVERecord?id=CVE-2026-149110"}, {"cve": "CVE-2026-67467", "product": "NVIDIA Dynamo", "section": "暂无经确认的公开 PoC", "type": "反序列化", "role": "远程入口", "pre": "未认证", "score": "9.8", "kev": false, "training": "是", "impact": "未认证的网络调用者可以让服务还原不可信数据，厂商写可能导致代码执行。", "today": "NVIDIA 公告 2026-12-22。NVD 今天入库。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲推理服务在认证之前接受了序列化数据。", "watch": "进入 watchlist。", "related": "这一条在 1.6.0 修复。整份公告建议 1.6.2。", "sources": [{"name": "NVIDIA 5916", "url": "https://github.com/NVIDIA/product-security/blob/main/2026/5916/5916.md"}], "affected": "1.5.9 及更早", "fixed": "1.6.0", "description": "NVIDIA Dynamo through 1.5.9 lets an unauthenticated network client cause deserialization of untrusted data, which the vendor says might lead to code execution. CVSS 3.1 is 9.8. Fixed in 1.6.0. The bulletin recommends 1.6.2 to cover the rest of the batch. No exploitation is reported and no same-name repository was found.", "source_url": "https://github.com/NVIDIA/product-security/blob/main/2026/5916/5916.md"}, {"cve": "CVE-2026-140457", "product": "Hitachi Replication Manager", "section": "暂无经确认的公开 PoC", "type": "认证缺失", "role": "远程入口", "pre": "未认证", "score": "9.8", "kev": false, "training": "是", "impact": "关键功能缺少认证。同公告还有未认证的路径、命令和内存问题。", "today": "厂商公告 2026-12-22。NVD 今天入库。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲存储复制管理面把关键操作放在了认证之外。", "watch": "进入 watchlist。本行代表这一批。", "related": "修复版本 Windows 9.0.3-00。", "sources": [{"name": "hitachi-sec-2026-1151", "url": "https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1151/index.html"}], "affected": "9.0.3-00 之前", "fixed": "9.0.3-00", "description": "Hitachi Replication Manager before 9.0.3-00 is missing authentication for a critical function. The same bulletin lists unauthenticated path, command, and memory issues with CVSS 3.1 scores up to 9.8. This row represents that batch. The advisory has no proof-of-concept heading and no same-name repository was found.", "source_url": "https://www.hitachi.com/products/it/software/security/info/vuls/hitachi-sec-2026-1151/index.html"}, {"cve": "CVE-2026-142621", "product": "Grafana", "section": "暂无经确认的公开 PoC", "type": "内存破坏", "role": "远程入口", "pre": "Viewer，或匿名 Viewer", "score": "9.2", "kev": false, "training": "是", "impact": "有 Viewer 角色的用户可以让 SQL 表达式里的竞争条件破坏内存，厂商写可能执行代码。", "today": "Grafana 2026-12-22 发布修复。公告没有复现标题。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲只读角色碰到了会改服务器内存的查询功能。", "watch": "进入 watchlist。", "related": "13.1.0 起默认打开。临时办法是关掉 sqlExpressions。", "sources": [{"name": "Grafana", "url": "https://grafana.com/security/security-advisories/cve-2026-142621"}], "affected": "12.1.10 等起点，13.1.0 起默认开启", "fixed": "12.4.18、13.0.16、13.1.13、13.2.9、13.3.4、13.4.1", "description": "Grafana SQL expressions can corrupt server memory through a race. A Viewer, or an anonymous visitor when anonymous Viewer access is enabled, may crash the server or execute code as the Grafana process. CVSS 4.0 is 9.2. SQL expressions are enabled by default from 13.1.0. Fixed releases published on 2026-12-22 are 12.4.18, 13.0.16, 13.1.13, 13.2.9, 13.3.4, and 13.4.1. The advisory has no proof-of-concept heading and no same-name repository was found.", "source_url": "https://grafana.com/security/security-advisories/cve-2026-142621"}, {"cve": "CVE-2026-121278", "product": "Adobe Experience Manager", "section": "暂无经确认的公开 PoC", "type": "路径穿越", "role": "远程入口", "pre": "低权限已登录", "score": "9.9", "kev": false, "training": "是", "impact": "低权限用户可以借路径问题执行代码。", "today": "Adobe 公告 2026-12-22。厂商写没有在野利用。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲已登录的低权限账户碰到了目录边界之外的路径。", "watch": "进入 watchlist。", "related": "修复是 GRANITE-77606 热修复。", "sources": [{"name": "APSB26-199", "url": "https://www.adobe.com/trust/security/products/experience-manager/apsb26-199.html"}], "affected": "6.5 SP26 及更早、6.5 LTS SP3 及更早", "fixed": "GRANITE-77606 热修复", "description": "Adobe Experience Manager 6.5 Service Pack 26 and earlier, and 6.5 LTS Service Pack 3 and earlier, have a path traversal issue that can let a low-privileged user execute code. CVSS 3.1 is 9.9. Adobe is not aware of exploitation in the wild. The fix is the GRANITE-77606 hotfix. No same-name repository was found.", "source_url": "https://www.adobe.com/trust/security/products/experience-manager/apsb26-199.html"}, {"cve": "CVE-2026-119016", "product": "AEM Forms", "section": "暂无经确认的公开 PoC", "type": "反序列化", "role": "远程入口", "pre": "低权限已登录", "score": "9.9", "kev": false, "training": "是", "impact": "低权限用户可以借不可信数据的反序列化执行代码。", "today": "Adobe 公告 2026-12-22。厂商写没有在野利用。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲表单组件把调用者给的数据还原成了对象。", "watch": "进入 watchlist。本行代表同公告的代码注入。", "related": "CVE-2026-119015 不单列。", "sources": [{"name": "APSB26-240", "url": "https://www.adobe.com/trust/security/products/aem-forms/apsb26-240.html"}], "affected": "6.5 Forms SP25 及更早、LTS SP3 及更早、Cloud 2026.7.0 及更早", "fixed": "6.5.26.0、LTS 累积补丁、Cloud 2026.10.0", "description": "AEM Forms lets a low-privileged user execute code through deserialization of untrusted data. CVSS 3.1 is 9.9. The same bulletin's code injection issue CVE-2026-119015 has the same score and is not a separate row. Adobe is not aware of exploitation. Fixed builds are 6.5.26.0, the LTS cumulative patch, and Forms Cloud Service 2026.10.0. No same-name repository was found.", "source_url": "https://www.adobe.com/trust/security/products/aem-forms/apsb26-240.html"}, {"cve": "CVE-2026-144297", "product": "Sitefinity", "section": "暂无经确认的公开 PoC", "type": "不安全反射", "role": "远程入口", "pre": "低权限已登录", "score": "8.8", "kev": false, "training": "是", "impact": "低权限的已登录用户可以借不安全的反射在服务器上执行代码。", "today": "NVD 今天入库。社区页没有读出正文。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲外部输入决定了要加载哪一段代码。", "watch": "进入 watchlist。修复构建以厂商页为准。", "related": "受影响上沿包括 15.4.8643。", "sources": [{"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144297"}], "affected": "4.0 至 15.4.8643 等，见 NVD", "fixed": "厂商页今天没有读出正文", "description": "Progress Sitefinity lets a remote authenticated user with low privileges execute code through unsafe reflection. CVSS 3.1 is 8.8. NVD lists affected ranges through 14.4.8154, 15.0.8236, 15.1.8337, 15.2.8444, 15.3.8533, and 15.4.8643, and 4.0 before 14.4. The vendor community page did not return body text, so a fixed build is not recorded here. No same-name repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-144297"}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const section = document.getElementById("section");
+const train = document.getElementById("train");
+const kev = document.getElementById("kev");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (section.value && card.section !== section.value) return false;
+    if (train.checked && card.training !== "是") return false;
+    if (kev.checked && !card.kev) return false;
+    if (!query) return true;
+    const hay = [card.cve, card.product, card.type, card.impact, card.today].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = (card.sources || []).map((item) => `<li>${esc(item.name)} · <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    const related = card.related ? `<div class="meta">关联：${esc(card.related)}</div>` : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.section)}</span>
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        <span class="tag">培训 ${esc(card.training)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <div class="meta">今日：${esc(card.today)}</div>
+      <div class="meta">PoC：${esc(card.poc)}</div>
+      <div class="meta">培训：${esc(card.training_note)}</div>
+      <div class="meta">跟踪：${esc(card.watch)}</div>
+      ${related}
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">NVD 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, section].forEach((node) => node.addEventListener("input", resetPage));
+train.addEventListener("change", resetPage);
+kev.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>
