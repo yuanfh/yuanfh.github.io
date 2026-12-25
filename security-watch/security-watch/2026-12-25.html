@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞简报 2026-12-25</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead, .note { color: var(--muted); margin: 0 0 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>漏洞简报 2026-12-25</h1>
+  <p class="lead">窗口：2026-12-24 09:15 至 2026-12-25 09:15（北京时间），接上一日简报。NVD 新增 286 条，CVSS ≥ 7 的有 96 条。KEV 没有新列入。这一页只收 Web、云、身份和常见企业组件。</p>
+  <p class="note">Grafana 今天从无 PoC 转为已有公开材料；Forgejo 的在野问题进入 NVD。Argo CD、Open WebUI 和 facileManager 已有公告复现。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="section" aria-label="分组"><option value="">全部分组</option><option value="有公开 PoC">有公开 PoC（10）</option>
+<option value="暂无经确认的公开 PoC">暂无经确认的公开 PoC（8）</option></select>
+    <label class="check"><input id="train" type="checkbox"> 只看值得培训</label>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2026-142621", "product": "Grafana SQL expressions", "section": "有公开 PoC", "type": "内存破坏", "role": "远程入口", "pre": "Viewer 角色，或匿名 Viewer", "score": "9.2", "kev": false, "training": "是", "impact": "Viewer 可以让 SQL 表达式里的竞争条件破坏服务器内存。", "today": "公开研究页日期是 2026-12-23，今天复核时补记。", "poc": "独立研究材料。不附仓库，不写用法。", "training_note": "适合讲只读角色碰到了会改服务器内存的查询功能。", "watch": "从 watchlist 移出。", "related": "修复版本 12.4.18、13.0.16、13.1.13、13.2.9、13.3.4、13.4.1。", "sources": [{"name": "Grafana", "url": "https://grafana.com/security/security-advisories/cve-2026-142621"}], "affected": "13.1.0 起默认受影响，更早版本需打开开关", "fixed": "12.4.18、13.0.16、13.1.13、13.2.9、13.3.4、13.4.1", "description": "Grafana SQL expressions can corrupt server memory when a Viewer submits a crafted query. CVSS 4.0 is 9.2. A public research write-up dated 2026-12-23 was found in today's review. It is not linked, and the usage is not repeated.", "source_url": "https://grafana.com/security/security-advisories/cve-2026-142621"}, {"cve": "CVE-2026-159564", "product": "Argo CD", "section": "有公开 PoC", "type": "代码执行", "role": "远程入口", "pre": "已登录，需要 applications,get，并打开 Kustomize Helm 支持", "score": "9.4", "kev": false, "training": "是", "impact": "已登录用户可以让共享的 repo-server 执行命令。", "today": "NVD 今天入库。GHSA 发布于 2026-12-15。", "poc": "公告内复现。这里不转述。", "training_note": "适合讲发布名被当成了命令行开关。", "watch": "不进入无 PoC 清单。", "related": "修复版本 3.4.19、3.5.13、3.6.7。", "sources": [{"name": "GHSA-43vj-mr2c-f2gw", "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw"}], "affected": "2.1.0 起，3.4.19、3.5.13、3.6.7 之前", "fixed": "3.4.19、3.5.13、3.6.7", "description": "Argo CD lets an authenticated user with applications get permission run commands in the repo-server through a Kustomize Helm release name, when Helm support is enabled. CVSS 4.0 is 9.4. The advisory has a proof-of-concept heading. The reproduction is not repeated.", "source_url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-43vj-mr2c-f2gw"}, {"cve": "CVE-2026-154786", "product": "Open WebUI", "section": "有公开 PoC", "type": "路径穿越", "role": "远程入口", "pre": "需要配置终端服务器，并由用户打开预览页", "score": "9.6", "kev": false, "training": "是", "impact": "预览页里的脚本可以碰到终端服务器接口，读文件并执行命令。", "today": "NVD 今天入库。GHSA 发布于 2026-12-17。", "poc": "公告内复现。这里不转述。", "training_note": "适合讲路径规范化排在加上预览前缀之后。", "watch": "不进入无 PoC 清单。", "related": "修复版本 0.13.5。没有配置终端服务器的不在这条里。", "sources": [{"name": "GHSA-p369-m483-pcw7", "url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7"}], "affected": "0.13.0 至 0.13.5 之前", "fixed": "0.13.5", "description": "Open WebUI browser preview can reach terminal server APIs when a terminal connection is configured and a user opens a previewed page. CVSS 3.1 is 9.6. The advisory has a proof-of-concept heading. The reproduction is not repeated.", "source_url": "https://github.com/open-webui/open-webui/security/advisories/GHSA-p369-m483-pcw7"}, {"cve": "CVE-2026-159443", "product": "facileManager", "section": "有公开 PoC", "type": "SQL 注入", "role": "远程入口", "pre": "未认证，需要 fmDNS 或 fmFirewall", "score": "10.0", "kev": false, "training": "是", "impact": "未认证调用者可以读到口令哈希和服务器用来管理受管机器的 SSH 材料。", "today": "NVD 今天入库。GHSA 发布于 2026-12-20。", "poc": "公告内复现。这里不转述。默认账户键不写入本页。", "training_note": "适合讲查询拼接了参数名，只转义了参数值。", "watch": "不进入无 PoC 清单。", "related": "修复版本 6.0.11。", "sources": [{"name": "GHSA-5qxh-hgqp-268p", "url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5qxh-hgqp-268p"}], "affected": "6.0.11 之前", "fixed": "6.0.11", "description": "facileManager before 6.0.11 lets an unauthenticated client inject SQL through POST parameter names during server registration and read password hashes and SSH material. CVSS is 10.0. The advisory includes a reproduction. It is not repeated, and the default account key is not copied here.", "source_url": "https://github.com/facileManager/facileManager/security/advisories/GHSA-5qxh-hgqp-268p"}, {"cve": "CVE-2026-102883", "product": "esm.sh", "section": "有公开 PoC", "type": "路径穿越", "role": "远程入口", "pre": "未认证，服务器会构建调用者指定的软件包", "score": "9.2", "kev": false, "training": "是", "impact": "恶意软件包可以让构建服务读出主机上的 JSON 文件。", "today": "NVD 今天入库。GHSA 发布于 2026-07-24。", "poc": "公告内复现。这里不转述。", "training_note": "适合讲同一函数里另一处已经加了目录边界，这一处没有。", "watch": "不进入无 PoC 清单。", "related": "修复版本 v138。", "sources": [{"name": "GHSA-qcj6-wfc2-w359", "url": "https://github.com/esm-dev/esm.sh/security/advisories/GHSA-qcj6-wfc2-w359"}], "affected": "137_4 及更早", "fixed": "v138", "description": "esm.sh through 137_4 can read host JSON files when building a malicious package whose main field leaves the package directory. CVSS 4.0 is 9.2. The advisory includes a proof of concept. It is not repeated.", "source_url": "https://github.com/esm-dev/esm.sh/security/advisories/GHSA-qcj6-wfc2-w359"}, {"cve": "CVE-2026-159562", "product": "Argo CD", "section": "有公开 PoC", "type": "代码执行", "role": "远程入口", "pre": "能向被跟踪仓库推送", "score": "9.4", "kev": false, "training": "是", "impact": "能推送仓库的人可以让 repo-server 执行仓库里写下的命令。", "today": "NVD 今天入库。", "poc": "检测型 PoC，VulnCheck 与 GHSA 对得上。", "training_note": "适合讲符号链接检查没有挡住指向仓库内部 Git 目录的链接。", "watch": "不进入无 PoC 清单。", "related": "修复版本 3.4.19、3.5.13、3.6.7。", "sources": [{"name": "GHSA-32j2-vqvw-hj3m", "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m"}, {"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/argo-cd-1.8.0-before-3.4.19-3.5.0-before-3.5.13-and-3.6.0-before-3.6.7-rce-via-symlinks-into-git"}], "affected": "1.8.0 起，3.4.19、3.5.13、3.6.7 之前", "fixed": "3.4.19、3.5.13、3.6.7", "description": "Argo CD can follow committed symbolic links into a clone's Git directory and later run a command from repository-controlled Git configuration. CVSS 4.0 is 9.4. VulnCheck and the GitHub advisory agree. The advisory has no proof-of-concept heading.", "source_url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-32j2-vqvw-hj3m"}, {"cve": "CVE-2026-159651", "product": "anacron", "section": "有公开 PoC", "type": "供应链后门", "role": "本地提权", "pre": "本地访问，并且能放下与特定哈希相符的内容", "score": "7.0", "kev": false, "training": "是", "impact": "发行版软件包里的后门可以让本地用户以 root 执行内容。原始载荷未知。", "today": "邮件和 NVD 都在本窗口。", "poc": "邮件里写了本地对照。这里不转述。", "training_note": "适合讲修缺陷的提交同时放进了按哈希触发的执行路径。", "watch": "不进入无 PoC 清单。", "related": "修复版本 2.3-53.1。", "sources": [{"name": "邮件", "url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"}, {"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159651"}], "affected": "2.3-46 至 2.3-53", "fixed": "2.3-53.1", "description": "anacron 2.3-46 through 2.3-53 contains a local backdoor that can run matching content as root. CVSS 3.1 is 7.0. The oss-security mail includes a local reproduction. It is not repeated.", "source_url": "https://www.openwall.com/lists/oss-security/2026/12/24/12"}, {"cve": "CVE-2026-159435", "product": "rConfig", "section": "有公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "能在身份提供者登录，并且配置了单点登录和邮件服务器", "score": "8.6", "kev": false, "training": "是", "impact": "尚未批准的单点登录账户可以通过口令重置拿到会话，并读改设备凭据。", "today": "NVD 与 GHSA 都在本窗口。", "poc": "公告内复现。这里不转述。", "training_note": "适合讲批准检查没有覆盖重置口令之后的自动登录。", "watch": "不进入无 PoC 清单。", "related": "修复版本 Core 8.3.11、Pro 8.5.1。", "sources": [{"name": "GHSA-r6q8-pr9g-fqc7", "url": "https://github.com/rconfig/rconfig/security/advisories/GHSA-r6q8-pr9g-fqc7"}], "affected": "Core 8.3.11 之前，Pro 8.5.1 之前", "fixed": "Core 8.3.11、Pro 8.5.1", "description": "rConfig can sign in an unapproved SSO account through the password reset flow. CVSS 4.0 is 8.6. The advisory includes a reproduction. It is not repeated.", "source_url": "https://github.com/rconfig/rconfig/security/advisories/GHSA-r6q8-pr9g-fqc7"}, {"cve": "CVE-2026-159574", "product": "Argo CD", "section": "有公开 PoC", "type": "凭据泄露", "role": "远程入口", "pre": "未认证，需要知道 Bitbucket Cloud 回调标识", "score": "8.9", "kev": false, "training": "是", "impact": "未认证调用者可以让服务器把已保存的仓库凭据送到调用者指定的地址。", "today": "NVD 今天入库。GHSA 发布于 2026-11-24。", "poc": "检测型 PoC，VulnCheck 与 GHSA 对得上。", "training_note": "适合讲回调载荷里的地址被当成了 API 主机。", "watch": "不进入无 PoC 清单。", "related": "修复版本 3.4.15、3.5.9、3.6.3。GHSA 分数 6.8。", "sources": [{"name": "GHSA-q4f6-wc8m-r246", "url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-q4f6-wc8m-r246"}], "affected": "3.1.0 起，3.4.15、3.5.9、3.6.3 之前", "fixed": "3.4.15、3.5.9、3.6.3", "description": "Argo CD can send stored repository credentials to a host named in a forged Bitbucket Cloud webhook. CVSS 4.0 is 8.9. The GitHub advisory scores it 6.8. VulnCheck and the advisory agree. The advisory has no proof-of-concept heading.", "source_url": "https://github.com/argoproj/argo-cd/security/advisories/GHSA-q4f6-wc8m-r246"}, {"cve": "CVE-2026-102545", "product": "esm.sh", "section": "有公开 PoC", "type": "凭据泄露", "role": "远程入口", "pre": "自托管，并且配置了私有软件源凭据", "score": "8.6", "kev": false, "training": "是", "impact": "私有软件源凭据可以被送到调用者指定的下载地址。", "today": "NVD 今天入库。GHSA 发布于 2026-07-24。", "poc": "公告内复现。这里不转述。", "training_note": "适合讲下载软件包时没有核对目标是不是原来的软件源。", "watch": "不进入无 PoC 清单。", "related": "修复版本 v138。", "sources": [{"name": "GHSA-9h7x-pggj-f6mq", "url": "https://github.com/esm-dev/esm.sh/security/advisories/GHSA-9h7x-pggj-f6mq"}], "affected": "136 起、138 之前", "fixed": "v138", "description": "A self-hosted esm.sh server can forward private registry credentials to a cross-origin tarball URL. CVSS 3.1 is 8.6. The advisory includes a proof of concept. It is not repeated.", "source_url": "https://github.com/esm-dev/esm.sh/security/advisories/GHSA-9h7x-pggj-f6mq"}, {"cve": "CVE-2026-159194", "product": "Forgejo", "section": "暂无经确认的公开 PoC", "type": "工作流执行", "role": "远程入口", "pre": "已登录，并且 Actions 开启", "score": "9.9", "kev": false, "training": "是", "impact": "已登录用户可以跑起调用者提供的工作流，并读到仓库秘密。", "today": "NVD 今天入库。CVE 记录写已经在野利用。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲 pull_request_target 的基线没有被限制成真正的分支。", "watch": "进入 watchlist。在野，不按一周降级。", "related": "修复版本 15.0.15 与 17.0.5。", "sources": [{"name": "安全公告", "url": "https://codeberg.org/forgejo/security-announcements/issues/66"}, {"name": "CCB", "url": "https://ccb.belgium.be/advisories/warning-critical-vulnerability-forgejo-exploited-wild-patch-immediately"}], "affected": "15.0.15 之前，以及 16.0.0 至 17.0.5 之前", "fixed": "15.0.15、17.0.5", "description": "Forgejo can run an attacker-supplied pull_request_target workflow with repository secrets because a pull request base was not required to be a real branch. CVSS 3.1 is 9.9. The CVE record says it was exploited in the wild. No same-name repository was found.", "source_url": "https://codeberg.org/forgejo/security-announcements/issues/66"}, {"cve": "CVE-2026-128955", "product": "Dell System Update", "section": "暂无经确认的公开 PoC", "type": "代码执行", "role": "远程入口", "pre": "未认证", "score": "9.8", "kev": false, "training": "是", "impact": "未认证的远程调用者可以因栈溢出执行代码。", "today": "NVD 今天入库。公告日期是 2026-12-16。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲更新代理把远程输入放进了固定长度的栈缓冲。", "watch": "进入 watchlist。本行代表这一批。", "related": "修复版本 2.3.0.2。", "sources": [{"name": "DSA-2026-553", "url": "https://www.dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities"}], "affected": "2.3.0.2 之前", "fixed": "2.3.0.2", "description": "Dell System Update before 2.3.0.2 has a stack buffer overflow that an unauthenticated remote attacker could use to execute code. CVSS 3.1 is 9.8. No same-name repository was found.", "source_url": "https://www.dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities"}, {"cve": "CVE-2026-159417", "product": "Convex Auth", "section": "暂无经确认的公开 PoC", "type": "账户接管", "role": "远程入口", "pre": "未认证，应用配置了手机号登录", "score": "9.3", "kev": false, "training": "是", "impact": "未认证调用者可以以受害者身份登录。", "today": "NVD 今天入库。公告写明复现稍后公布。", "poc": "否。googlesky 的同名目录不确认。", "training_note": "适合讲手机号登录流程接受了另一个账户的邮箱。", "watch": "进入 watchlist。", "related": "修复版本 0.0.99。自托管部署没有收到托管侧的临时缓解。", "sources": [{"name": "GHSA-v5f6-vr9p-5pr6", "url": "https://github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6"}], "affected": "0.0.99 之前", "fixed": "0.0.99", "description": "Convex Auth before 0.0.99 can let an unauthenticated caller take over an account when a phone sign-in provider is configured. CVSS 4.0 is 9.3. The advisory says the proof of concept will be published later. A bulk-template repository is not treated as confirmed.", "source_url": "https://github.com/convex/convex-auth/security/advisories/GHSA-v5f6-vr9p-5pr6"}, {"cve": "CVE-2026-155576", "product": "JoomCCK", "section": "暂无经确认的公开 PoC", "type": "代码执行", "role": "远程入口", "pre": "未认证，访客可以提交记录", "score": "9.2", "kev": false, "training": "是", "impact": "未认证调用者可以把可执行文件放进上传目录并运行。", "today": "NVD 今天入库。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲复制记录时先处理了文件名，后做字段权限检查。", "watch": "进入 watchlist。", "related": "修复版本 6.4.9。", "sources": [{"name": "GHSA-vcxv-m52g-v2c5", "url": "https://github.com/JoomCoder-com/JoomCCK/security/advisories/GHSA-vcxv-m52g-v2c5"}], "affected": "6.4.8 及更早", "fixed": "6.4.9", "description": "JoomCCK through 6.4.8 can let an unauthenticated visitor place an executable file in the upload folder. CVSS 4.0 is 9.2. The advisory has no proof-of-concept heading. No same-name repository was found.", "source_url": "https://github.com/JoomCoder-com/JoomCCK/security/advisories/GHSA-vcxv-m52g-v2c5"}, {"cve": "CVE-2026-155451", "product": "Netskope Private Access", "section": "暂无经确认的公开 PoC", "type": "授权绕过", "role": "远程入口", "pre": "未认证", "score": "8.3", "kev": false, "training": "是", "impact": "未认证调用者可以拿到租户里某个用户的接入证书。", "today": "NVD 今天入库。公告发布于 2026-12-23。", "poc": "否。厂商写目前不知道公开利用。", "training_note": "适合讲对象级授权只看了调用者带来的声明。", "watch": "进入 watchlist。", "related": "受影响版本 R143 及更早。", "sources": [{"name": "NSKPSA-2026-009", "url": "https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2026-009"}], "affected": "R143 及更早", "fixed": "升级客户端", "description": "Netskope Private Access enrollment does not properly validate JWT claims for the requested user, which can expose that user's certificates. CVSS 3.1 is 8.3. Netskope says it is not aware of public exploits. No same-name repository was found.", "source_url": "https://www.netskope.com/resources/netskope-resources/netskope-security-advisory-nskpsa-2026-009"}, {"cve": "CVE-2026-157950", "product": "Quarkus MCP", "section": "暂无经确认的公开 PoC", "type": "连接劫持", "role": "远程入口", "pre": "已登录", "score": "8.8", "kev": false, "training": "是", "impact": "已登录用户可以接管其他用户的通知连接。", "today": "NVD 今天入库。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲连接编号可预测，处理请求时又没有核对归属。", "watch": "进入 watchlist。修复版本写明之前不按一周降级。", "related": "修复版本尚未写出。", "sources": [{"name": "Red Hat", "url": "https://access.redhat.com/security/cve/CVE-2026-157950"}], "affected": "修复版本尚未写出", "fixed": "尚未写出", "description": "The Quarkus MCP server uses predictable connection identifiers and does not check ownership, so an authenticated user can hijack another user's notification stream. CVSS 3.1 is 8.8. No fixed version is named. No same-name repository was found.", "source_url": "https://access.redhat.com/security/cve/CVE-2026-157950"}, {"cve": "CVE-2026-149298", "product": "Foxit Admin Console", "section": "暂无经确认的公开 PoC", "type": "授权绕过", "role": "远程入口", "pre": "未认证", "score": "8.2", "kev": false, "training": "是", "impact": "未认证调用者可以跨租户读取或伪造通知。", "today": "NVD 今天入库。", "poc": "否。厂商公告页今天没有读出这一条的正文。", "training_note": "适合讲管理控制台的消息通道没有把令牌绑到租户。", "watch": "进入 watchlist。修复版本写明之前不按一周降级。", "related": "NVD 写 2026-12-24 之前。", "sources": [{"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149298"}], "affected": "2026-12-24 之前", "fixed": "厂商页尚未读出", "description": "Foxit Admin Console can issue a messaging token to an unauthenticated caller and expose notification topics across tenants. CVSS 3.1 is 8.2. The vendor bulletin page did not show this entry. No same-name repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-149298"}, {"cve": "CVE-2026-159263", "product": "LacusCore", "section": "暂无经确认的公开 PoC", "type": "服务端请求伪造", "role": "远程入口", "pre": "未认证，默认可提交抓取任务", "score": "9.2", "kev": false, "training": "是", "impact": "未认证调用者可以让服务器访问本机或内网地址，并取回页面内容。", "today": "NVD 今天入库。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲禁止访问内网的检查在调用者提供了代理时被跳过。", "watch": "进入 watchlist。", "related": "修复版本 1.28.10。Lookyloo 与 Lacus 捆绑这一组件。", "sources": [{"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159263"}], "affected": "1.28.10 之前", "fixed": "1.28.10", "description": "LacusCore before 1.28.10 skips the private-address check when a capture request includes a proxy, so an unauthenticated caller can make the server fetch internal resources. CVSS 4.0 is 9.2. No same-name repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159263"}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const section = document.getElementById("section");
+const train = document.getElementById("train");
+const kev = document.getElementById("kev");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (section.value && card.section !== section.value) return false;
+    if (train.checked && card.training !== "是") return false;
+    if (kev.checked && !card.kev) return false;
+    if (!query) return true;
+    const hay = [card.cve, card.product, card.type, card.impact, card.today].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = (card.sources || []).map((item) => `<li>${esc(item.name)} · <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    const related = card.related ? `<div class="meta">关联：${esc(card.related)}</div>` : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.section)}</span>
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        <span class="tag">培训 ${esc(card.training)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <div class="meta">今日：${esc(card.today)}</div>
+      <div class="meta">PoC：${esc(card.poc)}</div>
+      <div class="meta">培训：${esc(card.training_note)}</div>
+      <div class="meta">跟踪：${esc(card.watch)}</div>
+      ${related}
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">NVD 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, section].forEach((node) => node.addEventListener("input", resetPage));
+train.addEventListener("change", resetPage);
+kev.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>
