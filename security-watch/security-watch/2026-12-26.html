@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>漏洞简报 2026-12-26</title>
+<style>
+  :root { color-scheme: light dark; --line: #d0d5dd; --muted: #667085; --bg: #f6f7f9; --card: #fff; --ink: #1d2433; --accent: #2457d6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --line: #2c3340; --muted: #a8b0bd; --bg: #14181f; --card: #1c222c; --ink: #eef2f6; --accent: #8eaeef; }
+  }
+  body { margin: 0; font: 15px/1.5 "Segoe UI", "PingFang SC", "Noto Sans SC", sans-serif; background: var(--bg); color: var(--ink); }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 20px 64px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  .lead, .note { color: var(--muted); margin: 0 0 12px; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  input, select { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+  input[type="search"] { min-width: 240px; flex: 1; }
+  label.check { display: flex; align-items: center; gap: 6px; }
+  .count { color: var(--muted); margin: 0 0 8px; }
+  .pager { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 0 0 12px; color: var(--muted); }
+  .pager button { font: inherit; color: inherit; background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; }
+  .pager button:disabled { opacity: 0.45; }
+  article { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin: 0 0 10px; }
+  .title { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; }
+  .cve { font-weight: 650; }
+  .meta { color: var(--muted); margin-top: 4px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .tag { border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; font-size: 13px; }
+  .tag.kev { border-color: var(--accent); color: var(--accent); }
+  ul { margin: 8px 0 0; padding-left: 18px; }
+  a { color: var(--accent); }
+  details { margin-top: 8px; color: var(--muted); }
+  .empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>漏洞简报 2026-12-26</h1>
+  <p class="lead">窗口：2026-12-25 09:15 至 2026-12-26 09:15（北京时间），接上一日简报。NVD 新增 216 条，CVSS ≥ 7 的有 84 条。KEV 没有新列入。这一页只收 Web、云、身份和常见企业组件。</p>
+  <p class="note">今天没有清单条目转为已有 PoC。Dokploy、TastyIgniter、Docusnap 和 imperia CMS 已有公告复现。Movable Type 的代码注入被厂商补记为在野。</p>
+  <div class="filters">
+    <input id="q" type="search" placeholder="搜编号、产品、类型" aria-label="搜索">
+    <select id="section" aria-label="分组"><option value="">全部分组</option><option value="有公开 PoC">有公开 PoC（10）</option>
+<option value="暂无经确认的公开 PoC">暂无经确认的公开 PoC（8）</option></select>
+    <label class="check"><input id="train" type="checkbox"> 只看值得培训</label>
+    <label class="check"><input id="kev" type="checkbox"> 只看 KEV</label>
+    <select id="pageSize" aria-label="每页条数">
+      <option value="30" selected>每页 30 条</option>
+      <option value="50">每页 50 条</option>
+      <option value="100">每页 100 条</option>
+    </select>
+  </div>
+  <p class="count" id="count"></p>
+  <div class="pager" id="pagerTop"></div>
+  <div id="list"></div>
+  <div class="pager" id="pagerBottom"></div>
+</main>
+<script id="data" type="application/json">[{"cve": "CVE-2026-159640", "product": "Dokploy", "section": "有公开 PoC", "type": "命令注入", "role": "远程入口", "pre": "已登录，并且对该服务有创建权限", "score": "9.4", "kev": false, "training": "是", "impact": "已登录用户可以把补丁路径写进部署脚本，在部署时执行命令。", "today": "NVD 今天入库。GHSA 发布于 2026-11-12。", "poc": "公告内复现。这里不转述。", "training_note": "适合讲文件名被拼进了 shell 脚本。", "watch": "不进入无 PoC 清单。", "related": "NVD 写 0.31.0 之前。带复现标题的公告写修复版本 0.31.1。", "sources": [{"name": "GHSA-phrr-h3mm-9vp6", "url": "https://github.com/Dokploy/dokploy/security/advisories/GHSA-phrr-h3mm-9vp6"}], "affected": "0.28.0 至 0.31.0 之前", "fixed": "0.31.1", "description": "Dokploy lets an authenticated user with service create permission put shell syntax in a patch file path, so deployment can run commands. CVSS 4.0 is 9.4. The advisory has a proof-of-concept heading. The reproduction is not repeated.", "source_url": "https://github.com/Dokploy/dokploy/security/advisories/GHSA-phrr-h3mm-9vp6"}, {"cve": "CVE-2026-159700", "product": "TastyIgniter", "section": "有公开 PoC", "type": "存储型 XSS", "role": "远程入口", "pre": "需要顾客账户，并由管理员打开对应优惠券页", "score": "9.3", "kev": false, "training": "是", "impact": "顾客可以把姓名写成脚本，管理员打开优惠券页后可以建出超级用户。", "today": "NVD 今天入库。GHSA 发布于 2026-12-24。", "poc": "公告内复现。这里不转述。", "training_note": "适合讲表格控件默认把单元格当 HTML 插入。", "watch": "不进入无 PoC 清单。", "related": "修复版本 core 4.6.5。GHSA 自己的 CVSS 3.1 是 8.7。", "sources": [{"name": "GHSA-w28g-2xc8-2wgg", "url": "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-w28g-2xc8-2wgg"}], "affected": "core 4.0.0 至 4.6.5 之前", "fixed": "4.6.5", "description": "TastyIgniter admin tables render customer names as HTML, so a customer can run script in a staff session and create a super user. CVSS 4.0 is 9.3. The advisory has a proof-of-concept heading. The reproduction is not repeated.", "source_url": "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-w28g-2xc8-2wgg"}, {"cve": "CVE-2026-159702", "product": "TastyIgniter", "section": "有公开 PoC", "type": "权限提升", "role": "已登录提权", "pre": "已登录管理面板的职员", "score": "8.7", "kev": false, "training": "是", "impact": "只有仪表盘权限的职员可以把本人升成超级用户。", "today": "NVD 今天入库。GHSA 发布于 2026-12-24。", "poc": "公告内复现。这里不转述。", "training_note": "适合讲表单拿掉了字段，服务端仍接受请求顶层的同名字段。", "watch": "不进入无 PoC 清单。", "related": "修复版本 core 4.6.5 与 ti-ext-user 4.4.3。", "sources": [{"name": "GHSA-c4vg-r59x-h7v3", "url": "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-c4vg-r59x-h7v3"}], "affected": "core 4.6.5 之前，ti-ext-user 4.4.3 之前", "fixed": "4.6.5 与 4.4.3", "description": "TastyIgniter staff account save accepts a top-level super user field that the form hides, so a low-privilege staff member can become a super user. CVSS 4.0 is 8.7. The advisory has a proof-of-concept heading. The reproduction is not repeated.", "source_url": "https://github.com/tastyigniter/TastyIgniter/security/advisories/GHSA-c4vg-r59x-h7v3"}, {"cve": "CVE-2026-108172", "product": "Docusnap Server", "section": "有公开 PoC", "type": "反序列化", "role": "远程入口", "pre": "能访问发现接口，未认证", "score": "9.6", "kev": false, "training": "是", "impact": "未认证调用者可以提交快照并在服务器上执行命令。", "today": "NVD 今天入库。研究公告发布于 2026-12-08。", "poc": "公告内复现。这里不转述。默认盐值不写入本页。", "training_note": "适合讲反序列化打开了类型名，发现客户端口令又由固定盐推出。", "watch": "不进入无 PoC 清单。", "related": "厂商写 15.0.528.26302 之前受影响。", "sources": [{"name": "RT-SA-2026-002", "url": "https://www.redteam-pentesting.de/en/advisories/rt-sa-2026-002/"}], "affected": "Docusnap 15，15.0.528.26302 之前", "fixed": "15.0.528.26302", "description": "Docusnap Server deserializes discovery snapshots with type names enabled, and discovery client passwords are derived from a static salt. An unauthenticated caller who can reach the API can run commands. CVSS 3.1 is 9.6. The advisory has a proof-of-concept heading. The reproduction is not repeated.", "source_url": "https://www.redteam-pentesting.de/en/advisories/rt-sa-2026-002/"}, {"cve": "CVE-2026-110355", "product": "imperia CMS", "section": "有公开 PoC", "type": "模板注入", "role": "远程入口", "pre": "未认证，需要 CGI 和 SiteActive HTTP 入口", "score": "9.2", "kev": false, "training": "是", "impact": "未认证调用者可以注入模板，并在有 PHP 时执行命令。", "today": "NVD 今天入库。研究公告发布于 2026-10-20。", "poc": "公告内复现。这里不转述。", "training_note": "适合讲模板名没有被限制成已有视图。", "watch": "不进入无 PoC 清单。", "related": "修复版本 11.8.0。研究页自己的 CVSS 4.0 是 10.0。", "sources": [{"name": "RCE Security", "url": "https://www.rcesecurity.com/advisories/cve-2026-110355/"}], "affected": "11.8.0 之前", "fixed": "11.8.0", "description": "imperia CMS SiteActive accepts a template name from an unauthenticated request and can reach command execution when PHP is available. CVSS 4.0 is 9.2. The advisory has a proof-of-concept heading. The reproduction is not repeated.", "source_url": "https://www.rcesecurity.com/advisories/cve-2026-110355/"}, {"cve": "CVE-2026-159697", "product": "NocoBase", "section": "有公开 PoC", "type": "授权不当", "role": "已登录提权", "pre": "默认成员角色", "score": "8.7", "kev": false, "training": "是", "impact": "默认成员可以改掉存储配置，把上传写到自选路径并覆盖服务端模块。", "today": "NVD 今天入库。", "poc": "检测型 PoC，VulnCheck 与上游提交对得上。", "training_note": "适合讲嵌套关联写入没有再核对存储配置是否允许被改。", "watch": "不进入无 PoC 清单。", "related": "修复版本 2.2.65。发行说明没有点名这一条。", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/nocobase-plugin-file-manager-before-2.2.65-incorrect-authorization-via-attachments-create"}], "affected": "2.2.65 之前", "fixed": "2.2.65", "description": "NocoBase file manager lets a default member rewrite local storage settings through a nested association and write uploads to chosen paths. CVSS 4.0 is 8.7. VulnCheck matches the upstream commit. The reproduction is not repeated.", "source_url": "https://www.vulncheck.com/advisories/nocobase-plugin-file-manager-before-2.2.65-incorrect-authorization-via-attachments-create"}, {"cve": "CVE-2026-159645", "product": "Huginn", "section": "有公开 PoC", "type": "敏感信息暴露", "role": "已登录后诱导管理员", "pre": "已登录用户，并诱导管理员访问该 Webhook", "score": "8.6", "kev": false, "training": "是", "impact": "已登录用户可以把来访者的会话 Cookie 记进事件并接管账户。", "today": "NVD 今天入库。", "poc": "检测型 PoC，VulnCheck 与 GHSA 对得上。", "training_note": "适合讲 Webhook 把 Cookie 和认证头原样写进了事件。", "watch": "不进入无 PoC 清单。", "related": "修复版本 2026.12.25。升级后还要作废已记下的会话。", "sources": [{"name": "GHSA-4p82-qhhj-6f7p", "url": "https://github.com/huginn/huginn/security/advisories/GHSA-4p82-qhhj-6f7p"}], "affected": "2026.12.25 之前", "fixed": "2026.12.25", "description": "Huginn WebhookAgent can store a visitor session cookie in an event, which the agent owner can read. CVSS 4.0 is 8.6. VulnCheck matches the advisory. The advisory has no proof-of-concept heading.", "source_url": "https://github.com/huginn/huginn/security/advisories/GHSA-4p82-qhhj-6f7p"}, {"cve": "CVE-2026-160024", "product": "Websoft9", "section": "有公开 PoC", "type": "缺少认证", "role": "相邻网络", "pre": "已经在托管应用容器里执行代码", "score": "8.7", "kev": false, "training": "是", "impact": "同网络里的应用容器可以拿到控制面管理会话，并碰到宿主机 Docker。", "today": "NVD 今天入库。", "poc": "检测型 PoC，VulnCheck 与上游议题对得上。这里不转述步骤。", "training_note": "适合讲管理路由被放进了免密钥名单。", "watch": "不进入无 PoC 清单。", "related": "修复版本 2.4.7。同版写死的接口密钥不单列，密钥不写入本页。", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/websoft9-before-2.4.7-missing-authentication-via-apphub-api-key-skip-list"}], "affected": "2.4.7 之前", "fixed": "2.4.7", "description": "Websoft9 apphub skips API key checks on management routes, so a co-located application container can obtain admin sessions for the host control plane. CVSS 4.0 is 8.7. VulnCheck matches the upstream issue. The reproduction is not repeated.", "source_url": "https://www.vulncheck.com/advisories/websoft9-before-2.4.7-missing-authentication-via-apphub-api-key-skip-list"}, {"cve": "CVE-2026-159632", "product": "fetch-mcp", "section": "有公开 PoC", "type": "服务端请求伪造", "role": "提示注入后的出站请求", "pre": "模型去抓调用者控制的地址", "score": "8.3", "kev": false, "training": "是", "impact": "抓取工具可以跟随重定向访问内网或云元数据地址。", "today": "NVD 今天入库。GHSA 发布于 2026-09-24。", "poc": "检测型 PoC，VulnCheck 与 GHSA 对得上。", "training_note": "适合讲首跳做了地址检查，字面量 IP 的后续跳没有再查。", "watch": "不进入无 PoC 清单。", "related": "修复版本 0.7.1。GHSA CVSS 3.1 为 7.4。", "sources": [{"name": "GHSA-5rr2-84x3-mw4g", "url": "https://github.com/YawLabs/fetch-mcp/security/advisories/GHSA-5rr2-84x3-mw4g"}], "affected": "0.3.0 至 0.7.1 之前", "fixed": "0.7.1", "description": "fetch-mcp skips the private-address check when a redirect target is a literal IP, so a fetch can reach loopback, private, or cloud metadata addresses. CVSS 4.0 is 8.3. VulnCheck matches the advisory.", "source_url": "https://github.com/YawLabs/fetch-mcp/security/advisories/GHSA-5rr2-84x3-mw4g"}, {"cve": "CVE-2026-159689", "product": "Pages CMS", "section": "有公开 PoC", "type": "授权不当", "role": "已登录提权", "pre": "已登录的编辑", "score": "7.1", "kev": false, "training": "是", "impact": "已登录编辑可以触发配置未允许的 GitHub Actions 工作流。", "today": "NVD 今天入库。", "poc": "检测型 PoC，VulnCheck 与上游代码对得上。", "training_note": "适合讲接口只核对了绑定的 GitHub 账户，没有核对该工作流是否被允许。", "watch": "不进入无 PoC 清单。", "related": "修复版本 3.0.0。", "sources": [{"name": "VulnCheck", "url": "https://www.vulncheck.com/advisories/pages-cms-through-2.1.8-incorrect-authorization-via-actions-workflow-dispatch-route"}], "affected": "2.1.8 及更早", "fixed": "3.0.0", "description": "Pages CMS lets an authenticated editor dispatch any GitHub Actions workflow with the installation token, bypassing the configured action restrictions. CVSS 4.0 is 7.1. VulnCheck matches the upstream code.", "source_url": "https://www.vulncheck.com/advisories/pages-cms-through-2.1.8-incorrect-authorization-via-actions-workflow-dispatch-route"}, {"cve": "CVE-2026-113346", "product": "NEC UNIVERGE SV9100 UC Suite", "section": "暂无经确认的公开 PoC", "type": "认证缺失", "role": "远程入口", "pre": "未认证", "score": "9.3", "kev": false, "training": "是", "impact": "未认证调用者可以读到服务器信息并执行程序。", "today": "NVD 今天入库。厂商公告发布于 2026-12-25。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲认证流程少了关键一步。", "watch": "进入 watchlist。", "related": "修复版本 UC Services 7.7.4。", "sources": [{"name": "NV26-007", "url": "https://jpn.nec.com/security-info/secinfo/nv26-007_en.html"}], "affected": "UC Services 7.7.3 及更早", "fixed": "7.7.4", "description": "NEC UNIVERGE SV9100 UC Suite through UC Services 7.7.3 misses a critical authentication step, so an unauthenticated caller can read server information and execute programs. CVSS 4.0 is 9.3. No same-name repository was found.", "source_url": "https://jpn.nec.com/security-info/secinfo/nv26-007_en.html"}, {"cve": "CVE-2026-150062", "product": "Haivision Streamhub", "section": "暂无经确认的公开 PoC", "type": "认证绕过", "role": "远程入口", "pre": "未认证", "score": "9.8", "kev": false, "training": "是", "impact": "未认证调用者可以用产品自带的固定值伪造令牌，拿到管理权限。", "today": "NVD 今天入库。", "poc": "否。厂商页今天没有读出正文。今天没有同名仓库。", "training_note": "适合讲管理通道信任了产品自带的固定值。", "watch": "进入 watchlist。本行代表同一产品的命令执行问题。", "related": "NVD 写 4.0.0 之前。固定值不写入本页。命令执行 CVE-2026-150061 修到 4.4.9。", "sources": [{"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150062"}], "affected": "4.0.0 之前", "fixed": "4.0.0", "description": "Haivision Streamhub before 4.0.0 can accept a forged token made from a hardcoded value and grant administrative WebSocket access. CVSS 3.1 is 9.8. The hardcoded value is not repeated. No same-name repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150062"}, {"cve": "CVE-2026-112890", "product": "InfoScale License Management Service", "section": "暂无经确认的公开 PoC", "type": "命令注入", "role": "远程入口", "pre": "未认证", "score": "9.3", "kev": false, "training": "是", "impact": "未认证的远程调用者可以执行命令。", "today": "NVD 今天入库。厂商公告最早发布于 2026-08-12。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲许可服务把外部输入送进了命令。", "watch": "进入 watchlist。", "related": "修复版本 9.2.0。", "sources": [{"name": "厂商公告", "url": "https://supportinfoscale.cloud.com/external/article/1000766234/infoscale-license-management-service-lms.html"}], "affected": "9.2.0 之前", "fixed": "9.2.0", "description": "InfoScale License Management Service before 9.2.0 allows unauthenticated remote command injection. CVSS 4.0 is 9.3. No same-name repository was found.", "source_url": "https://supportinfoscale.cloud.com/external/article/1000766234/infoscale-license-management-service-lms.html"}, {"cve": "CVE-2026-132820", "product": "strongSwan", "section": "暂无经确认的公开 PoC", "type": "证书校验", "role": "远程入口", "pre": "使用默认 x509 插件做证书认证，并且能从受信任 CA 拿到特制证书", "score": "8.2", "kev": false, "training": "是", "impact": "特制证书可以被当成中间 CA，用来冒充其他身份。", "today": "NVD 今天入库。厂商公告日期是 2026-12-07。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲已知 OID 的匹配没有要求后面没有多余字节。", "watch": "进入 watchlist。", "related": "修复版本 6.2.0。不用 X.509 认证的部署不在这条里。", "sources": [{"name": "strongSwan", "url": "https://strongswan.org/security/CVE-2026-132820.html"}], "affected": "4.0.0 起，6.2.0 之前", "fixed": "6.2.0", "description": "strongSwan before 6.2.0 matches X.509 extension OIDs by prefix, so a crafted certificate can be treated as a CA certificate and used to impersonate other identities. CVSS 3.1 is 8.2. No same-name repository was found.", "source_url": "https://strongswan.org/security/CVE-2026-132820.html"}, {"cve": "CVE-2026-159714", "product": "JetBrains Hub", "section": "暂无经确认的公开 PoC", "type": "权限提升", "role": "已登录提权", "pre": "已登录，并且 Hub 同步了 Google Workspace 组", "score": "8.8", "kev": false, "training": "是", "impact": "组同步按名称识别时，已登录用户可以拿到其他组的权限。", "today": "NVD 今天入库。", "poc": "否。今天没有同名仓库。", "training_note": "适合讲组同步用了会重名的显示名。", "watch": "进入 watchlist。", "related": "修复版本 2026.3.2121。", "sources": [{"name": "已修复列表", "url": "https://www.jetbrains.com/zh-cn/privacy-security/issues-fixed/"}], "affected": "2026.3.2121 之前", "fixed": "2026.3.2121", "description": "JetBrains Hub before 2026.3.2121 identifies Google Workspace groups by name instead of ID during synchronization, which can grant another group's permissions. CVSS 3.1 is 8.8. No same-name repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-159714"}, {"cve": "CVE-2026-115737", "product": "Bigship REST API", "section": "暂无经确认的公开 PoC", "type": "访问控制", "role": "远程入口", "pre": "未认证", "score": "9.1", "kev": false, "training": "是", "impact": "未认证调用者可以读到店铺管理员的 WooCommerce API 凭据。", "today": "NVD 今天入库，尚未评分。WPScan 发布于 2026-12-23。", "poc": "否。WPScan 写明复现延后公布。", "training_note": "适合讲一组 REST 路由共用的权限检查没有拒绝未登录请求。", "watch": "进入 watchlist。", "related": "修复版本 1.0.11。WPScan 分数 9.1。", "sources": [{"name": "WPScan", "url": "https://wpscan.com/vulnerability/cfa38564-8e33-472c-8155-8c8818ca83d4/"}], "affected": "1.0.3 至 1.0.10", "fixed": "1.0.11", "description": "The Bigship REST API WordPress plugin before 1.0.11 does not deny unauthenticated requests on several routes, so a caller can disclose a store administrator WooCommerce API credential. WPScan scores it 9.1. NVD is unscored. The proof of concept is withheld until 2027-01-23.", "source_url": "https://wpscan.com/vulnerability/cfa38564-8e33-472c-8155-8c8818ca83d4/"}, {"cve": "CVE-2026-155922", "product": "WP Database Backup", "section": "暂无经确认的公开 PoC", "type": "访问控制", "role": "已登录提权", "pre": "多站点上的子站点管理员", "score": "7.2", "kev": false, "training": "是", "impact": "子站点管理员可以下载整个网络的数据库，并删掉全部表。", "today": "NVD 今天入库，尚未评分。WPScan 发布于 2026-12-23。", "poc": "否。WPScan 写明复现延后公布。", "training_note": "适合讲备份功能没有限制到网络超级管理员。", "watch": "进入 watchlist。", "related": "修复版本 7.18。单站点不在这条里。WPScan 分数 7.2。", "sources": [{"name": "WPScan", "url": "https://wpscan.com/vulnerability/a82a7f43-5a46-4fcc-bcce-191d6186547c/"}], "affected": "7.18 之前，多站点", "fixed": "7.18", "description": "WP Database Backup before 7.18 lets a subsite administrator download or drop the whole multisite database. WPScan scores it 7.2. NVD is unscored. The proof of concept is withheld until 2027-01-23.", "source_url": "https://wpscan.com/vulnerability/a82a7f43-5a46-4fcc-bcce-191d6186547c/"}, {"cve": "CVE-2026-150061", "product": "Haivision Streamhub", "section": "暂无经确认的公开 PoC", "type": "命令注入", "role": "已登录后执行", "pre": "已登录的高权限用户", "score": "9.1", "kev": false, "training": "一般", "impact": "已登录的高权限用户在更新口令时可以执行系统命令。", "today": "NVD 今天入库。", "poc": "否。今天没有同名仓库。", "training_note": "需要已经登录的高权限账户，培训价值低于未认证那一条。", "watch": "由 CVE-2026-150062 代表，不单列进清单。", "related": "修复版本 4.4.9。", "sources": [{"name": "NVD", "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150061"}], "affected": "4.4.9 之前", "fixed": "4.4.9", "description": "Haivision Streamhub before 4.4.9 can let a highly privileged authenticated user run a command when updating a Samba or FTP password. CVSS 3.1 is 9.1. No same-name repository was found.", "source_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-150061"}]</script>
+<script>
+const cards = JSON.parse(document.getElementById("data").textContent);
+const q = document.getElementById("q");
+const section = document.getElementById("section");
+const train = document.getElementById("train");
+const kev = document.getElementById("kev");
+const list = document.getElementById("list");
+const count = document.getElementById("count");
+const pageSize = document.getElementById("pageSize");
+const pagerTop = document.getElementById("pagerTop");
+const pagerBottom = document.getElementById("pagerBottom");
+let page = 1;
+function esc(value) {
+  return String(value ?? "").replace(/[&<>"']/g, (ch) => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[ch]));
+}
+function filtered() {
+  const query = q.value.trim().toLowerCase();
+  return cards.filter((card) => {
+    if (section.value && card.section !== section.value) return false;
+    if (train.checked && card.training !== "是") return false;
+    if (kev.checked && !card.kev) return false;
+    if (!query) return true;
+    const hay = [card.cve, card.product, card.type, card.impact, card.today].join(" ").toLowerCase();
+    return hay.includes(query);
+  });
+}
+function pagerBar(pages) {
+  return `<button type="button" data-move="-1"${page <= 1 ? " disabled" : ""}>上一页</button><span>第 ${page} / ${pages} 页</span><button type="button" data-move="1"${page >= pages ? " disabled" : ""}>下一页</button>`;
+}
+function render() {
+  const shown = filtered();
+  const size = Number(pageSize.value) || 30;
+  const pages = Math.max(1, Math.ceil(shown.length / size));
+  if (page > pages) page = pages;
+  const start = (page - 1) * size;
+  const slice = shown.slice(start, start + size);
+  const end = shown.length ? start + slice.length : 0;
+  count.textContent = shown.length ? "当前 " + shown.length + " 条，显示 " + (start + 1) + "–" + end : "当前 0 条";
+  const bar = pagerBar(pages);
+  pagerTop.innerHTML = bar;
+  pagerBottom.innerHTML = bar;
+  list.innerHTML = slice.map((card) => {
+    const version = card.affected ? esc(card.affected) : "未标明";
+    const fixed = card.fixed ? "。修复版本：" + esc(card.fixed) : "";
+    const links = (card.sources || []).map((item) => `<li>${esc(item.name)} · <a href="${esc(item.url)}" target="_blank" rel="noopener">${esc(item.url)}</a></li>`).join("");
+    const kevTag = card.kev ? '<span class="tag kev">KEV</span>' : "";
+    const related = card.related ? `<div class="meta">关联：${esc(card.related)}</div>` : "";
+    return `<article>
+      <div class="title"><span class="cve">${esc(card.cve)}</span><span>${esc(card.product)}</span></div>
+      <div class="tags">
+        <span class="tag">${esc(card.section)}</span>
+        <span class="tag">${esc(card.type)}</span>
+        <span class="tag">${esc(card.role)}</span>
+        <span class="tag">${esc(card.score)}</span>
+        <span class="tag">培训 ${esc(card.training)}</span>
+        ${kevTag}
+      </div>
+      <div>描述：${esc(card.impact)}</div>
+      <div class="meta">${esc(card.pre)}</div>
+      <div class="meta">受影响版本：${version}${fixed}</div>
+      <div class="meta">今日：${esc(card.today)}</div>
+      <div class="meta">PoC：${esc(card.poc)}</div>
+      <div class="meta">培训：${esc(card.training_note)}</div>
+      <div class="meta">跟踪：${esc(card.watch)}</div>
+      ${related}
+      <ul>${links}</ul>
+      <details>
+        <summary>原文</summary>
+        <div><a href="${esc(card.source_url)}" target="_blank" rel="noopener">NVD 上的完整记录</a></div>
+        <div>${esc(card.description)}</div>
+      </details>
+    </article>`;
+  }).join("") || '<p class="empty">没有符合筛选的条目。</p>';
+}
+function resetPage() { page = 1; render(); }
+[q, section].forEach((node) => node.addEventListener("input", resetPage));
+train.addEventListener("change", resetPage);
+kev.addEventListener("change", resetPage);
+pageSize.addEventListener("change", resetPage);
+function movePage(event) {
+  const button = event.target.closest("button");
+  if (!button || button.disabled) return;
+  page += Number(button.dataset.move);
+  render();
+  window.scrollTo(0, 0);
+}
+pagerTop.addEventListener("click", movePage);
+pagerBottom.addEventListener("click", movePage);
+render();
+</script>
+</body>
+</html>
